@@ -46,6 +46,7 @@ function initAcciones() {
         try {
             await Store.importJSON(input.files[0]);
             mostrar();
+            actualizarCabecera();
             alert("Proyecto restaurado correctamente.");
         } catch (e) {
             alert("Error al importar: " + e.message);
@@ -57,8 +58,18 @@ function initAcciones() {
         if (confirm("¿Descartar los cambios del navegador y cargar el JSON del repositorio?")) {
             await Store.reset();
             mostrar();
+            actualizarCabecera();
         }
     };
+}
+
+function actualizarCabecera() {
+    const m = Store.data.meta;
+    const fecha = m.actualizado
+        ? new Date(m.actualizado).toLocaleString("es-CL")
+        : "sin cambios";
+    document.getElementById("estudiante").textContent =
+        `${m.estudiante} · N° ${m.numeroLista} · Datos: ${Store.origen} (${fecha})`;
 }
 
 async function init() {
@@ -69,8 +80,7 @@ async function init() {
             `<p class="error">${e.message}. Abre el sitio con un servidor local (ver README).</p>`;
         return;
     }
-    document.getElementById("estudiante").textContent =
-        `${Store.data.meta.estudiante} · N° ${Store.data.meta.numeroLista}`;
+    actualizarCabecera();
     renderNav();
     initAcciones();
     window.addEventListener("hashchange", mostrar);

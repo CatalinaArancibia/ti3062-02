@@ -7,26 +7,54 @@ const DATA_URL = "data/proyecto-02.json";
 const Store = {
     data: null,
 
-    // Carga: primero localStorage; si no hay nada, el JSON del repositorio.
+    // De dónde vienen los datos cargados: repositorio, navegador o archivo importado.
+    origen: "",
+
+    // Carga la versión más reciente entre el navegador y el repositorio.
     async load() {
+        let local = null;
+        let repo = null;
+
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                this.data = JSON.parse(saved);
-                return this.data;
-            }
+            if (saved) local = JSON.parse(saved);
         } catch (e) {
             console.warn("No se pudo leer localStorage:", e);
         }
-        const res = await fetch(DATA_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("No se pudo cargar " + DATA_URL);
-        this.data = await res.json();
-        this.save();
+
+        try {
+            const res = await fetch(DATA_URL, { cache: "no-store" });
+            if (res.ok) repo = await res.json();
+        } catch (e) {
+            console.warn("No se pudo cargar el JSON del repositorio:", e);
+        }
+
+        if (!local && !repo) {
+            throw new Error("No hay datos en el navegador ni en " + DATA_URL);
+        }
+
+        const fecha = (d) => Date.parse(d?.meta?.actualizado) || 0;
+
+        if (repo && (!local || fecha(repo) > fecha(local))) {
+            this.data = repo;
+            this.origen = "repositorio";
+            this.persist();
+        } else {
+            this.data = local;
+            this.origen = "navegador";
+        }
         return this.data;
     },
 
+    // Guarda un cambio hecho por el usuario: actualiza la fecha y persiste.
     save() {
         this.data.meta.actualizado = new Date().toISOString();
+        this.origen = "navegador";
+        this.persist();
+    },
+
+    // Escribe en localStorage sin modificar la fecha.
+    persist() {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
         } catch (e) {
@@ -58,7 +86,8 @@ const Store = {
                         throw new Error("El archivo no tiene la estructura del proyecto.");
                     }
                     this.data = obj;
-                    this.save();
+                    this.origen = "archivo importado";
+                    this.persist();
                     resolve(obj);
                 } catch (e) {
                     reject(e);
