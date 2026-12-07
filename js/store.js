@@ -35,7 +35,7 @@ const Store = {
 
         const fecha = (d) => Date.parse(d?.meta?.actualizado) || 0;
 
-        if (repo && (!local || fecha(repo) > fecha(local))) {
+        if (repo && (!local || fecha(repo) >= fecha(local))) {
             this.data = repo;
             this.origen = "repositorio";
             this.persist();
