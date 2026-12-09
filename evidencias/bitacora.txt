@@ -1,0 +1,724 @@
+==================================================================
+BITÁCORA DE IMPLEMENTACIÓN · TI3062-02 · Catalina Arancibia
+==================================================================
+
+E01 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Creación de la VPC-02
+Descripción: Se creó la VPC-02 con CIDR 10.2.0.0/16 (solo la VPC, sin IPv6,
+tenencia predeterminada y sin control de cifrado de VPC). Es una red aislada
+propia del proyecto; no se usa la VPC por defecto.
+Dónde: VPC > Sus VPC > Crear VPC
+
+E02 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: CM-6
+Título: Habilitación de DNS en VPC-02
+Descripción: Se activaron la resolución de DNS y los nombres de host DNS para
+que las instancias resuelvan nombres internos y los repositorios de paquetes.
+No se activaron las métricas de uso de direcciones (no son necesarias).
+Dónde: VPC-02 > Acciones > Editar configuración de VPC
+
+E03 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Creación de subnet-publica-02
+Descripción: Subred 10.2.1.0/24 en us-east-1a para la instancia web-02, que
+publica la aplicación del caso.
+Dónde: VPC > Subredes > Crear subred
+
+E04 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Creación de subnet-privada-02
+Descripción: Subred 10.2.2.0/24 en us-east-1a para la instancia bd-02, aislada
+de Internet. Se usa la misma zona que la subred pública para minimizar la
+latencia web-BD y evitar costos de transferencia entre zonas; el punto único de
+falla se registra como riesgo residual.
+Dónde: VPC > Subredes > Crear subred
+
+E05 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: IP pública automática en subnet-publica-02
+Descripción: Se habilitó la asignación automática de IPv4 pública para que
+web-02 sea alcanzable desde Internet.
+Dónde: subnet-publica-02 > Editar configuración de la subred
+
+E06 | 2026-12-07 | Rol: auditoría | Tarea: T04 | NIST: SC-7, AC-4
+Título: Verificación de subnet-privada-02 sin IP pública
+Descripción: Se verificó que la asignación automática de IPv4 pública queda
+deshabilitada en la subred privada, como exige la pauta. Ninguna instancia de
+esta subred recibe dirección pública.
+Dónde: subnet-privada-02 > Editar configuración de la subred
+
+E07 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Creación y conexión de IGW-02
+Descripción: Se creó el Internet Gateway IGW-02 y se conectó a VPC-02 (estado
+Attached). Es la única puerta de salida a Internet de la VPC.
+Dónde: VPC > Puertas de enlace de Internet
+
+E08 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Tabla de rutas rt-publica-02
+Descripción: Rutas: 10.2.0.0/16 -> local y 0.0.0.0/0 -> IGW-02. La ruta por
+defecto hacia el IGW es lo que hace pública a la subred.
+Dónde: VPC > Tablas de enrutamiento > rt-publica-02 > Rutas
+
+E09 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Asociación de rt-publica-02 a subnet-publica-02
+Descripción: Asociación explícita para que la subred pública no dependa de la
+tabla principal de la VPC.
+Dónde: rt-publica-02 > Asociaciones de subredes
+
+E10 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7, AC-4
+Título: Tabla de rutas rt-privada-02 sin salida a Internet
+Descripción: Tabla propia con una sola ruta, 10.2.0.0/16 -> local. Sin ruta
+0.0.0.0/0, bd-02 no puede salir ni ser alcanzada desde Internet.
+Dónde: VPC > Tablas de enrutamiento > rt-privada-02 > Rutas
+
+E11 | 2026-12-07 | Rol: administración | Tarea: T04 | NIST: SC-7
+Título: Asociación de rt-privada-02 a subnet-privada-02
+Descripción: Asociación explícita de la subred privada a su tabla propia, como
+exige la pauta.
+Dónde: rt-privada-02 > Asociaciones de subredes
+
+E12 | 2026-12-07 | Rol: auditoría | Tarea: T04 | NIST: CM-8, SC-7
+Título: Verificación de la topología en el mapa de recursos
+Descripción: El mapa muestra VPC-02 con dos subredes en us-east-1a:
+subnet-publica-02 -> rt-publica-02 -> IGW-02 y subnet-privada-02 -> rt-privada-02
+sin conexión externa. La tabla principal (rtb-07d1d048696e8844e) la crea AWS por
+defecto, no tiene subredes asociadas y solo tiene la ruta local.
+Dónde: VPC-02 > Mapa de recursos
+
+E13 | 2026-12-07 | Rol: administración | Tarea: T05 | NIST: SC-7, AC-17
+Título: Security Group sg-web-02
+Descripción: Entrada: HTTP 80 y HTTPS 443 desde 0.0.0.0/0 (publicación de la
+app) y SSH 22 solo desde la IP de administración (/32). AWS no permite nombres
+de grupo con prefijo "sg-", por lo que el nombre del grupo es web-02 y la
+nomenclatura de la pauta se aplica en la etiqueta Name (sg-web-02). IP de
+administración ocultada parcialmente en la captura.
+Dónde: VPC > Grupos de seguridad > Crear grupo de seguridad
+
+E14 | 2026-12-07 | Rol: administración | Tarea: T05 | NIST: SC-7, AC-4, AC-6
+Título: Security Group sg-bd-02
+Descripción: Entrada: MySQL 3306 y SSH 22 con origen el Security Group
+sg-web-02 (sg-0e10e24fa84c80702), no un rango de red. Solo las instancias con
+sg-web-02 pueden llegar a la base de datos, aunque cambie su IP privada.
+Nombre del grupo bd-02, etiqueta Name sg-bd-02, creado en VPC-02.
+Dónde: VPC > Grupos de seguridad > Crear grupo de seguridad
+
+E15 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: IA-5, IA-2
+Título: Creación del par de llaves kp-ti3062-02
+Descripción: Par de llaves ED25519 en formato .pem para el acceso inicial de
+administración (usuario ubuntu) a ambas instancias. ED25519 usa criptografía de
+curva elíptica, más robusta y con llaves más cortas que RSA. La llave privada
+queda solo en el PC de administración, fuera del repositorio.
+Dónde: EC2 > Pares de claves > Crear par de claves
+
+E16 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-7, SC-7
+Título: NAT Gateway temporal nat-temp-02
+Descripción: Se creó un NAT Gateway público en subnet-publica-02 con IP elástica
+propia para que bd-02 descargue paquetes durante su instalación sin tener IP
+pública. Es una salida temporal permitida por la pauta; se elimina al terminar
+la instalación (ver E24 y E25).
+Dónde: VPC > Puertas de enlace NAT > Crear
+
+E17 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-3, SC-7
+Título: Ruta temporal 0.0.0.0/0 hacia nat-temp-02 en rt-privada-02
+Descripción: Se agregó temporalmente la ruta por defecto hacia el NAT para la
+instalación inicial de paquetes en bd-02. El tráfico solo puede salir: el NAT no
+permite conexiones entrantes desde Internet. Cambio controlado y reversible.
+Dónde: Tablas de enrutamiento > rt-privada-02 > Editar rutas
+
+E18 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-2, SC-7, SC-39
+Título: Lanzamiento de la instancia web-02
+Descripción: Ubuntu Server 26.04.1 LTS, t3.micro, en subnet-publica-02 con
+sg-web-02 y par kp-ti3062-02. Metadatos solo V2 (IMDSv2, token obligatorio)
+para evitar el robo de credenciales por SSRF. Los datos de usuario (cloud-init)
+definen el hostname web-02, la zona horaria America/Santiago e instalan Apache,
+PHP, cliente MariaDB, cryptsetup, auditd, Google Authenticator (PAM) y UFW.
+IP privada: 10.2.1.110
+Dónde: EC2 > Lanzar instancia
+
+E19 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-2, SC-7, AC-4, SC-39
+Título: Lanzamiento de la instancia bd-02
+Descripción: Ubuntu Server 26.04.1 LTS, t3.micro, en subnet-privada-02 sin IP
+pública, con sg-bd-02 (solo accesible desde sg-web-02) y metadatos solo V2.
+Cloud-init define el hostname bd-02, la zona horaria e instala MariaDB Server,
+cryptsetup, auditd, Google Authenticator y UFW, usando la salida temporal por
+nat-temp-02. IP privada: 10.2.2.65
+Dónde: EC2 > Lanzar instancia
+
+E20 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-8, CP-2
+Título: IP elástica eip-web-02 asociada a web-02
+Descripción: La IP pública asignada al lanzar cambia cada vez que la instancia
+se detiene (sesiones de AWS Academy). La IP elástica deja una dirección fija
+para la URL de la aplicación y el acceso SSH, lo que asegura la disponibilidad
+del servicio el día de la defensa. No aumenta la exposición: sg-web-02 sigue
+limitando SSH a la IP de administración.
+Dónde: EC2 > Direcciones IP elásticas
+
+E21 | 2026-12-07 | Rol: auditoría | Tarea: T06 | NIST: CM-8, SC-7
+Título: Verificación del estado de las instancias
+Descripción: web-02 y bd-02 en ejecución con sus comprobaciones de estado
+superadas. web-02 tiene IP elástica; bd-02 solo tiene IP privada (10.2.2.65),
+sin dirección pública, de acuerdo con el diseño. La instancia
+srv-coopandes-02 que aparece en la lista pertenece a la Evaluación 2 (VPC por
+defecto) y no forma parte de esta infraestructura.
+Dónde: EC2 > Instancias
+
+E22 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-2, CM-6
+Título: Verificación de web-02 (cloud-init, hostname y paquetes)
+Descripción: Conexión SSH a 18.209.181.66 con kp-ti3062-02. cloud-init finalizó
+(status: done); hostname web-02, Ubuntu 26.04.1 LTS, zona horaria
+America/Santiago. Instalados: Apache 2.4.66, PHP 8.5.4 y cliente MariaDB 11.8.6.
+Comando: cloud-init status --wait; hostnamectl; timedatectl; apache2 -v; php -v; mariadb --version
+
+E23 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: AC-17, SC-7, CM-2
+Título: Acceso a bd-02 por bastión y verificación de paquetes
+Descripción: Conexión a bd-02 (10.2.2.65) desde el PC de administración pasando
+por web-02 con ProxyCommand (-W); la llave privada nunca se copia a web-02.
+cloud-init finalizó; hostname bd-02, Ubuntu 26.04.1 LTS. MariaDB 11.8.6 activo;
+instalados auditd 4.1.2, cryptsetup 2.8.4, libpam-google-authenticator y UFW 0.36.2.
+Comando: ssh -o ProxyCommand="ssh -W %h:%p ubuntu@18.209.181.66" ubuntu@10.2.2.65
+
+E24 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: SC-7, CM-3, AC-4
+Título: Eliminación de la ruta temporal: rt-privada-02 sin salida a Internet
+Descripción: Terminada la instalación, se eliminó la ruta 0.0.0.0/0 hacia
+nat-temp-02. rt-privada-02 queda solo con 10.2.0.0/16 -> local, que es el estado
+final evaluado: bd-02 no tiene salida ni entrada desde Internet.
+Dónde: Tablas de enrutamiento > rt-privada-02 > Editar rutas
+
+E25 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-7, SC-7
+Título: Eliminación del NAT Gateway temporal nat-temp-02
+Descripción: Se eliminó nat-temp-02 (nat-1620884fa8664b82c), que queda en estado
+Deleted. Ya no existe ningún componente que dé salida a Internet a la subred
+privada y se detiene el cobro por hora del NAT.
+Dónde: VPC > Puertas de enlace NAT > Acciones > Eliminar
+
+E26 | 2026-12-07 | Rol: administración | Tarea: T06 | NIST: CM-7, CM-8
+Título: Liberación de la IP elástica del NAT temporal
+Descripción: Se liberó la IP elástica 3.233.95.172 que usaba nat-temp-02, para no
+dejar recursos huérfanos con costo. En la lista de IP elásticas ya no aparece;
+para este proyecto solo queda eip-web-02 (18.209.181.66) asociada a web-02
+(10.2.1.110). eip-coopandes-02 pertenece a la Evaluación 2 (VPC por defecto,
+172.31.0.0/16) y no forma parte de esta infraestructura.
+Dónde: EC2 > Direcciones IP elásticas > Acciones > Liberar
+
+E27 | 2026-12-08 | Rol: administración | Tarea: T07 | NIST: CM-7, AC-2
+Título: Aseguramiento inicial de MariaDB en bd-02
+Descripción: Se ejecutó mariadb-secure-installation: se eliminaron los usuarios
+anónimos, se impidió el acceso remoto de root y se eliminó la base test. Quedan
+solo 3 cuentas, todas en localhost (mariadb.sys, root y mysql), y las bases del
+sistema. root solo puede entrar con sudo mariadb desde el propio servidor
+(unix_socket); su contraseña está marcada como inválida.
+Comando: sudo mariadb-secure-installation; SELECT User, Host, plugin FROM mysql.user; SHOW DATABASES;
+
+E28 | 2026-12-08 | Rol: administración | Tarea: T07 | NIST: SC-7, CM-7
+Título: MariaDB escucha solo en la IP privada de bd-02
+Descripción: Se cambió bind-address de 127.0.0.1 a 10.2.2.65 en
+/etc/mysql/mariadb.conf.d/50-server.cnf para que web-02 pueda conectarse, sin
+escuchar en todas las interfaces (0.0.0.0). Tras reiniciar, ss confirma
+10.2.2.65:3306. El acceso queda además limitado por sg-bd-02.
+Comando: sed -i bind-address; systemctl restart mariadb; ss -tlnp | grep 3306
+
+E29 | 2026-12-08 | Rol: desarrollo | Tarea: T07 | NIST: SI-10, CM-2
+Título: Creación de la base ti3062_02 y sus tablas relacionadas
+Descripción: Base ti3062_02 (utf8mb4) con dos tablas InnoDB: vehiculos (PK
+id_vehiculo, seudónimo) y pagos_permiso (PK id_pago autoincremental). La clave
+foránea fk_pago_vehiculo une pagos_permiso con vehiculos; la restricción única
+(id_vehiculo, cuota) impide registrar dos veces la misma cuota y cuota es
+ENUM('1a','2a'). La integridad se controla en la propia base de datos.
+Comando: sudo mariadb < /tmp/esquema_02.sql; SHOW TABLES; DESCRIBE; information_schema.REFERENTIAL_CONSTRAINTS
+
+E30 | 2026-12-08 | Rol: administración | Tarea: T07 | NIST: AC-6, AC-2, IA-5
+Título: Usuario exclusivo de la aplicación app02
+Descripción: Se creó app02@'10.2.1.110' con solo SELECT e INSERT sobre
+ti3062_02.*: sin ALL PRIVILEGES, sin UPDATE/DELETE y sin host '%'. Solo puede
+conectarse desde web-02. La contraseña es aleatoria (openssl rand -hex 16), se
+ingresó con read -s para que no quede en pantalla ni en el historial, y no
+aparece en ninguna captura (se verifica con SCHEMA_PRIVILEGES, no con SHOW
+GRANTS, que mostraría el hash).
+Comando: CREATE USER 'app02'@'10.2.1.110'; GRANT SELECT, INSERT ON ti3062_02.*
+
+E31 | 2026-12-08 | Rol: desarrollo | Tarea: T07 | NIST: SI-19, SI-12
+Título: Carga inicial con datos seudonimizados
+Descripción: Se cargaron 300 vehículos y 574 pagos (300 de 1ª cuota y 274 de
+2ª; 26 con la 2ª cuota pendiente), tomados como muestra aleatoria (semilla 2026)
+del dataset procesado de permisos de circulación 2025 de la EV4 de Minería de
+Datos. Los vehículos se identifican por seudónimo (V000444...): el servidor no
+almacena patentes reales (privacidad desde el diseño, Ley 21.719).
+Comando: sudo mariadb < /tmp/carga_inicial_02.sql; SELECT COUNT(*)...
+
+E32 | 2026-12-08 | Rol: administración | Tarea: T08 | NIST: IA-5, AC-3, AC-6
+Título: Credenciales de la base de datos fuera del código
+Descripción: Las credenciales de app02 se guardan en /etc/app02/db.env, fuera
+del código y del repositorio. Carpeta 750 y archivo 640 con dueño root:www-data:
+solo root puede modificarlo y solo Apache (grupo www-data) puede leerlo. La
+contraseña se ingresó con read -s y la captura muestra el contenido sin DB_PASS.
+Comando: install -d -m 750 /etc/app02; printf ... | tee /etc/app02/db.env; chmod 640
+
+E33 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: CM-2, AC-3
+Título: Despliegue de la aplicación en web-02
+Descripción: index.php, registrar.php y estilo.css en /var/www/html (raíz
+pública de Apache), y db.php en /var/www/app02, fuera de la carpeta pública, para
+que la lógica de conexión no pueda pedirse desde el navegador. Se eliminó la
+página por defecto de Apache. Archivos 644 con dueño root (Apache solo lee).
+Comando: install -m 644 ...; rm /var/www/html/index.html; ls -l
+
+E34 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-6, AC-3
+Título: Conexión web-02 -> bd-02 con el usuario de la aplicación
+Descripción: Desde web-02 el usuario app02 se conecta a 10.2.2.65 y consulta la
+base (CURRENT_USER = app02@10.2.1.110; 300 vehículos). Un DELETE es rechazado
+(ERROR 1142: DELETE command denied), lo que comprueba el mínimo privilegio:
+aunque se comprometa la aplicación, no puede borrar ni modificar registros.
+Comando: mariadb -h 10.2.2.65 -u app02 -p ti3062_02 -e "SELECT ...; DELETE ..."
+
+E35 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: SC-7
+Título: Aplicación publicada: listado de pagos
+Descripción: La aplicación responde en http://18.209.181.66 y muestra los
+contadores (300 vehículos, 574 pagos, 26 con 2ª cuota pendiente) y la tabla de
+pagos obtenida con un JOIN entre pagos_permiso y vehiculos.
+Dónde: navegador > http://18.209.181.66
+
+E36 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: SI-10
+Título: Registro de un pago desde el formulario
+Descripción: Se registró la 2ª cuota del vehículo V015870 desde registrar.php
+(Pago N° 575). El formulario valida los datos en el servidor (seudónimo,
+cuota, monto entre 1 y 10.000.000 y fecha válida), usa sentencias preparadas
+(evita inyección SQL), token CSRF y escapa la salida HTML (evita XSS).
+Dónde: navegador > registrar.php
+
+E37 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AU-3, SI-10
+Título: Verificación del registro en el listado
+Descripción: El pago 575 aparece primero en el listado con origen
+formulario_web y el contador de 2ª cuota pendiente baja de 26 a 25. La columna
+registrado_por y la fecha creado_en permiten distinguir los registros
+ingresados por la aplicación de la carga inicial.
+Dónde: navegador > index.php
+
+E38 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: CM-3, CM-2
+Título: Actualización de la aplicación (mejoras de usabilidad)
+Descripción: Se desplegó una nueva versión: index.php, registrar.php, estilo.css
+y el nuevo app.js en /var/www/html (644, dueño root). El JavaScript va en un
+archivo externo porque la política Content-Security-Policy (default-src 'self')
+bloquea scripts incrustados en el HTML. Cambio controlado: los archivos se suben
+por scp desde el PC de administración y se instalan con install -m 644.
+Comando: scp ... ubuntu@18.209.181.66:/tmp/; sudo install -m 644 ... /var/www/html/
+
+E39 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: SI-10, AC-3
+Título: Listado de 2ª cuota pendiente con orden, búsqueda y copia
+Descripción: Las columnas se ordenan de forma ascendente o descendente (texto
+A-Z/Z-A, fechas y montos), con un buscador que filtra filas, un botón para copiar
+el seudónimo, filas resaltadas y el indicador de monto pendiente estimado
+($2.395.636). El orden se elige con una lista blanca de columnas en el servidor:
+el usuario nunca envía SQL (?orden=1;DROP se ignora).
+Dónde: navegador > index.php?filtro=pendientes (ordenado por monto descendente)
+
+E40 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: SI-10
+Título: Registro de 2ª cuota con formulario precargado
+Descripción: Desde el botón "Registrar 2ª cuota" se abre el formulario con el
+vehículo, la cuota y el monto ya cargados (parámetros validados en el servidor
+antes de usarse) y se registró el Pago N° 576. El formulario incluye un buscador
+de vehículos, monto sugerido según la 1ª cuota y aviso si la 2ª cuota ya está
+pagada; la restricción única de la base de datos impide duplicados.
+Dónde: navegador > registrar.php?vehiculo=...&cuota=2a&monto=...
+
+E41 | 2026-12-08 | Rol: administración | Tarea: T09 | NIST: AC-2, AC-5
+Título: Grupos y usuarios por rol en web-02
+Descripción: Se crearon 3 grupos (administradores02, desarrolladores02,
+auditores02) y 3 usuarios, uno por grupo (admin02, dev02, audit02), respetando
+el máximo de 3 usuarios por instancia y el sufijo 02. audit02 pertenece también
+al grupo adm, que permite leer los registros del sistema sin modificarlos. Cada
+usuario tiene contraseña solo para sudo; el acceso SSH será únicamente con llave.
+Comando: groupadd; useradd -m -s /bin/bash -G ...; passwd; getent group; id
+
+E42 | 2026-12-08 | Rol: administración | Tarea: T09 | NIST: AC-3, AC-6
+Título: Carpetas de trabajo por rol en web-02
+Descripción: /srv/ti3062-02/{administracion,desarrollo,auditoria} con dueño root,
+el grupo de cada rol y permisos 2770: solo los miembros del grupo pueden leer y
+escribir; el resto no tiene acceso. El bit setgid (2) hace que los archivos
+creados dentro hereden el grupo de la carpeta.
+Comando: mkdir -p; chown root:<grupo>; chmod 2770; ls -ld
+
+E43 | 2026-12-08 | Rol: administración | Tarea: T09 | NIST: AC-6, CM-5
+Título: Despliegue de la aplicación sin sudo para desarrollo
+Descripción: /var/www/html pasa al grupo desarrolladores02 con permisos 2775 y
+archivos 664: dev02 puede actualizar la aplicación sin privilegios de root.
+Apache solo lee los archivos. db.php y las credenciales (/etc/app02) siguen
+siendo exclusivas de root.
+Comando: chgrp -R desarrolladores02 /var/www/html; chmod 2775; chmod 664
+
+E44 | 2026-12-08 | Rol: administración | Tarea: T09 | NIST: AC-6, AC-5, SI-16
+Título: Reglas de sudo por rol en web-02
+Descripción: /etc/sudoers.d/ti3062-02 (440, root:root), validado con visudo -cf
+antes de instalarse. administradores02: todos los comandos con contraseña;
+desarrolladores02: solo status/reload/restart de Apache, configtest y lectura de
+sus logs; auditores02: solo ausearch, aureport y ufw status. Los comandos llevan
+sus argumentos exactos (systemctl --no-pager, para evitar abrir un paginador como
+root). Ubuntu 26.04 usa sudo-rs (implementación en Rust, segura en memoria), que
+no admite la opción logfile: el primer intento fue rechazado por visudo antes de
+aplicarse y se corrigió. Opciones: use_pty, passwd_tries=3, timestamp_timeout=5.
+Comando: visudo -cf /tmp/ti3062-02; install -m 440 ... /etc/sudoers.d/; visudo -c
+
+E45 | 2026-12-08 | Rol: auditoría | Tarea: T09 | NIST: AC-6, AU-2, AU-12
+Título: Verificación de permisos sudo y registro de su uso en web-02
+Descripción: sudo -l -U confirma los permisos de cada rol. El journal registra
+cada uso de sudo con usuario, terminal, directorio y comando ejecutado
+(journalctl -t sudo), lo que permite auditar quién hizo qué.
+Comando: sudo -l -U admin02|dev02|audit02; journalctl --no-pager -t sudo -n 5
+
+E46 | 2026-12-08 | Rol: administración | Tarea: T09 | NIST: AC-2, AC-3, AC-5
+Título: Grupos, usuarios y carpetas por rol en bd-02
+Descripción: Los mismos 3 grupos y 3 usuarios que en web-02 (admin02, dev02,
+audit02; audit02 también en adm) y las carpetas /srv/ti3062-02/* con permisos
+2770 por grupo.
+Comando: groupadd; useradd; passwd; mkdir; chown; chmod 2770; getent; id; ls -ld
+
+E47 | 2026-12-08 | Rol: administración | Tarea: T09 | NIST: AC-6, AC-5
+Título: Reglas de sudo por rol en bd-02
+Descripción: /etc/sudoers.d/ti3062-02 (440, root:root) validado con visudo.
+En bd-02 desarrolladores02 solo puede ver el estado y reiniciar MariaDB y leer
+sus registros (journalctl --no-pager -u mariadb -n 50); auditores02 mantiene
+solo comandos de lectura.
+Comando: visudo -cf; install -m 440; visudo -c
+
+E48 | 2026-12-08 | Rol: auditoría | Tarea: T09 | NIST: AC-6
+Título: Verificación de permisos sudo en bd-02
+Descripción: sudo -l -U muestra admin02 con (ALL : ALL) ALL, dev02 solo con los
+comandos de MariaDB y audit02 solo con ausearch, aureport y ufw status.
+Comando: sudo -l -U admin02|dev02|audit02
+
+E49 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: IA-2, IA-5, AC-17
+Título: Llaves ED25519 por usuario y configuración SSH del PC de administración
+Descripción: Se generó un par de llaves ED25519 para cada usuario (id_admin02,
+id_dev02, id_audit02) con permisos restringidos (icacls) en una carpeta fuera del
+repositorio. El archivo ~/.ssh/config define accesos por usuario a web-02 y a
+bd-02; los de bd-02 usan ProxyJump a través de web-02 (bastión), por lo que la
+llave privada nunca sale del PC.
+Comando: ssh-keygen -t ed25519; icacls; ~/.ssh/config
+Evidencia complementaria: E49b (listado de las 6 llaves en el PC).
+
+E50 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: IA-5, AC-3
+Título: Instalación de llaves públicas en web-02
+Descripción: La llave pública de cada usuario se instaló en su
+~/.ssh/authorized_keys. Carpeta .ssh con 700 y archivo con 600, del propio
+usuario: nadie más puede leerlos ni agregar llaves.
+Comando: install -d -m 700 ~/.ssh; install -m 600 id_<u>.pub authorized_keys
+
+E51 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: IA-2(1), IA-2(2)
+Título: MFA TOTP para los 3 usuarios en web-02
+Descripción: Se configuró Google Authenticator para admin02, dev02 y audit02
+(secreto propio por usuario y por servidor). Opciones: -t basado en tiempo,
+-d no permite reutilizar un código, -r 3 -R 30 máximo 3 intentos cada 30 s,
+-w 3 tolera desfase de reloj, -e 5 códigos de emergencia. Los archivos
+.google_authenticator quedan con permisos 400 de su usuario. Los códigos QR y de
+emergencia no se capturaron.
+Comando: sudo -u <u> google-authenticator -t -d -f -r 3 -R 30 -w 3 -e 5 -i TI3062-02 -l <u>@web-02
+Evidencia complementaria: E51b (Google Authenticator con las 3 cuentas de web-02, códigos ocultos).
+
+E52 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: AC-17, IA-2(1), AC-7, AC-8, AC-12, SC-7
+Título: Endurecimiento de SSH en web-02
+Descripción: PAM de sshd exige pam_google_authenticator (se desactivó
+common-auth: SSH no usa contraseña). /etc/ssh/sshd_config.d/10-ti3062-02.conf:
+AuthenticationMethods publickey,keyboard-interactive (llave Y código MFA),
+PermitRootLogin no, PasswordAuthentication no, AllowGroups solo para los 3 grupos
+del proyecto, MaxAuthTries 3, MaxSessions 3, LoginGraceTime 30,
+ClientAliveInterval 300 x2 (cierre por inactividad), sin X11 ni agent
+forwarding, AllowTcpForwarding local con PermitOpen 10.2.2.65:22 (web-02 solo
+puede servir de puente hacia el SSH de bd-02) y banner legal /etc/issue.net.
+Validado con sshd -t antes de reiniciar el servicio; sshd -T confirma los valores.
+Comando: sed /etc/pam.d/sshd; tee sshd_config.d/10-ti3062-02.conf; sshd -t; systemctl restart ssh; sshd -T
+
+E53 | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-8
+Título: Inicio de sesión de admin02 con llave + MFA en web-02
+Descripción: ssh web02-admin muestra el banner de acceso restringido, pide el
+código de verificación (Verification code) y entra como admin02@web-02. sudo
+pide la contraseña del usuario y muestra (ALL : ALL) ALL.
+Comando: ssh web02-admin; whoami; hostname; sudo -l
+
+E54 | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-6
+Título: Inicio de sesión de dev02 con llave + MFA en web-02
+Descripción: dev02 entra con llave y código MFA; sudo -l muestra solo los
+comandos de Apache y lectura de sus logs.
+Comando: ssh web02-dev; whoami; hostname; sudo -l
+
+E55 | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-6
+Título: Inicio de sesión de audit02 con llave + MFA en web-02
+Descripción: audit02 entra con llave y código MFA; sudo -l muestra solo
+ausearch, aureport y ufw status.
+Comando: ssh web02-audit; whoami; hostname; sudo -l
+
+E56 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: IA-5, IR-4
+Título: Instalación de llaves en bd-02 (fallida: origen del incidente)
+Descripción: Se intentó instalar las llaves públicas en bd-02, pero los archivos
+/tmp/id_<u>.pub no existían: la copia por scp no se completó. Las carpetas .ssh
+se crearon (700) sin authorized_keys. El error no se detectó antes de aplicar el
+endurecimiento de SSH (ver E58b).
+Comando: install -d -m 700 ~/.ssh; install -m 600 /tmp/id_<u>.pub ... (No such file or directory)
+
+E57 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: IA-2(1), IA-2(2)
+Título: MFA TOTP para los 3 usuarios en bd-02
+Descripción: Google Authenticator para admin02, dev02 y audit02 con un secreto
+propio de bd-02 (etiquetas <u>@bd-02), mismas opciones que en web-02. Archivos
+.google_authenticator con permisos 400 de su usuario.
+Comando: sudo -u <u> google-authenticator -t -d -f -r 3 -R 30 -w 3 -e 5 -i TI3062-02 -l <u>@bd-02
+
+E58 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: AC-17, IA-2(1), AC-7, AC-8, AC-12, SC-7
+Título: Endurecimiento de SSH en bd-02
+Descripción: Igual que web-02 (PAM con pam_google_authenticator, llave + MFA,
+sin root ni contraseña, AllowGroups, MaxAuthTries 3, MaxSessions 3,
+LoginGraceTime 30, cierre por inactividad, banner legal), pero con
+AllowTcpForwarding no: bd-02 no sirve de puente hacia ningún otro equipo.
+Validado con sshd -t; sshd -T confirma los valores.
+Comando: sed /etc/pam.d/sshd; tee sshd_config.d/10-ti3062-02.conf; sshd -t; systemctl restart ssh; sshd -T
+
+E58b | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: IR-4, CP-10
+Título: Incidente: pérdida de acceso SSH a bd-02 y recuperación
+Descripción: Tras aplicar AllowGroups, la sesión de respaldo del usuario ubuntu
+se cortó y admin02 era rechazado (Permission denied (publickey)) porque no tenía
+authorized_keys (E56). Al no haber acceso por SSH, se detuvo bd-02 y se
+reemplazaron sus datos de usuario por un script multipart (scripts-user, always)
+que reinstala las llaves públicas de los 3 usuarios con permisos 700/600 y deja
+un registro en /var/log/recuperacion-ssh-ti3062-02.log. Al reiniciar se recuperó
+el acceso sin pérdida de datos. Lección aprendida: verificar la copia de las
+llaves (ls /tmp/*.pub) y probar el acceso antes de aplicar AllowGroups.
+Dónde: EC2 > bd-02 > Detener > Acciones > Configuración de instancia > Editar datos de usuario
+
+E58c | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: CM-3, CM-6
+Título: Restauración de los datos de usuario originales de bd-02
+Descripción: Los datos de usuario de recuperación no definían hostname, por lo
+que bd-02 arrancó como ip-10-2-2-65; además el script se ejecutaba en cada
+arranque. Se detuvo la instancia y se restauró el cloud-config original
+(hostname bd-02, zona horaria, paquetes). Los paquetes no se reinstalan (solo
+corren en el primer arranque); el hostname vuelve a bd-02 y las llaves quedan en
+disco. Se confirma Static hostname: bd-02.
+Dónde: EC2 > bd-02 > Editar datos de usuario; hostnamectl
+
+E59 | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-17, SC-7
+Título: Acceso a bd-02 por el bastión con doble MFA
+Descripción: ssh bd02-admin pasa por web-02 (ProxyJump) y pide dos códigos:
+primero el de admin02@web-02 (bastión) y luego el de admin02@bd-02. Llegar a la
+base de datos exige la llave y dos factores TOTP independientes (defensa en
+profundidad).
+Comando: ssh bd02-admin
+
+E59b | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-6
+Título: Verificación de admin02 en bd-02
+Descripción: Static hostname bd-02, authorized_keys 600 de admin02 y
+sudo -l con (ALL : ALL) ALL.
+Comando: hostnamectl; ls -l ~/.ssh/authorized_keys; whoami; hostname; sudo -l
+
+E60a | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-6
+Título: Acceso de dev02 a bd-02
+Descripción: dev02 entra por el bastión con llave y doble MFA; sudo -l muestra
+solo status/restart de MariaDB y lectura de su journal. Un sudo no permitido
+(sudo cat de un log) fue rechazado: ver evidencia de la prueba P7.
+Comando: ssh bd02-dev; whoami; hostname; sudo -l
+
+E60b | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: IA-2(1), AC-6
+Título: Acceso de audit02 a bd-02
+Descripción: audit02 entra por el bastión con llave y doble MFA; sudo -l
+muestra solo ausearch, aureport y ufw status.
+Comando: ssh bd02-audit; whoami; hostname; sudo -l
+
+E61 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: AC-2, AC-6, CM-7
+Título: Eliminación del usuario ubuntu en web-02
+Descripción: El usuario por defecto de la AMI (ubuntu) tenía sudo sin
+contraseña (/etc/sudoers.d/90-cloud-init-users: ubuntu ALL=(ALL) NOPASSWD:ALL)
+y no tenía MFA. Se eliminó ese archivo y la cuenta (userdel -r). visudo -c
+confirma la sintaxis y quedan solo admin02, dev02 y audit02 (máximo 3 usuarios).
+Comando: rm /etc/sudoers.d/90-cloud-init-users; userdel -r ubuntu; visudo -c; getent passwd
+
+E62 | 2026-12-08 | Rol: administración | Tarea: T10 | NIST: AC-2, AC-6, CM-7
+Título: Eliminación del usuario ubuntu en bd-02
+Descripción: Mismo procedimiento que en web-02; quedan solo admin02, dev02 y
+audit02.
+Comando: rm /etc/sudoers.d/90-cloud-init-users; userdel -r ubuntu; visudo -c; getent passwd
+
+E63 | 2026-12-08 | Rol: auditoría | Tarea: T10 | NIST: AC-2, AC-17
+Título: Verificación: el usuario ubuntu ya no puede entrar
+Descripción: ssh web02-ubuntu con la llave original de la instancia
+(kp-ti3062-02) termina en Permission denied (publickey).
+Comando: ssh web02-ubuntu
+
+E64 | 2026-12-08 | Rol: administración | Tarea: T08 | NIST: AC-6, AU-9
+Título: Tablas de usuarios y bitácora de la aplicación con permisos por tabla
+Descripción: Se crearon usuarios_app (usuario, rol, hash de contraseña, secreto
+MFA) y eventos_app (bitácora de actividad). Los permisos de app02 pasaron de
+SELECT/INSERT sobre toda la base a permisos por tabla: SELECT en toda la base e
+INSERT solo en pagos_permiso y eventos_app. La aplicación no puede crear usuarios
+ni modificar o borrar registros, ni siquiera de su propia bitácora.
+Comando: sudo mariadb < migracion_login_02.sql; information_schema.TABLE_PRIVILEGES / SCHEMA_PRIVILEGES
+
+E65 | 2026-12-08 | Rol: administración | Tarea: T08 | NIST: AC-3, AC-6, CM-5
+Título: Despliegue de la lógica de autenticación fuera de la carpeta pública
+Descripción: auth.php (sesión, verificación TOTP, roles y registro de eventos)
+se instaló en /var/www/app02 (root, 644). La herramienta de alta de usuarios
+quedó en /var/www/app02/herramientas con permisos 750/640 root:administradores02:
+solo los administradores pueden ejecutarla. Se instaló qrencode para mostrar el
+código QR en la terminal.
+Comando: install -m 644 auth.php; install -d -m 750 -g administradores02 herramientas; apt-get install qrencode
+
+E65b | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: CM-5, AC-5
+Título: Despliegue de las páginas de login por el rol de desarrollo
+Descripción: login.php, logout.php y actividad.php fueron subidas por dev02 a
+/var/www/html sin usar sudo (aparecen con dueño dev02, grupo desarrolladores02)
+y se actualizaron index.php, registrar.php y estilo.css. Separación de
+funciones: desarrollo despliega el código público; administración, la parte
+privada y los usuarios.
+Comando: scp ... web02-dev:/var/www/html/; ls -l /var/www/html
+
+E66 | 2026-12-08 | Rol: administración | Tarea: T08 | NIST: IA-2(1), IA-5
+Título: Alta de los 3 usuarios de la aplicación con MFA
+Descripción: Con crear_usuario_app.php se crearon admin.rentas02
+(administrador), operador02 (operador de Rentas) y auditor02 (auditor). La
+herramienta pide la contraseña sin mostrarla (mínimo 12 caracteres con letras y
+números), la guarda como hash bcrypt (costo 12), genera un secreto TOTP
+aleatorio de 160 bits y muestra el QR para Google Authenticator ("Rentas
+TI3062-02"). No escribe en la base: genera un SQL temporal (permisos 600) que el
+administrador ejecuta en bd-02. Los QR no se capturaron.
+Comando: php crear_usuario_app.php <usuario> <rol> "<nombre>"; cat alta_*.sql > altas_app.sql
+
+E67 | 2026-12-08 | Rol: administración | Tarea: T08 | NIST: IA-5(1), AC-2
+Título: Registro de los usuarios de la aplicación en bd-02
+Descripción: El SQL se trasladó de web-02 a bd-02 pasando por el PC de
+administración (web-02 no tiene llaves para conectarse a bd-02) y se eliminó en
+cada equipo después de usarlo. La consulta muestra los 3 usuarios con su rol y
+hash bcrypt ($2y$12$); el secreto MFA no se muestra.
+Comando: scp web02-admin:/tmp/altas_app.sql ...; sudo mariadb < altas_app.sql; SELECT ... FROM usuarios_app
+
+E68 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: IA-2(1)
+Título: Login de la aplicación en dos pasos
+Descripción: Tras ingresar usuario y contraseña correctos, la aplicación pide
+el código de 6 dígitos de Google Authenticator. Un mismo código no se acepta dos
+veces.
+Dónde: navegador > login.php
+
+E69 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-3, AU-3
+Título: El operador registra un pago y queda trazado con su usuario
+Descripción: operador02 (menú sin Bitácora) registró la 2ª cuota del vehículo
+V072663 (Pago N° 577). El origen del pago es operador02, no un valor genérico,
+por lo que cada registro identifica a quién lo hizo. Hallazgo: el pago quedó con
+fecha 2026-12-09 porque PHP usaba la hora UTC; se corrige configurando la zona
+horaria America/Santiago (ver E75).
+Dónde: navegador > index.php / registrar.php
+
+E70 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-3, AC-5, AU-2
+Título: El operador no puede ver la bitácora de actividad
+Descripción: Al abrir actividad.php como operador02 la aplicación responde
+Acceso denegado (HTTP 403) y registra el intento como acceso_denegado.
+Dónde: navegador > /actividad.php
+
+E71 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AU-6, AC-3
+Título: El auditor revisa la bitácora de actividad
+Descripción: auditor02 ve el menú con Bitácora de actividad (sin Registrar
+pago) y consulta los eventos: inicios de sesión, cierres, intentos fallidos,
+accesos denegados y pagos, con fecha, usuario e IP.
+Dónde: navegador > actividad.php
+
+E72 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-3, AC-5
+Título: El auditor no puede registrar pagos
+Descripción: Al abrir registrar.php como auditor02 la aplicación responde
+Acceso denegado y lo registra. El auditor solo consulta (separación de funciones).
+Dónde: navegador > /registrar.php
+
+E73 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-7
+Título: Bloqueo de cuenta por intentos fallidos
+Descripción: Tras 5 contraseñas incorrectas, el siguiente intento de auditor02
+(aunque sea con la contraseña correcta) muestra Cuenta bloqueada temporalmente.
+Hallazgo: el aviso de bloqueo recién aparecía en el 6º intento; se mejoró para
+bloquear y avisar en el 5º intento fallido (ver E75).
+Dónde: navegador > login.php
+
+E74 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AU-2, AU-3, AU-6
+Título: Bitácora completa vista por el administrador
+Descripción: admin.rentas02 ve todos los eventos: inicios de sesión de los 3
+roles, el acceso denegado del auditor, las 5 contraseñas incorrectas, el intento
+con un usuario inexistente y el bloqueo de auditor02, con IP de origen.
+Dónde: navegador > actividad.php
+
+E75 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: SI-2, AC-7, AU-8
+Título: Corrección de hallazgos: zona horaria y bloqueo de cuentas
+Descripción: Se corrigieron los dos hallazgos de E69 y E73. db.php fija la zona
+horaria America/Santiago (las fechas de pago ya no quedan con el día siguiente).
+El bloqueo se aplica en el 5º intento fallido (contraseña o código MFA) y dura
+15 minutos desde ese momento; los intentos posteriores muestran la hora de
+desbloqueo. dev02 desplegó login.php y actividad.php; admin02 instaló db.php y
+auth.php en /var/www/app02.
+Comando: scp ... web02-dev:/var/www/html/; sudo install -m 644 db.php auth.php /var/www/app02/
+
+E76a | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-7
+Título: Aviso de intentos restantes
+Descripción: Tras cada contraseña incorrecta se informa cuántos intentos quedan
+antes del bloqueo (el 4º fallo muestra "Te queda 1 intento"). El mensaje es el
+mismo para usuarios existentes e inexistentes, por lo que no revela qué cuentas
+existen.
+Dónde: navegador > login.php
+
+E76b | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-7
+Título: Bloqueo en el 5º intento fallido
+Descripción: El 5º intento fallido bloquea la cuenta de inmediato y muestra
+"Cuenta bloqueada por 5 intentos fallidos. Podrás intentarlo de nuevo a las
+HH:MM". Mientras dure el bloqueo, cualquier intento (incluso con la contraseña
+correcta) se rechaza y queda registrado como intento con cuenta bloqueada.
+Dónde: navegador > login.php
+
+E77 | 2026-12-08 | Rol: desarrollo | Tarea: T08 | NIST: CM-3, AC-2
+Título: Despliegue del desbloqueo de cuentas por el administrador
+Descripción: Se desplegó la función de desbloqueo (auth.php por admin02;
+actividad.php y estilo.css por dev02). El desbloqueo no modifica registros:
+agrega el evento cuenta_desbloqueada, que anula el bloqueo y reinicia el
+contador. app02 sigue sin permisos UPDATE ni DELETE.
+Comando: scp ... web02-dev:/var/www/html/; sudo install -m 644 auth.php /var/www/app02/
+
+E78 | 2026-12-08 | Rol: auditoría | Tarea: T08 | NIST: AC-2, AU-6
+Título: Listado de cuentas bloqueadas
+Descripción: La Bitácora de actividad muestra las cuentas con bloqueo vigente y
+la hora en que se liberan. El administrador ve el botón Desbloquear; el auditor
+ve la lista sin el botón (si intenta forzar la acción recibe 403 y queda
+registrado).
+Dónde: navegador > actividad.php (admin.rentas02)
+
+E79 | 2026-12-08 | Rol: administración | Tarea: T08 | NIST: AC-2, AU-3
+Título: Desbloqueo de una cuenta por el administrador
+Descripción: admin.rentas02 desbloqueó a auditor02 (formulario con token CSRF).
+La bitácora registra "Cuenta desbloqueada - Desbloqueada por admin.rentas02" con
+fecha e IP, y la lista de cuentas bloqueadas queda vacía.
+Dónde: navegador > actividad.php > Desbloquear
+
+E80 | 2026-12-08 | Rol: administración | Tarea: T12 | NIST: CP-9, SC-28
+Título: Creación y asociación del volumen de respaldos vol-respaldos-02
+Descripción: Se creó un volumen EBS gp3 de 1 GiB en us-east-1a (misma zona que
+bd-02), etiqueta vol-respaldos-02 (vol-0492322ca4ff5dd99), sin cifrado EBS: el
+cifrado se aplica con LUKS dentro del sistema operativo, con una llave que
+controla el administrador. Se asoció a bd-02 como /dev/sdf. Los respaldos quedan
+en un disco distinto del disco del sistema.
+Dónde: EC2 > Volúmenes > Crear volumen > Acciones > Asociar volumen
+
+E81 | 2026-12-08 | Rol: administración | Tarea: T12 | NIST: SC-28(1)
+Título: Identificación del disco y formato LUKS2
+Descripción: lsblk muestra el volumen nuevo como nvme1n1 (1G, sin particiones ni
+sistema de archivos), distinto del disco del sistema nvme0n1. Se ejecutó
+cryptsetup luksFormat --type luks2: la operación exige confirmar con YES en
+mayúsculas (un primer intento con "yes" fue cancelado por la herramienta, lo que
+evita formatear un disco por error) y luego pide la frase de cifrado dos veces.
+La frase no se muestra ni se registra.
+Comando: lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT; sudo cryptsetup luksFormat --type luks2 /dev/nvme1n1
+
+E81b | 2026-12-08 | Rol: administración | Tarea: T12 | NIST: SC-28(1), CP-9
+Título: Apertura del volumen cifrado y montaje en /respaldos
+Descripción: Se abrió el volumen LUKS como /dev/mapper/respaldos02 (pide la
+frase de cifrado), se creó un sistema de archivos ext4 con etiqueta respaldos02
+y se montó en /respaldos con dueño root, grupo administradores02 y permisos
+2770: solo los administradores acceden a los respaldos.
+Comando: cryptsetup open /dev/nvme1n1 respaldos02; mkfs.ext4 -L respaldos02; mount; chown root:administradores02; chmod 2770
+
+E82 | 2026-12-08 | Rol: auditoría | Tarea: T12 | NIST: SC-28(1), SC-13
+Título: Verificación del cifrado LUKS2 del volumen de respaldos
+Descripción: luksDump confirma LUKS versión 2, cifrado aes-xts-plain64 con llave
+de 512 bits y derivación de llave argon2id (resistente a fuerza bruta). lsblk
+muestra nvme1n1 (crypto_LUKS) -> respaldos02 (ext4) -> /respaldos; df indica
+974 MB disponibles. Sin la frase, una copia o snapshot del volumen es ilegible.
+Comando: cryptsetup luksDump /dev/nvme1n1; lsblk; df -h /respaldos; ls -ld /respaldos
+
+E83 | 2026-12-08 | Rol: administración | Tarea: T12 | NIST: SC-28, SC-12, CP-10
+Título: Apertura manual del volumen tras un reinicio
+Descripción: /etc/crypttab (respaldos02 UUID=087c4154-... none luks,noauto) y
+/etc/fstab (/dev/mapper/respaldos02 /respaldos ext4 defaults,noauto,nofail)
+definen el volumen sin guardar la frase en el servidor: tras un reinicio un
+administrador lo abre manualmente y el arranque no falla si sigue cerrado
+(nofail). Se probó el ciclo: desmontar y cerrar (queda crypto_LUKS) y volver a
+abrir con cryptdisks_start y montar.
+Comando: cryptsetup luksUUID; tee -a /etc/crypttab /etc/fstab; umount; cryptsetup close; cryptdisks_start respaldos02; mount /respaldos
