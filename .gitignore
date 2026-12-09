@@ -155,3 +155,32 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ===================================================
+# TI3062-02 · Secretos y datos sensibles: NUNCA al repo
+# ===================================================
+# Llaves SSH y par de llaves AWS
+*.pem
+*.key
+llaves/
+id_*
+
+# Credenciales de la app (db.env) y otros .env
+*.env
+
+# SQL de alta de usuarios (contienen hash y secreto TOTP)
+alta_*.sql
+altas_app.sql
+
+# Respaldo del user data de recuperación
+userdata-*.txt
+
+# Datos originales (patentes reales) y comprimidos
+*.csv
+*.zip
+
+# Sistema operativo / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
