@@ -853,3 +853,252 @@ la app funciona con normalidad (sesión de administradora, 300 vehículos y 577
 pagos). El aviso "No es seguro" se debe a que el certificado es autofirmado: la
 conexión sí está cifrada, pero el navegador no reconoce a quien lo firmó.
 Dónde: navegador > http://18.209.181.66 (redirige a https)
+
+E98 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CP-9, CP-9(8)
+Título: Script de respaldo de MariaDB y programación diaria en bd-02
+Descripción: Se creó /usr/local/sbin/respaldo_bd_02.sh (750 root): verifica que
+/respaldos (LUKS) esté montado y, si está cerrado, no respalda en el disco sin
+cifrar sino que registra el error y termina. Genera un mysqldump consistente
+(--single-transaction) comprimido, con permisos 640 grupo administradores02,
+calcula su suma SHA-256, borra respaldos de más de 7 días y deja un registro en
+el journal (etiqueta respaldo02). cron lo ejecuta cada día a las 03:30.
+Comando: tee /usr/local/sbin/respaldo_bd_02.sh; chmod 750; tee /etc/cron.d/respaldo-ti3062-02 (30 3 * * *)
+
+E99 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CP-9, SI-7
+Título: Ejecución y verificación del respaldo de la base de datos
+Descripción: Se ejecutó el script manualmente: generó
+ti3062_02_2026-12-09_0159.sql.gz (16 KB) y su .sha256 dentro del volumen
+cifrado. sha256sum -c responde OK (el archivo no está dañado ni alterado) y el
+journal registra la ejecución correcta.
+Comando: respaldo_bd_02.sh; ls -l /respaldos/mariadb; sha256sum -c; journalctl -t respaldo02
+
+E100 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CP-9(1), CP-10
+Título: Prueba de restauración de la base de datos
+Descripción: El respaldo se restauró en una base de prueba aparte
+(ti3062_02_restore) para no tocar la base en uso. La comparación muestra los
+mismos totales en la original y en la restaurada: 300 vehículos, 577 pagos y 3
+usuarios de la app. Luego la base de prueba se eliminó. Esto demuestra que el
+respaldo sirve para recuperar los datos.
+Comando: CREATE DATABASE ti3062_02_restore; zcat respaldo | mariadb ti3062_02_restore; SELECT COUNT(*) ... UNION ALL ...; DROP DATABASE
+
+E101 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CP-9, CM-2(3)
+Título: Respaldo de configuración y código web en web-02
+Descripción: Se creó /usr/local/sbin/respaldo_web_02.sh con la misma lógica de
+seguridad (solo respalda si el contenedor LUKS está montado). Empaqueta la
+configuración de Apache, PHP, la app (/etc/app02), el certificado TLS, SSH,
+sudoers, auditd, UFW y el código (/var/www/app02 y /var/www/html). cron lo
+ejecuta cada día a las 03:40. La ejecución manual generó
+web02_config_2026-12-09_0200.tar.gz (108 KB) con suma SHA-256 verificada (OK).
+Las credenciales incluidas quedan protegidas por el cifrado del contenedor.
+Comando: tee /usr/local/sbin/respaldo_web_02.sh; tee /etc/cron.d/respaldo-ti3062-02 (40 3 * * *); respaldo_web_02.sh; sha256sum -c
+
+E102 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CP-9(1), CP-10
+Título: Prueba de restauración de la configuración web
+Descripción: El respaldo se extrajo en una carpeta temporal y se comparó con
+diff contra el sistema en uso: el código web, la configuración de Apache y el
+archivo de credenciales resultaron idénticos (las credenciales no se
+mostraron). La carpeta temporal se eliminó de inmediato porque contenía una
+copia de las credenciales.
+Comando: tar -xzf respaldo -C /tmp/prueba_restauracion; diff -r ...; rm -rf /tmp/prueba_restauracion
+
+E103 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CM-8, CP-9
+Título: Identificación y etiquetado de los volúmenes EBS
+Descripción: Se identificó cada volumen por su instancia asociada y su fecha de
+creación y se etiquetaron los discos raíz como vol-raiz-web-02 y vol-raiz-bd-02
+(vol-respaldos-02 ya tenía nombre). El volumen de 8 GiB sin nombre pertenece a
+srv-coopandes-02 (Evaluación 2) y no se modificó.
+Dónde: EC2 > Volúmenes > Name (editar etiqueta)
+
+E104 | 2026-12-09 | Rol: administración | Tarea: T13 | NIST: CP-9, CP-6
+Título: Snapshots de los volúmenes del proyecto
+Descripción: Se crearon instantáneas de los tres volúmenes (snap-web-02-raiz,
+snap-bd-02-raiz y snap-respaldos-02, descripción "TI3062-02 respaldo
+2026-12-09"), todas en estado Completado. Se guardan en Amazon S3, fuera de las
+instancias, lo que permite recrear un servidor completo si se pierde. El
+snapshot de vol-respaldos-02 sigue cifrado con LUKS aunque EBS indique "No
+cifrado": sin la frase su contenido es ilegible.
+Dónde: EC2 > Volúmenes > Acciones > Crear instantánea; EC2 > Instantáneas
+
+E105 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: AU-2, CM-6
+Título: auditd vigila también sshd_config en web-02
+Descripción: Se agregó la regla -w /etc/ssh/sshd_config -p wa -k ssh_config,
+de modo que se registra cualquier cambio en el archivo principal de SSH además
+de la carpeta sshd_config.d (lo pide la pauta junto a passwd, sudoers y sudo).
+Comando: tee -a /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; auditctl -l | grep ssh
+
+E106 | 2026-12-09 | Rol: auditoría | Tarea: T12 | NIST: AU-2, AU-6, AC-7
+Título: Registro de accesos SSH en web-02
+Descripción: audit02 consultó el reporte de inicios de sesión de auditd: cada
+acceso SSH queda con fecha, usuario, IP de origen y resultado. Se ven accesos
+exitosos (yes) de admin02 y audit02, intentos fallidos (no) por código MFA
+incorrecto y el intento como root (invalid user), lo que confirma que también
+se registran los accesos rechazados. La IP de origen se ocultó en la captura.
+Comando: aureport -l -i
+
+E107 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: AU-2, CM-6
+Título: auditd vigila también sshd_config en bd-02
+Descripción: Se agregó la misma regla sobre /etc/ssh/sshd_config en bd-02 y se
+cargó; auditctl muestra ambas reglas de SSH activas.
+Comando: tee -a /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; auditctl -l | grep ssh
+
+==================================================================
+PRUEBAS DE VALIDACIÓN (tabla de la pauta P1-P8 y pruebas adicionales)
+Formato: ID, objetivo, comando, resultado esperado, resultado obtenido,
+captura y control NIST asociado.
+==================================================================
+
+P1 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: SC-8, AC-3, SI-10
+Título: Acceso a la aplicación desde Internet (80/443)
+Objetivo: Verificar que la app es accesible desde Internet y que inserta y
+lista datos desde la base de datos.
+Comando: navegador > http://18.209.181.66 (redirige a https) > operador02 >
+Registrar 2ª cuota
+Esperado: Aplicación operativa, inserta y lista datos.
+Obtenido: Por HTTPS, operador02 registró el pago N° 578 ("registrado
+correctamente"); P3a confirma 578 pagos en la base y E69 muestra el listado
+de pagos leído desde la base. El puerto 443 responde desde Internet (P2b).
+Captura: P1, P2b, P3a, E69
+Resultado: APROBADA
+
+P2 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: SC-7, SC-7(5), CM-7
+Título: Escaneo de puertos (nmap) a la base de datos desde el exterior
+Objetivo: Verificar que bd-02 no es alcanzable desde Internet.
+Comando: nmap -Pn -sT -p 22,3306 10.2.2.65; nmap -Pn -sT -p 22,80,443,3306 18.209.181.66
+Esperado: Sin acceso; sin IP pública.
+Obtenido: bd-02 (10.2.2.65, solo IP privada, ver E19) responde filtered en
+22 y 3306. En la IP pública de web-02 solo 22, 80 y 443 están abiertos y 3306
+está filtered. Test-NetConnection confirma 443 True y 3306/8080 False.
+Captura: P2, P2b, P2c, E19
+Resultado: APROBADA
+
+P3 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: AC-3, AC-6, IA-2
+Título: Conexión web -> base de datos con el usuario de la aplicación
+Objetivo: Verificar que app02 se conecta desde web-02 y desde ningún otro
+equipo.
+Comando: web-02: mariadb -h 10.2.2.65 -u app02 ti3062_02 -e "SELECT CURRENT_USER(), COUNT(*) ..."
+(contraseña leída de db.env sin mostrarla); bd-02: mariadb -h 10.2.2.65 -u app02 -p ...
+Esperado: Conexión exitosa solo desde web-NN.
+Obtenido: Desde web-02 la conexión es exitosa como app02@10.2.1.110 (578
+pagos). Desde bd-02 MariaDB rechaza la conexión antes de pedir la contraseña:
+"1130 - Host 'ip-10-2-2-65...' is not allowed to connect", porque app02 solo
+existe para la IP de web-02.
+Captura: P3a, P3b
+Resultado: APROBADA
+
+P4 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: SC-7, SC-7(5), AC-4
+Título: Salida a Internet desde bd-02 (ping/curl)
+Objetivo: Verificar que la subred privada no tiene salida a Internet.
+Comando: curl -m 5 -sI https://example.com; ping -c 2 -W 2 8.8.8.8; ip route
+Esperado: Falla.
+Obtenido: curl agota el tiempo y ping pierde el 100 % de los paquetes. La ruta
+por defecto del sistema apunta al router de la VPC (10.2.2.1), pero
+rt-privada-02 no tiene ruta 0.0.0.0/0 (E24), por lo que el tráfico se descarta.
+Captura: P4, E24
+Resultado: APROBADA
+
+P5 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: IA-2, IA-5, AC-6(2), AC-17
+Título: SSH con contraseña o como root
+Objetivo: Verificar que no se puede entrar por SSH con contraseña ni como root.
+Comando: ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive admin02@18.209.181.66;
+ssh -i id_admin02 root@18.209.181.66
+Esperado: Rechazado.
+Obtenido: Ambos intentos terminan en "Permission denied (publickey)" sin
+llegar a pedir contraseña (PasswordAuthentication no, PermitRootLogin no). El
+intento como root queda registrado en auditd como invalid user (E106).
+Captura: P5, P5b, E106
+Resultado: APROBADA
+
+P6 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: IA-2(1), IA-2(2), AC-7
+Título: SSH administrativo sin código TOTP
+Objetivo: Verificar que la llave sola no basta y que se exige el segundo factor.
+Comando: ssh web02-audit con llave válida e ingreso de código 000000
+Esperado: Rechazado.
+Obtenido: Tras 3 códigos incorrectos el servidor corta la conexión ("Too many
+authentication failures"); los intentos fallidos quedan registrados (E106).
+Captura: P6, E106
+Resultado: APROBADA
+
+P7 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: AC-6, AC-6(9), AU-2, AU-3
+Título: Comando no autorizado en sudoers
+Objetivo: Verificar que un usuario no administrador no puede ejecutar comandos
+fuera de sus reglas y que el intento queda auditado.
+Comando: dev02: sudo cat /etc/shadow; audit02: ausearch -k uso_sudo -i -ua 1002 | grep PROCTITLE
+Esperado: Denegado y registrado en auditd.
+Obtenido: sudo responde "I'm sorry dev02. I'm afraid I can't do that" y auditd
+registra el intento con el comando completo (proctitle=sudo cat /etc/shadow).
+La primera evidencia (P7) muestra el mismo rechazo en bd-02 con sudo -l.
+Captura: P7b, P7
+Resultado: APROBADA
+
+P8 | 2026-12-09 | Rol: administración | Tarea: T14 | NIST: SC-28(1), SC-12
+Título: Lectura del volumen LUKS cerrado
+Objetivo: Verificar que los respaldos son ilegibles si el volumen está cerrado.
+Comando: umount /respaldos; cryptsetup close respaldos02; ls -la /respaldos;
+file respaldos02.img; strings respaldos02.img | grep -c -E "DB_PASS|ServerTokens|VirtualHost"
+Esperado: Datos ilegibles.
+Obtenido: /respaldos queda vacío, el archivo se identifica como "LUKS
+encrypted file, ver 2" y hay 0 coincidencias de texto legible aunque contiene
+un respaldo con esos datos. Con la frase, los respaldos vuelven a verse.
+Captura: P8
+Resultado: APROBADA
+
+P9 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: SI-10, SA-11
+Título: Prueba adicional: inyección SQL en el login
+Objetivo: Verificar que la entrada del usuario no se ejecuta como SQL.
+Comando: login con usuario ' OR '1'='1' -- y contraseña cualquiera
+Esperado: Acceso rechazado.
+Obtenido: "Usuario o contraseña incorrectos": las consultas usan sentencias
+preparadas (PDO), la entrada se trata como texto.
+Captura: P9
+Resultado: APROBADA
+
+P10 | 2026-12-08 | Rol: auditoría | Tarea: T14 | NIST: AC-2, AC-2(3)
+Título: Prueba adicional: el usuario por defecto ubuntu ya no puede entrar
+Objetivo: Verificar que no quedan cuentas por defecto con acceso.
+Comando: ssh web02-ubuntu (llave original de AWS)
+Esperado: Rechazado.
+Obtenido: "Permission denied (publickey)": el usuario ubuntu y su sudo sin
+contraseña fueron eliminados (E61, E62).
+Captura: E63
+Resultado: APROBADA
+
+P11 | 2026-12-08 | Rol: auditoría | Tarea: T14 | NIST: AC-3, AC-5, AC-6
+Título: Prueba adicional: roles de la aplicación
+Objetivo: Verificar que cada rol de la app solo accede a sus secciones.
+Comando: operador02 > actividad.php; auditor02 > registrar.php
+Esperado: Acceso denegado y registrado.
+Obtenido: Ambos reciben "Tu rol no tiene permiso para esta sección. El
+intento quedó registrado" y el evento aparece en la bitácora de la app.
+Captura: E70, E72, E74
+Resultado: APROBADA
+
+P12 | 2026-12-08 | Rol: auditoría | Tarea: T14 | NIST: AC-7, AU-2
+Título: Prueba adicional: bloqueo de cuenta por intentos fallidos en la app
+Objetivo: Verificar que la cuenta se bloquea al 5.º intento fallido.
+Comando: login con contraseña incorrecta 5 veces
+Esperado: Aviso de intentos restantes y bloqueo al 5.º intento.
+Obtenido: Al 4.º intento indica "Te queda 1 intento"; al 5.º bloquea la cuenta
+15 minutos con la hora de término; solo un administrador puede desbloquearla.
+Captura: E76a, E76b, E78, E79
+Resultado: APROBADA
+
+P13 | 2026-12-09 | Rol: auditoría | Tarea: T14 | NIST: SC-8, SC-23, CM-7
+Título: Prueba adicional: HTTPS, versiones ocultas y cookie segura
+Objetivo: Verificar el cifrado en tránsito y la configuración segura del servidor.
+Comando: curl -sI http://localhost; curl -skI https://localhost/login.php
+Esperado: Redirección a HTTPS, sin versiones y cookie protegida.
+Obtenido: 301 hacia https, "Server: Apache" sin versión, sin X-Powered-By, y
+cookie con secure, HttpOnly y SameSite=Strict.
+Captura: E96, E97
+Resultado: APROBADA
+
+P14 | 2026-12-09 | Rol: administración | Tarea: T14 | NIST: CP-9(1), CP-10
+Título: Prueba adicional: restauración de respaldos
+Objetivo: Verificar que los respaldos permiten recuperar los datos.
+Comando: restauración en base de prueba y comparación de totales; extracción
+del respaldo web y diff contra el sistema
+Esperado: Datos y configuración idénticos.
+Obtenido: Base original y restaurada con 300 vehículos, 577 pagos y 3
+usuarios; código, Apache y credenciales idénticos.
+Captura: E100, E102
+Resultado: APROBADA
