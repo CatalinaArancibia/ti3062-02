@@ -1,8 +1,8 @@
 # ti3062-02 · Proyecto Integrador de Seguridad Cloud
 
-Sistema web de gestión y planificación del Proyecto Integrador **TI3062 – Seguridad Cloud** (Evaluación 4).
+Sistema web de gestión y planificación del Proyecto Integrador de Seguridad en Infraestructura Cloud y Redes (Evaluación 4) de **TI3062 Gestión de Seguridad de la Información**. Reemplaza al informe tradicional: registra todo el proyecto y genera el documento técnico en PDF desde los datos.
 
-**Estudiante:** Catalina Arancibia · **N° de lista:** 02
+**Autora:** Catalina Arancibia · **N° de lista:** 02 · **Docente:** Daniel Ruz Moreno · INACAP La Serena
 
 ## Enlaces
 
@@ -20,11 +20,32 @@ El repositorio reúne las dos partes del proyecto:
 ### Carpetas y archivos
 
 - `index.html`, `css/`, `js/` → sistema de gestión (HTML, CSS y JavaScript, sin dependencias externas)
+  - `js/store.js` datos y persistencia · `js/app.js` navegación · `js/ui.js` editor genérico de tablas · `js/modulos/` un archivo por módulo
 - `data/proyecto-02.json` → datos del proyecto, fuente del sistema y del PDF
 - `app-caso/` → código de la app desplegada en EC2 (detalles en `app-caso/README.md`)
 - `evidencias/` → capturas de pantalla (E01, E02…) y bitácora de implementación
 - `_redirects` → impide que Cloudflare publique la carpeta `app-caso/`
 - `.gitignore` → excluye llaves, credenciales y datos originales
+
+## Instrucciones de uso
+
+1. Abre https://ti3062-02.pages.dev. El sistema carga los datos de `data/proyecto-02.json`.
+2. Navega por los módulos del menú izquierdo. En cada tabla puedes **Agregar**, **Editar** o eliminar (✕) registros.
+3. Los cambios se guardan automáticamente en el navegador. La cabecera indica de dónde vienen los datos (repositorio o navegador) y la fecha del último cambio.
+4. **Exportar JSON** descarga el proyecto completo como `proyecto-02.json`. Para versionarlo, reemplaza el archivo en `data/` y haz commit.
+5. **Importar JSON** restaura el proyecto completo desde un archivo exportado (por ejemplo, el del repositorio).
+6. **Cargar JSON del repo** descarta los cambios del navegador y vuelve a los datos publicados.
+7. En **Documento PDF**, presiona **Generar PDF** y elige *Guardar como PDF* (A4, con gráficos de fondo). El documento se arma en ese momento con los datos actuales: si se modifica un dato y se vuelve a generar, el PDF refleja el cambio.
+
+### Probarlo en tu computador
+
+El navegador no permite leer el JSON abriendo `index.html` con doble clic, así que se necesita un servidor local:
+
+```
+python -m http.server 8000
+```
+
+Luego abre http://localhost:8000.
 
 ## Módulos del sistema de gestión
 
