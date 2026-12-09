@@ -779,3 +779,77 @@ estaba montado, tras el reinicio del laboratorio), por lo que la prueba se hizo
 sobre el punto de montaje; la regla vigila la ruta igual. Hallazgo: tras cada
 reinicio un administrador debe abrir el volumen antes de los respaldos (E90).
 Comando: touch/rm /respaldos/prueba_auditd; ausearch -k respaldos -i; aureport -k --summary
+
+E90 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: SC-28(1), CP-10
+Título: Reapertura del volumen cifrado de bd-02 tras el reinicio del laboratorio
+Descripción: Tras el reinicio del laboratorio el volumen LUKS de bd-02 estaba
+cerrado (ver E89), como se diseñó: la frase no se guarda en el servidor. Un
+administrador lo abrió con cryptdisks_start (pide la frase) y lo montó;
+mountpoint confirma que /respaldos vuelve a estar montado sobre
+/dev/mapper/respaldos02 antes de configurar los respaldos.
+Comando: cryptdisks_start respaldos02; mount /respaldos; mountpoint /respaldos; df -h /respaldos
+
+E91 | 2026-12-09 | Rol: administración | Tarea: T11 | NIST: SC-7, SC-7(5), AC-4
+Título: Firewall UFW en bd-02
+Descripción: Política por defecto: denegar entrante y permitir saliente. Solo se
+aceptan SSH (22) y MariaDB (3306) desde web-02 (10.2.1.110), que es el bastión y
+el único cliente de la base de datos. Las reglas se agregaron y revisaron con
+ufw show added antes de activar el firewall, y se probó un acceso nuevo
+(bd02-audit) y la app sin cerrar la sesión abierta, para evitar repetir el
+incidente de bloqueo. Complementa al grupo de seguridad sg-bd-02 (defensa en
+profundidad).
+Comando: ufw default deny incoming; ufw default allow outgoing; ufw allow from 10.2.1.110 to any port 22,3306 proto tcp; ufw show added; ufw --force enable; ufw status verbose
+
+E92 | 2026-12-09 | Rol: administración | Tarea: T11 | NIST: SC-7, CM-7
+Título: Firewall UFW en web-02
+Descripción: Política por defecto: denegar entrante y permitir saliente. Solo se
+abren SSH (22, protegido con llave + MFA y limitado por sg-web-02 a la IP de
+administración), HTTP (80, únicamente para redirigir) y HTTPS (443). Todo otro
+puerto entrante queda bloqueado aunque un servicio se instale por error.
+Comando: ufw default deny incoming; ufw allow 22/tcp; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable; ufw status verbose
+
+E93 | 2026-12-09 | Rol: administración | Tarea: T11 | NIST: SC-8, SC-12, SC-17
+Título: Certificado TLS autofirmado para la app en web-02
+Descripción: Se generó un certificado X.509 autofirmado RSA 2048 válido por 365
+días para la IP 18.209.181.66 (CN y subjectAltName). La llave privada queda en
+/etc/ssl/private con permisos 600 de root. Se usa autofirmado porque el
+proyecto no tiene dominio y las autoridades públicas como Let's Encrypt no
+emiten certificados para IP; en producción se usaría un dominio con un
+certificado de una CA pública o ACM.
+Comando: openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj ... -addext subjectAltName=IP:...; chmod 600; openssl x509 -noout -subject -dates
+
+E94 | 2026-12-09 | Rol: administración | Tarea: T11 | NIST: SC-8, SC-8(1), CM-7
+Título: Sitio HTTPS y redirección de HTTP a HTTPS
+Descripción: Se creó el sitio app02-ssl: el puerto 80 solo redirige (301) a
+https://18.209.181.66/ y el puerto 443 sirve la app con TLS 1.2 y 1.3
+únicamente, sin listado de directorios (Options -Indexes) ni .htaccess. Se
+habilitó mod_ssl, se deshabilitó el sitio por defecto 000-default y se
+habilitó app02-ssl.
+Comando: tee /etc/apache2/sites-available/app02-ssl.conf; a2enmod ssl; a2dissite 000-default; a2ensite app02-ssl
+
+E95 | 2026-12-09 | Rol: administración | Tarea: T11 | NIST: CM-7, SI-11
+Título: Ocultar versiones de Apache y PHP
+Descripción: Se creó la configuración ti3062-02-seguridad (ServerTokens Prod,
+ServerSignature Off, TraceEnable Off) y expose_php = Off para PHP. Así las
+respuestas y páginas de error no revelan versiones que un atacante podría usar
+para buscar vulnerabilidades, y se deshabilita el método TRACE. configtest
+responde Syntax OK y Apache se recargó sin cortar el servicio.
+Comando: tee /etc/apache2/conf-available/ti3062-02-seguridad.conf; a2enconf; tee /etc/php/<ver>/apache2/conf.d/99-ti3062-02.ini; apache2ctl configtest; systemctl reload apache2
+
+E96 | 2026-12-09 | Rol: administración | Tarea: T11 | NIST: SC-8, SC-23, CM-7
+Título: Verificación de redirección HTTPS y cabeceras de seguridad
+Descripción: HTTP responde 301 hacia https://18.209.181.66/. Por HTTPS el login
+responde 200 con "Server: Apache" sin número de versión y sin cabecera
+X-Powered-By (PHP oculto). La cookie de sesión APP02SESION sale con los
+atributos secure, HttpOnly y SameSite=Strict: la app activa secure sola al
+detectar HTTPS, así la cookie nunca viaja sin cifrar ni es legible desde
+JavaScript. La sesión mostrada es anónima (curl sin iniciar sesión).
+Comando: curl -sI http://localhost; curl -skI https://localhost/login.php
+
+E97 | 2026-12-09 | Rol: auditoría | Tarea: T11 | NIST: SC-8, SC-17
+Título: Acceso a la app por HTTPS desde el navegador
+Descripción: Al entrar a la app el navegador queda en https://18.209.181.66 y
+la app funciona con normalidad (sesión de administradora, 300 vehículos y 577
+pagos). El aviso "No es seguro" se debe a que el certificado es autofirmado: la
+conexión sí está cifrada, pero el navegador no reconoce a quien lo firmó.
+Dónde: navegador > http://18.209.181.66 (redirige a https)
