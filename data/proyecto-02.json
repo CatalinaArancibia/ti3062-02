@@ -1,39 +1,3981 @@
 {
-    "version": 1,
-    "meta": {
-        "estudiante": "Catalina Arancibia",
-        "numeroLista": "02",
-        "asignatura": "TI3062 Gestión de Seguridad de la Información",
-        "docente": "Daniel Ruz Moreno",
-        "urlSistema": "https://ti3062-02.pages.dev",
-        "urlRepositorio": "https://github.com/CatalinaArancibia/ti3062-02",
-        "actualizado": ""
+  "version": 2,
+  "meta": {
+    "estudiante": "Catalina Arancibia",
+    "numeroLista": "02",
+    "asignatura": "TI3062 Gestión de Seguridad de la Información",
+    "evaluacion": "Evaluación 4 – Proyecto Integrador de Seguridad en Infraestructura Cloud y Redes",
+    "docente": "Daniel Ruz Moreno",
+    "carrera": "Ingeniería en Informática",
+    "sede": "INACAP La Serena",
+    "proyecto": "Registro seguro de pagos de permisos de circulación – Departamento de Rentas",
+    "urlSistema": "https://ti3062-02.pages.dev",
+    "urlRepositorio": "https://github.com/CatalinaArancibia/ti3062-02",
+    "urlApp": "https://18.209.181.66",
+    "actualizado": "2026-12-09T05:00:00.000Z"
+  },
+  "hitos": [
+    {
+      "id": "H1",
+      "nombre": "Análisis y diseño",
+      "fecha": "2026-12-07",
+      "descripcion": "Problemática, requerimientos, alternativas cloud y controles NIST definidos."
     },
-    "hitos": [],
-    "tareas": [],
-    "problematica": {
-        "contexto": "",
-        "actores": [],
-        "procesos": [],
-        "necesidades": [],
-        "caracteristicas": [],
-        "dependencias": [],
-        "limitaciones": []
+    {
+      "id": "H2",
+      "nombre": "Red y servidores en AWS",
+      "fecha": "2026-12-07",
+      "descripcion": "VPC-02, subredes, rutas, Security Groups e instancias web-02 y bd-02 operativas."
     },
-    "requerimientos": [],
-    "alternativas": [],
-    "seleccion": {
-        "proveedor": "",
-        "zonaDisponibilidad": "",
-        "justificacion": ""
+    {
+      "id": "H3",
+      "nombre": "Aplicación del caso operativa",
+      "fecha": "2026-12-08",
+      "descripcion": "Base de datos y app PHP con login MFA, roles y bitácora desplegadas."
     },
-    "controles": [],
-    "bitacora": [],
-    "evidencias": [],
-    "pruebas": [],
-    "hallazgos": [],
-    "cia": [],
-    "riesgos": [],
-    "gobierno": [],
-    "mejoras": []
+    {
+      "id": "H4",
+      "nombre": "Endurecimiento completo",
+      "fecha": "2026-12-09",
+      "descripcion": "Usuarios por rol, SSH con llave + MFA, UFW, HTTPS, LUKS y auditd en ambas instancias."
+    },
+    {
+      "id": "H5",
+      "nombre": "Disponibilidad y respaldo",
+      "fecha": "2026-12-09",
+      "descripcion": "Respaldos diarios cifrados, restauración probada y snapshots."
+    },
+    {
+      "id": "H6",
+      "nombre": "Validación y evaluación",
+      "fecha": "2026-12-09",
+      "descripcion": "Pruebas P1-P8 y adicionales, hallazgos, CIA, riesgos residuales y Gobierno TI."
+    },
+    {
+      "id": "H7",
+      "nombre": "Entrega y defensa",
+      "fecha": "2026-12-11",
+      "descripcion": "Sistema publicado, PDF generado, repositorio final y defensa oral."
+    }
+  ],
+  "tareas": [
+    {
+      "id": "T01",
+      "nombre": "Análisis de la problemática y requerimientos",
+      "hito": "H1",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-03",
+      "fin": "2026-12-05",
+      "dependencia": "",
+      "estado": "Completada",
+      "descripcion": "Contexto, actores, procesos, características, RF y RNF del caso."
+    },
+    {
+      "id": "T02",
+      "nombre": "Comparación de alternativas cloud y costos",
+      "hito": "H1",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-05",
+      "fin": "2026-12-06",
+      "dependencia": "T01",
+      "estado": "Completada",
+      "descripcion": "AWS, Azure y Google Cloud con calculadora oficial; selección justificada."
+    },
+    {
+      "id": "T03",
+      "nombre": "Diseño de arquitectura y controles NIST",
+      "hito": "H1",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-06",
+      "fin": "2026-12-07",
+      "dependencia": "T02",
+      "estado": "Completada",
+      "descripcion": "Topología VPC-02, componentes con control de acceso y controles NIST SP 800-53 Rev. 5."
+    },
+    {
+      "id": "T04",
+      "nombre": "VPC, subredes, IGW y tablas de rutas",
+      "hito": "H2",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-07",
+      "fin": "2026-12-07",
+      "dependencia": "T03",
+      "estado": "Completada",
+      "descripcion": "VPC-02 10.2.0.0/16, subred pública y privada, IGW-02, rt-publica-02 y rt-privada-02."
+    },
+    {
+      "id": "T05",
+      "nombre": "Security Groups con mínimo privilegio",
+      "hito": "H2",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-07",
+      "fin": "2026-12-07",
+      "dependencia": "T04",
+      "estado": "Completada",
+      "descripcion": "sg-web-02 y sg-bd-02 según la tabla de especificaciones."
+    },
+    {
+      "id": "T06",
+      "nombre": "Instancias EC2 y salida temporal",
+      "hito": "H2",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-07",
+      "fin": "2026-12-07",
+      "dependencia": "T05",
+      "estado": "Completada",
+      "descripcion": "web-02 y bd-02 (Ubuntu, t3.micro, IMDSv2), EIP, NAT temporal y su eliminación."
+    },
+    {
+      "id": "T07",
+      "nombre": "Base de datos MariaDB y usuario de la aplicación",
+      "hito": "H3",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-08",
+      "fin": "2026-12-08",
+      "dependencia": "T06",
+      "estado": "Completada",
+      "descripcion": "Aseguramiento, bind-address, esquema relacionado, usuario app02 y carga seudonimizada."
+    },
+    {
+      "id": "T08",
+      "nombre": "Aplicación web del caso",
+      "hito": "H3",
+      "rol": "desarrollo",
+      "responsable": "Catalina Arancibia (dev02)",
+      "inicio": "2026-12-08",
+      "fin": "2026-12-08",
+      "dependencia": "T07",
+      "estado": "Completada",
+      "descripcion": "App PHP: listado, registro, login con MFA, roles, bloqueo y bitácora de eventos."
+    },
+    {
+      "id": "T09",
+      "nombre": "Usuarios, grupos y sudoers por rol",
+      "hito": "H4",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-08",
+      "fin": "2026-12-08",
+      "dependencia": "T06",
+      "estado": "Completada",
+      "descripcion": "admin02, dev02, audit02, directorios por área y reglas sudo específicas."
+    },
+    {
+      "id": "T10",
+      "nombre": "SSH con llaves ED25519 y MFA TOTP",
+      "hito": "H4",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-08",
+      "fin": "2026-12-08",
+      "dependencia": "T09",
+      "estado": "Completada",
+      "descripcion": "Llaves por usuario, Google Authenticator, sshd endurecido, bastión y eliminación de ubuntu."
+    },
+    {
+      "id": "T11",
+      "nombre": "Firewall de host, HTTPS y versiones ocultas",
+      "hito": "H4",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dependencia": "T08, T10",
+      "estado": "Completada",
+      "descripcion": "UFW en ambas instancias, certificado TLS, redirección HTTPS y ServerTokens Prod."
+    },
+    {
+      "id": "T12",
+      "nombre": "Cifrado LUKS y auditoría auditd",
+      "hito": "H4",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-08",
+      "fin": "2026-12-09",
+      "dependencia": "T09",
+      "estado": "Completada",
+      "descripcion": "Volumen y contenedor LUKS en /respaldos y reglas auditd en ambas instancias."
+    },
+    {
+      "id": "T13",
+      "nombre": "Respaldos, restauración y snapshots",
+      "hito": "H5",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dependencia": "T12",
+      "estado": "Completada",
+      "descripcion": "Scripts cron diarios hacia LUKS, restauración probada y snapshots de los volúmenes."
+    },
+    {
+      "id": "T14",
+      "nombre": "Pruebas de validación",
+      "hito": "H6",
+      "rol": "auditoría",
+      "responsable": "Catalina Arancibia (audit02)",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dependencia": "T11, T13",
+      "estado": "Completada",
+      "descripcion": "Pruebas P1-P8 de la pauta y pruebas adicionales P9-P14."
+    },
+    {
+      "id": "T15",
+      "nombre": "Hallazgos, CIA, riesgos y Gobierno TI",
+      "hito": "H6",
+      "rol": "auditoría",
+      "responsable": "Catalina Arancibia (audit02)",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dependencia": "T14",
+      "estado": "Completada",
+      "descripcion": "Clasificación de hallazgos, análisis CIA, riesgos residuales y acciones de mejora."
+    },
+    {
+      "id": "T16",
+      "nombre": "Sistema web de gestión",
+      "hito": "H7",
+      "rol": "desarrollo",
+      "responsable": "Catalina Arancibia (dev02)",
+      "inicio": "2026-12-03",
+      "fin": "2026-12-09",
+      "dependencia": "T01",
+      "estado": "En curso",
+      "descripcion": "Módulos, persistencia en el navegador, exportación/importación JSON y publicación."
+    },
+    {
+      "id": "T17",
+      "nombre": "Documento PDF y repositorio final",
+      "hito": "H7",
+      "rol": "desarrollo",
+      "responsable": "Catalina Arancibia (dev02)",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-10",
+      "dependencia": "T15, T16",
+      "estado": "En curso",
+      "descripcion": "Generación del PDF desde los datos, README y JSON final en el repositorio."
+    },
+    {
+      "id": "T18",
+      "nombre": "Defensa y demostración en vivo",
+      "hito": "H7",
+      "rol": "administración",
+      "responsable": "Catalina Arancibia (admin02)",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-11",
+      "dependencia": "T17",
+      "estado": "Pendiente",
+      "descripcion": "Infraestructura encendida, demostración de pruebas y regeneración del PDF."
+    }
+  ],
+  "problematica": {
+    "contexto": "El Departamento de Rentas de una municipalidad registra el pago de los permisos de circulación, que los contribuyentes pueden pagar en dos cuotas. Hoy el registro se hace en planillas compartidas que contienen patentes reales, sin control de acceso por persona, sin respaldo automático y sin trazabilidad de quién registra o modifica un pago. Con la entrada en vigencia de la Ley 21.719 de protección de datos personales (diciembre de 2026), la municipalidad necesita una aplicación web segura en la nube que proteja los datos de los contribuyentes, asegure la integridad de los montos y esté disponible en los períodos de pago (marzo y agosto).",
+    "actores": [
+      {
+        "nombre": "Operador de Rentas",
+        "rol": "Registra los pagos de 1ª y 2ª cuota y consulta los pendientes.",
+        "impacto": "Si se suplanta su cuenta se pueden registrar pagos falsos; requiere MFA y permisos solo de registro."
+      },
+      {
+        "nombre": "Administradora de Rentas",
+        "rol": "Supervisa el registro, revisa la bitácora y desbloquea cuentas.",
+        "impacto": "Tiene el mayor privilegio de la app; su cuenta es objetivo prioritario y debe quedar auditada."
+      },
+      {
+        "nombre": "Auditoría interna",
+        "rol": "Revisa la bitácora de actividad sin poder registrar pagos.",
+        "impacto": "Garantiza la separación de funciones; si no existe, nadie controla al administrador."
+      },
+      {
+        "nombre": "Contribuyentes",
+        "rol": "Titulares de los vehículos y de los datos personales tratados.",
+        "impacto": "Una filtración de patentes los expone y genera responsabilidad legal para la municipalidad (Ley 21.719)."
+      },
+      {
+        "nombre": "Equipo TI municipal",
+        "rol": "Administración (admin02), desarrollo (dev02) y auditoría TI (audit02) de la infraestructura.",
+        "impacto": "Sus accesos privilegiados (SSH, sudo) son el punto más crítico; se separan por rol y se auditan."
+      },
+      {
+        "nombre": "Proveedor cloud (AWS)",
+        "rol": "Provee la red, el cómputo y el almacenamiento (modelo de responsabilidad compartida).",
+        "impacto": "Una falla de la zona de disponibilidad afecta el servicio; la configuración segura es responsabilidad de la municipalidad."
+      }
+    ],
+    "procesos": [
+      {
+        "nombre": "Registro de pago de cuota",
+        "impacto": "Debe ser íntegro y trazable: cada pago queda con usuario, fecha y origen."
+      },
+      {
+        "nombre": "Consulta de vehículos con 2ª cuota pendiente",
+        "impacto": "Base de la cobranza; requiere disponibilidad en los períodos de pago."
+      },
+      {
+        "nombre": "Control y auditoría de accesos",
+        "impacto": "Hoy inexistente; se incorpora bitácora de la app, auditd y registro de sudo."
+      },
+      {
+        "nombre": "Respaldo y recuperación de la información",
+        "impacto": "Hoy manual o inexistente; se automatiza con respaldos cifrados y restauración probada."
+      }
+    ],
+    "necesidades": [
+      "Proteger la confidencialidad de los datos de los contribuyentes (Ley 21.719).",
+      "Asegurar la integridad de los montos y que cada registro sea atribuible a una persona.",
+      "Mantener el servicio disponible en los períodos de pago de marzo y agosto.",
+      "Contar con trazabilidad de accesos y acciones privilegiadas.",
+      "Recuperar la información ante una falla o un error humano."
+    ],
+    "caracteristicas": [
+      {
+        "nombre": "Datos personales identificables",
+        "descripcion": "Las patentes permiten identificar al contribuyente.",
+        "diseno": "Seudonimización (IDs V000001), base de datos en subred privada sin IP pública y respaldos cifrados con LUKS."
+      },
+      {
+        "nombre": "Varios perfiles con distinta autorización",
+        "descripcion": "Operadores, administración y auditoría usan el mismo sistema.",
+        "diseno": "RBAC en la app (3 roles) y en el sistema operativo (3 grupos con sudo específico), separación de funciones."
+      },
+      {
+        "nombre": "Operaciones financieras que deben ser atribuibles",
+        "descripcion": "Un pago mal registrado afecta la recaudación.",
+        "diseno": "Usuario de BD solo con SELECT e INSERT, bitácora de eventos de solo inserción y auditd con auid."
+      },
+      {
+        "nombre": "Uso concentrado en períodos de pago",
+        "descripcion": "La demanda se concentra en marzo y agosto.",
+        "diseno": "App liviana en t3.micro con posibilidad de escalar verticalmente; respaldos diarios y snapshots para recuperar rápido."
+      },
+      {
+        "nombre": "Acceso administrativo remoto",
+        "descripcion": "El equipo TI administra los servidores por Internet.",
+        "diseno": "SSH solo con llave ED25519 + TOTP, sin root ni contraseña, SG a la IP de administración y bastión para bd-02."
+      }
+    ],
+    "dependencias": [
+      {
+        "nombre": "AWS región us-east-1, zona us-east-1a",
+        "impacto": "Toda la infraestructura depende de una sola zona: simplifica la red y evita costos entre zonas, pero es un punto único de falla."
+      },
+      {
+        "nombre": "Internet Gateway (IGW-02)",
+        "impacto": "Única entrada de los usuarios a la app; la subred privada no depende de él."
+      },
+      {
+        "nombre": "MariaDB 11.8 en bd-02",
+        "impacto": "La app no funciona sin la base de datos; por eso se respalda a diario y se probó su restauración."
+      },
+      {
+        "nombre": "Aplicación Google Authenticator (TOTP)",
+        "impacto": "El acceso SSH y a la app requiere el celular del usuario; su pérdida bloquea el acceso."
+      },
+      {
+        "nombre": "Repositorios de paquetes de Ubuntu",
+        "impacto": "bd-02 necesitó una salida temporal (NAT) para instalar paquetes; las actualizaciones futuras requieren reabrirla de forma controlada."
+      },
+      {
+        "nombre": "GitHub y Cloudflare Pages",
+        "impacto": "Alojan el sistema de gestión y su historial; no afectan a la app del caso."
+      }
+    ],
+    "limitaciones": [
+      {
+        "nombre": "AWS Academy sin IAM, CloudTrail ni cifrado de EBS",
+        "impacto": "Identidad, MFA, auditoría y cifrado en reposo se implementan en el sistema operativo (usuarios, TOTP, auditd, LUKS)."
+      },
+      {
+        "nombre": "Sesiones de laboratorio de 4 horas",
+        "impacto": "Cada reinicio deja cerrados los volúmenes LUKS; un administrador debe abrirlos antes de los respaldos."
+      },
+      {
+        "nombre": "Una sola zona de disponibilidad e instancias únicas",
+        "impacto": "No hay alta disponibilidad; la continuidad se apoya en respaldos y snapshots."
+      },
+      {
+        "nombre": "Sin dominio propio",
+        "impacto": "Se usa un certificado TLS autofirmado; el navegador muestra advertencia."
+      },
+      {
+        "nombre": "Créditos limitados",
+        "impacto": "Se usan t3.micro y MariaDB en EC2 en lugar de RDS, ALB o NAT permanente."
+      }
+    ]
+  },
+  "requerimientos": [
+    {
+      "id": "RF-01",
+      "tipo": "Funcional",
+      "descripcion": "El sistema autentica a cada usuario con usuario, contraseña y código TOTP.",
+      "controles": [
+        "IA-2",
+        "IA-2(1)",
+        "IA-5"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-02",
+      "tipo": "Funcional",
+      "descripcion": "El sistema ofrece tres roles (administrador, operador y auditor) con permisos distintos.",
+      "controles": [
+        "AC-3",
+        "AC-5",
+        "AC-6"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-03",
+      "tipo": "Funcional",
+      "descripcion": "El operador registra el pago de una cuota mediante un formulario que inserta en la base de datos.",
+      "controles": [
+        "SI-10",
+        "AC-3"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-04",
+      "tipo": "Funcional",
+      "descripcion": "El sistema lista los pagos registrados y los vehículos con 2ª cuota pendiente desde la base de datos.",
+      "controles": [
+        "AC-3"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-05",
+      "tipo": "Funcional",
+      "descripcion": "El administrador y el auditor consultan la bitácora de actividad de la app.",
+      "controles": [
+        "AU-2",
+        "AU-3",
+        "AU-6"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-06",
+      "tipo": "Funcional",
+      "descripcion": "La cuenta se bloquea al 5.º intento fallido y solo un administrador puede desbloquearla.",
+      "controles": [
+        "AC-7",
+        "AC-2"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-07",
+      "tipo": "Funcional",
+      "descripcion": "La base de datos y la configuración se respaldan cada día y pueden restaurarse.",
+      "controles": [
+        "CP-9",
+        "CP-10"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-01",
+      "tipo": "Seguridad",
+      "descripcion": "La base de datos no es accesible desde Internet: subred privada, sin IP pública y solo desde sg-web-02.",
+      "controles": [
+        "SC-7",
+        "SC-7(5)",
+        "AC-4"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-02",
+      "tipo": "Seguridad",
+      "descripcion": "Todo el tráfico de la app viaja cifrado con HTTPS (TLS 1.2 o superior).",
+      "controles": [
+        "SC-8",
+        "SC-8(1)",
+        "SC-23"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-03",
+      "tipo": "Seguridad",
+      "descripcion": "Los respaldos se almacenan cifrados en reposo (LUKS2).",
+      "controles": [
+        "SC-28",
+        "SC-28(1)",
+        "SC-12"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-04",
+      "tipo": "Seguridad",
+      "descripcion": "Cada usuario y servicio tiene solo los privilegios necesarios (SO, sudo y BD).",
+      "controles": [
+        "AC-6",
+        "AC-6(9)",
+        "AC-5"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-05",
+      "tipo": "Seguridad",
+      "descripcion": "El acceso administrativo por SSH exige llave ED25519 y código TOTP, sin root ni contraseña.",
+      "controles": [
+        "IA-2(1)",
+        "AC-17",
+        "IA-5"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-06",
+      "tipo": "Seguridad",
+      "descripcion": "Las acciones privilegiadas y los accesos quedan registrados y los revisa un rol distinto.",
+      "controles": [
+        "AU-2",
+        "AU-12",
+        "AU-6",
+        "AC-5"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-07",
+      "tipo": "Seguridad",
+      "descripcion": "Los datos de los contribuyentes se tratan seudonimizados (Ley 21.719).",
+      "controles": [
+        "SI-19",
+        "PT-2"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-08",
+      "tipo": "Seguridad",
+      "descripcion": "Las credenciales de la base de datos no están en el código publicado.",
+      "controles": [
+        "IA-5",
+        "CM-6"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-09",
+      "tipo": "Disponibilidad",
+      "descripcion": "La zona de disponibilidad está justificada y existen snapshots de todos los volúmenes (RPO 24 h).",
+      "controles": [
+        "CP-9",
+        "CP-6"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-10",
+      "tipo": "Disponibilidad",
+      "descripcion": "El servicio puede recuperarse desde respaldo en menos de 1 hora (RTO).",
+      "controles": [
+        "CP-10",
+        "CP-9(1)"
+      ],
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-11",
+      "tipo": "Rendimiento",
+      "descripcion": "Los listados responden en menos de 2 segundos con hasta 1.000 registros en t3.micro.",
+      "controles": [
+        "SC-5"
+      ],
+      "prioridad": "Media"
+    },
+    {
+      "id": "RNF-12",
+      "tipo": "Rendimiento",
+      "descripcion": "Las consultas usan claves primarias, foráneas e índice único para evitar recorridos completos y duplicados.",
+      "controles": [
+        "SI-10"
+      ],
+      "prioridad": "Media"
+    }
+  ],
+  "alternativas": [
+    {
+      "id": "ALT-1",
+      "proveedor": "AWS",
+      "servicio": "2 × EC2 t3.micro (2 vCPU, 1 GiB) + EBS gp3 17 GiB + IPv4 pública + snapshots",
+      "seguridad": "VPC propia con subredes y tablas de rutas, Security Groups con origen por SG, NACL, EBS cifrable (no disponible en Academy).",
+      "disponibilidad": "Varias zonas por región; snapshots EBS en S3 (11 nueves de durabilidad).",
+      "costo": 21.04,
+      "detalleCosto": "EC2 2 × USD 7,59 + EBS 17 GiB × 0,08 = 1,36 + IPv4 0,005 × 730 h = 3,65 + snapshots ~0,85",
+      "fuente": "AWS Pricing Calculator (calculator.aws) · t3.micro on-demand us-east-1 USD 0,0104/h (aws.amazon.com/ec2/instance-types/t3)",
+      "beneficios": "Disponible en AWS Academy, modelo de red idéntico al diseño exigido, snapshots nativos, amplia documentación.",
+      "limitaciones": "En Academy no hay IAM, CloudTrail ni cifrado EBS; sesiones de 4 h.",
+      "riesgos": "Dependencia de una sola zona en el diseño actual; costo de IPv4 pública.",
+      "seleccionada": true
+    },
+    {
+      "id": "ALT-2",
+      "proveedor": "Microsoft Azure",
+      "servicio": "2 × VM B1s (1 vCPU, 1 GiB) + 2 discos Standard SSD E4 + IP pública estándar",
+      "seguridad": "VNet con subredes, NSG por subred/NIC, Azure Bastion (costo adicional), cifrado de disco por defecto.",
+      "disponibilidad": "Zonas de disponibilidad en East US; snapshots de disco administrado.",
+      "costo": 23.63,
+      "detalleCosto": "VM 2 × USD 7,59 + 2 discos E4 × ~2,40 + IP pública 0,005 × 730 h = 3,65",
+      "fuente": "Calculadora de precios de Azure (azure.microsoft.com/pricing/calculator) · B1s East US USD 0,0104/h",
+      "beneficios": "Cifrado de disco incluido, integración con Microsoft Entra ID.",
+      "limitaciones": "Sin acceso de laboratorio en la asignatura; B1s tiene 1 vCPU.",
+      "riesgos": "Curva de aprendizaje y costo adicional de Bastion para acceso seguro.",
+      "seleccionada": false
+    },
+    {
+      "id": "ALT-3",
+      "proveedor": "Google Cloud",
+      "servicio": "2 × Compute Engine e2-micro (2 vCPU compartidas, 1 GB) + Persistent Disk balanceado 20 GB + IP externa",
+      "seguridad": "VPC global con reglas de firewall por etiqueta, Identity-Aware Proxy para SSH, cifrado por defecto.",
+      "disponibilidad": "Zonas en us-east1; snapshots programables de discos.",
+      "costo": 17.87,
+      "detalleCosto": "VM 2 × USD 6,11 + PD 20 GB × 0,10 = 2,00 + IP externa 0,005 × 730 h = 3,65",
+      "fuente": "Google Cloud Pricing Calculator (cloud.google.com/products/calculator) · e2-micro us-east1",
+      "beneficios": "Menor costo, una e2-micro gratuita en el nivel gratuito, cifrado por defecto.",
+      "limitaciones": "Sin cuenta de laboratorio en la asignatura; vCPU compartida.",
+      "riesgos": "Rendimiento variable de vCPU compartida en picos de pago.",
+      "seleccionada": false
+    }
+  ],
+  "seleccion": {
+    "proveedor": "AWS",
+    "zonaDisponibilidad": "us-east-1a (use1-az6)",
+    "justificacion": "Se selecciona AWS porque cumple todos los RF y RNF con un modelo de red idéntico al diseño (VPC, subred privada sin ruta a Internet, Security Group con origen sg-web-02: RNF-01), permite snapshots de todos los volúmenes (RNF-09) y es el único proveedor disponible en la asignatura (AWS Academy). Google Cloud es aproximadamente USD 3 más barato al mes, pero no hay acceso de laboratorio y su vCPU compartida es menos predecible en los períodos de pago (RNF-11). Las limitaciones de Academy (sin IAM, CloudTrail ni cifrado EBS) se compensan con controles en el sistema operativo: TOTP (RNF-05), auditd (RNF-06) y LUKS (RNF-03).",
+    "zonaJustificacion": "Ambas subredes están en us-east-1a para que el tráfico web-BD no salga de la zona (menor latencia, RNF-11, y sin costo de transferencia entre zonas). El riesgo de punto único de falla se acepta y se mitiga con respaldos diarios cifrados y snapshots (RNF-09, RNF-10); queda registrado como riesgo residual RR-01.",
+    "gobiernoTI": "La selección se alinea con la gobernanza municipal: el proveedor ofrece cumplimiento certificado (ISO 27001, SOC 2), el modelo de responsabilidad compartida queda explícito (AWS protege la infraestructura física; la municipalidad configura red, identidades, cifrado y respaldos) y el costo mensual estimado (~USD 21) es predecible y controlable."
+  },
+  "componentes": [
+    {
+      "nombre": "Usuarios del sistema operativo",
+      "tipo": "Identidad",
+      "control": "admin02, dev02 y audit02 con grupos funcionales, sudo por comandos y TOTP.",
+      "rol": "Impide que una sola cuenta tenga todo el poder y deja cada acción atribuible."
+    },
+    {
+      "nombre": "Roles de la aplicación",
+      "tipo": "Identidad",
+      "control": "administrador, operador y auditor; la sesión valida el rol en cada página.",
+      "rol": "Cada persona solo ve y hace lo que su función requiere; los intentos denegados se registran."
+    },
+    {
+      "nombre": "Endpoints web (login, index, registrar, actividad, logout)",
+      "tipo": "Aplicación",
+      "control": "HTTPS, sesión con cookie secure/HttpOnly/SameSite, CSRF en formularios POST, CSP.",
+      "rol": "Protege la sesión y evita que otro sitio envíe acciones en nombre del usuario."
+    },
+    {
+      "nombre": "Interfaz de datos (PDO hacia MariaDB)",
+      "tipo": "Aplicación",
+      "control": "Usuario app02@10.2.1.110 con SELECT e INSERT, consultas preparadas, credenciales en /etc/app02/db.env.",
+      "rol": "Aunque la app sea vulnerada, no puede borrar ni modificar datos ni conectarse desde otro equipo."
+    },
+    {
+      "nombre": "Base de datos MariaDB (bd-02)",
+      "tipo": "Red",
+      "control": "Subred privada, sin IP pública, sg-bd-02 solo desde sg-web-02, UFW y bind-address 10.2.2.65.",
+      "rol": "Solo web-02 llega al puerto 3306; desde Internet no existe ruta."
+    },
+    {
+      "nombre": "Acceso SSH y bastión (web-02)",
+      "tipo": "Red",
+      "control": "Llave ED25519 + TOTP, AllowGroups, MaxAuthTries 3, PermitOpen solo hacia bd-02:22.",
+      "rol": "web-02 es la única puerta de administración hacia bd-02."
+    },
+    {
+      "nombre": "Consola y cuenta AWS Academy",
+      "tipo": "Proveedor",
+      "control": "Acceso con credenciales del laboratorio; sin IAM administrable.",
+      "rol": "Límite de responsabilidad compartida; se documenta como riesgo residual."
+    }
+  ],
+  "controles": [
+    {
+      "codigo": "AC-2",
+      "nombre": "Gestión de cuentas",
+      "capa": "Identidad",
+      "riesgo": "Cuentas por defecto o compartidas sin responsable.",
+      "punto": "Usuarios por rol en web-02 y bd-02; eliminación de ubuntu; desbloqueo de cuentas solo por administrador.",
+      "requerimientos": [
+        "RF-06",
+        "RNF-04"
+      ],
+      "evidencias": [
+        "E41",
+        "E46",
+        "E61",
+        "E62",
+        "E79"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-3",
+      "nombre": "Aplicación de acceso",
+      "capa": "Aplicación",
+      "riesgo": "Un usuario accede a funciones de otro rol.",
+      "punto": "Validación de rol en cada página de la app (requerir_login).",
+      "requerimientos": [
+        "RF-02",
+        "RF-03",
+        "RF-04"
+      ],
+      "evidencias": [
+        "E70",
+        "E72"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-4",
+      "nombre": "Control de flujo de información",
+      "capa": "Red",
+      "riesgo": "Tráfico no autorizado entre Internet y la base de datos.",
+      "punto": "Tablas de rutas: privada sin 0.0.0.0/0; sg-bd-02 con origen sg-web-02.",
+      "requerimientos": [
+        "RNF-01"
+      ],
+      "evidencias": [
+        "E10",
+        "E14",
+        "E24"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-5",
+      "nombre": "Separación de funciones",
+      "capa": "Identidad",
+      "riesgo": "Una misma persona administra y se audita a sí misma.",
+      "punto": "Grupos administración, desarrollo y auditoría; auditor revisa auditd y la bitácora de la app.",
+      "requerimientos": [
+        "RF-02",
+        "RNF-04",
+        "RNF-06"
+      ],
+      "evidencias": [
+        "E41",
+        "E87",
+        "E89"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-6",
+      "nombre": "Mínimo privilegio",
+      "capa": "Identidad",
+      "riesgo": "Privilegios excesivos amplían el daño de una cuenta comprometida.",
+      "punto": "sudoers con comandos específicos; usuario app02 sin UPDATE ni DELETE.",
+      "requerimientos": [
+        "RNF-04"
+      ],
+      "evidencias": [
+        "E44",
+        "E47",
+        "E34",
+        "E64"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-6(9)",
+      "nombre": "Registro del uso de funciones privilegiadas",
+      "capa": "Identidad",
+      "riesgo": "Uso de sudo sin trazabilidad.",
+      "punto": "Regla auditd uso_sudo sobre el binario real de sudo-rs.",
+      "requerimientos": [
+        "RNF-06"
+      ],
+      "evidencias": [
+        "E86",
+        "P7b"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-7",
+      "nombre": "Intentos de acceso fallidos",
+      "capa": "Identidad",
+      "riesgo": "Fuerza bruta contra contraseñas y códigos.",
+      "punto": "Bloqueo de cuenta al 5.º intento en la app; MaxAuthTries 3 y límite de TOTP en SSH.",
+      "requerimientos": [
+        "RF-06",
+        "RNF-05"
+      ],
+      "evidencias": [
+        "E76b",
+        "P6"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-8",
+      "nombre": "Aviso de uso del sistema",
+      "capa": "Identidad",
+      "riesgo": "Uso no autorizado sin advertencia legal.",
+      "punto": "Banner /etc/issue.net en SSH de ambas instancias.",
+      "requerimientos": [
+        "RNF-05"
+      ],
+      "evidencias": [
+        "E52",
+        "E58"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-12",
+      "nombre": "Cierre de sesión",
+      "capa": "Aplicación",
+      "riesgo": "Sesiones abiertas reutilizadas por terceros.",
+      "punto": "Expiración por inactividad de 15 min en la app; ClientAliveInterval/CountMax en SSH.",
+      "requerimientos": [
+        "RF-01"
+      ],
+      "evidencias": [
+        "E52"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AC-17",
+      "nombre": "Acceso remoto",
+      "capa": "Red",
+      "riesgo": "Acceso administrativo remoto inseguro.",
+      "punto": "SSH endurecido, SG a IP de administración y bastión ProxyJump hacia bd-02.",
+      "requerimientos": [
+        "RNF-05"
+      ],
+      "evidencias": [
+        "E52",
+        "E58",
+        "E59"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AU-2",
+      "nombre": "Registro de eventos",
+      "capa": "Identidad",
+      "riesgo": "Acciones críticas sin registro.",
+      "punto": "Bitácora eventos_app y reglas auditd (passwd, sudoers, sshd_config, sudo, accesos SSH).",
+      "requerimientos": [
+        "RF-05",
+        "RNF-06"
+      ],
+      "evidencias": [
+        "E74",
+        "E86",
+        "E88",
+        "E106"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AU-3",
+      "nombre": "Contenido de los registros",
+      "capa": "Identidad",
+      "riesgo": "Registros sin identidad, hora u origen.",
+      "punto": "Eventos con usuario, fecha, IP y detalle; auditd con auid de la persona real.",
+      "requerimientos": [
+        "RF-05"
+      ],
+      "evidencias": [
+        "E87",
+        "E74"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AU-6",
+      "nombre": "Revisión de registros",
+      "capa": "Identidad",
+      "riesgo": "Registros que nadie revisa.",
+      "punto": "audit02 revisa con ausearch/aureport; auditor de la app revisa la bitácora.",
+      "requerimientos": [
+        "RF-05",
+        "RNF-06"
+      ],
+      "evidencias": [
+        "E87",
+        "E89",
+        "E71"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "AU-12",
+      "nombre": "Generación de registros",
+      "capa": "Identidad",
+      "riesgo": "Componentes sin capacidad de auditoría.",
+      "punto": "auditd activo con reglas persistentes en ambas instancias.",
+      "requerimientos": [
+        "RNF-06"
+      ],
+      "evidencias": [
+        "E86",
+        "E88"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "CM-6",
+      "nombre": "Configuración segura",
+      "capa": "Proveedor",
+      "riesgo": "Configuraciones por defecto inseguras.",
+      "punto": "MariaDB asegurado, bind-address, sshd y Apache endurecidos, credenciales en archivo 640.",
+      "requerimientos": [
+        "RNF-08"
+      ],
+      "evidencias": [
+        "E27",
+        "E28",
+        "E32"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "CM-7",
+      "nombre": "Funcionalidad mínima",
+      "capa": "Red",
+      "riesgo": "Servicios y puertos innecesarios expuestos.",
+      "punto": "UFW deny por defecto, solo 22/80/443 en web-02; versiones ocultas y TRACE deshabilitado.",
+      "requerimientos": [
+        "RNF-01"
+      ],
+      "evidencias": [
+        "E92",
+        "E95",
+        "P2"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "CP-9",
+      "nombre": "Respaldo del sistema",
+      "capa": "Proveedor",
+      "riesgo": "Pérdida de datos por falla o error.",
+      "punto": "mysqldump y tar diarios por cron hacia LUKS; snapshots EBS.",
+      "requerimientos": [
+        "RF-07",
+        "RNF-09"
+      ],
+      "evidencias": [
+        "E98",
+        "E101",
+        "E104"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "CP-10",
+      "nombre": "Recuperación y reconstitución",
+      "capa": "Proveedor",
+      "riesgo": "Respaldo inservible al momento de restaurar.",
+      "punto": "Restauración probada en base de prueba y comparación del respaldo web.",
+      "requerimientos": [
+        "RF-07",
+        "RNF-10"
+      ],
+      "evidencias": [
+        "E100",
+        "E102"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "IA-2",
+      "nombre": "Identificación y autenticación",
+      "capa": "Identidad",
+      "riesgo": "Acceso con credenciales robadas.",
+      "punto": "Usuarios nominativos en SO y app; sin cuentas compartidas.",
+      "requerimientos": [
+        "RF-01"
+      ],
+      "evidencias": [
+        "E53",
+        "E68"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "IA-2(1)",
+      "nombre": "MFA para cuentas privilegiadas",
+      "capa": "Identidad",
+      "riesgo": "Robo de llave o contraseña de administrador.",
+      "punto": "TOTP obligatorio en SSH (llave + código) y en la app.",
+      "requerimientos": [
+        "RF-01",
+        "RNF-05"
+      ],
+      "evidencias": [
+        "E51",
+        "E53",
+        "E68",
+        "P6"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "IA-5",
+      "nombre": "Gestión de autenticadores",
+      "capa": "Identidad",
+      "riesgo": "Contraseñas débiles o expuestas.",
+      "punto": "Llaves ED25519 por usuario, contraseñas bcrypt costo 12, secretos TOTP por usuario y servidor.",
+      "requerimientos": [
+        "RF-01",
+        "RNF-05",
+        "RNF-08"
+      ],
+      "evidencias": [
+        "E49",
+        "E67"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SC-7",
+      "nombre": "Protección de límites",
+      "capa": "Red",
+      "riesgo": "Exposición directa de servidores a Internet.",
+      "punto": "VPC-02, subred privada sin IP pública, Security Groups y UFW coherentes.",
+      "requerimientos": [
+        "RNF-01"
+      ],
+      "evidencias": [
+        "E12",
+        "E13",
+        "E14",
+        "E91",
+        "E92"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SC-7(5)",
+      "nombre": "Denegar por defecto",
+      "capa": "Red",
+      "riesgo": "Tráfico permitido sin regla explícita.",
+      "punto": "SG y UFW con política deny incoming; bd-02 sin ruta a Internet.",
+      "requerimientos": [
+        "RNF-01"
+      ],
+      "evidencias": [
+        "E91",
+        "P4"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SC-8",
+      "nombre": "Confidencialidad en tránsito",
+      "capa": "Aplicación",
+      "riesgo": "Captura de credenciales o datos en la red.",
+      "punto": "HTTPS con TLS 1.2/1.3 y redirección desde HTTP.",
+      "requerimientos": [
+        "RNF-02"
+      ],
+      "evidencias": [
+        "E94",
+        "E96"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SC-12",
+      "nombre": "Gestión de llaves criptográficas",
+      "capa": "Proveedor",
+      "riesgo": "Llaves de cifrado almacenadas junto a los datos.",
+      "punto": "Frases LUKS fuera del servidor (noauto); llave TLS 600 de root.",
+      "requerimientos": [
+        "RNF-03"
+      ],
+      "evidencias": [
+        "E83",
+        "E85",
+        "E93"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SC-23",
+      "nombre": "Autenticidad de sesiones",
+      "capa": "Aplicación",
+      "riesgo": "Robo o fijación de sesión.",
+      "punto": "session_regenerate_id al iniciar sesión; cookie secure, HttpOnly y SameSite=Strict.",
+      "requerimientos": [
+        "RNF-02"
+      ],
+      "evidencias": [
+        "E96"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SC-28(1)",
+      "nombre": "Protección criptográfica en reposo",
+      "capa": "Proveedor",
+      "riesgo": "Lectura de respaldos o snapshots por terceros.",
+      "punto": "LUKS2 aes-xts-plain64 con argon2id en /respaldos de ambas instancias.",
+      "requerimientos": [
+        "RNF-03"
+      ],
+      "evidencias": [
+        "E82",
+        "E84",
+        "P8"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SI-10",
+      "nombre": "Validación de entradas",
+      "capa": "Aplicación",
+      "riesgo": "Inyección SQL o datos inválidos.",
+      "punto": "Consultas preparadas PDO, validación de cuota, monto y fecha, escape de salida.",
+      "requerimientos": [
+        "RF-03",
+        "RNF-12"
+      ],
+      "evidencias": [
+        "P9"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SI-11",
+      "nombre": "Manejo de errores",
+      "capa": "Aplicación",
+      "riesgo": "Errores que revelan versiones o rutas internas.",
+      "punto": "ServerTokens Prod, ServerSignature Off, expose_php Off.",
+      "requerimientos": [
+        "RNF-02"
+      ],
+      "evidencias": [
+        "E95",
+        "E96"
+      ],
+      "estado": "Implementado"
+    },
+    {
+      "codigo": "SI-19",
+      "nombre": "Desidentificación",
+      "capa": "Aplicación",
+      "riesgo": "Exposición de datos personales de contribuyentes.",
+      "punto": "Vehículos identificados por seudónimo; sin patentes reales en la base ni en el repositorio.",
+      "requerimientos": [
+        "RNF-07"
+      ],
+      "evidencias": [
+        "E31",
+        "E35"
+      ],
+      "estado": "Implementado"
+    }
+  ],
+  "implementacion": {
+    "topologia": [
+      {
+        "componente": "VPC",
+        "valor": "VPC-02 · 10.2.0.0/16 · DNS habilitado"
+      },
+      {
+        "componente": "Subred pública",
+        "valor": "subnet-publica-02 · 10.2.1.0/24 · us-east-1a · IP pública automática · rt-publica-02 (0.0.0.0/0 → IGW-02)"
+      },
+      {
+        "componente": "Subred privada",
+        "valor": "subnet-privada-02 · 10.2.2.0/24 · us-east-1a · sin IP pública · rt-privada-02 (solo local)"
+      },
+      {
+        "componente": "Internet Gateway",
+        "valor": "IGW-02 asociado a VPC-02"
+      },
+      {
+        "componente": "Instancia web",
+        "valor": "web-02 · Ubuntu 26.04 LTS · t3.micro · IMDSv2 · 10.2.1.110 · EIP eip-web-02"
+      },
+      {
+        "componente": "Instancia base de datos",
+        "valor": "bd-02 · Ubuntu 26.04 LTS · t3.micro · IMDSv2 · 10.2.2.65 · sin IP pública"
+      },
+      {
+        "componente": "Volumen de respaldos",
+        "valor": "vol-respaldos-02 · gp3 1 GiB · LUKS2 · montado en /respaldos de bd-02"
+      }
+    ],
+    "securityGroups": [
+      {
+        "sg": "sg-web-02",
+        "puerto": "80/443 (HTTP/HTTPS)",
+        "origen": "0.0.0.0/0",
+        "motivo": "Publicación de la app; 80 solo redirige a 443."
+      },
+      {
+        "sg": "sg-web-02",
+        "puerto": "22 (SSH)",
+        "origen": "IP de administración (/32)",
+        "motivo": "Administración con llave + TOTP."
+      },
+      {
+        "sg": "sg-bd-02",
+        "puerto": "3306 (MariaDB)",
+        "origen": "sg-web-02",
+        "motivo": "Solo la app accede a la base de datos."
+      },
+      {
+        "sg": "sg-bd-02",
+        "puerto": "22 (SSH)",
+        "origen": "sg-web-02 (bastión)",
+        "motivo": "Administración de bd-02 solo a través de web-02."
+      }
+    ],
+    "endurecimiento": [
+      {
+        "area": "Identidades y permisos",
+        "detalle": "3 grupos (administradores02, desarrolladores02, auditores02), 1 usuario por grupo, directorios /srv/ti3062-02 por área (2770), sudoers con comandos específicos; ubuntu eliminado.",
+        "evidencias": [
+          "E41",
+          "E44",
+          "E46",
+          "E47",
+          "E61"
+        ]
+      },
+      {
+        "area": "SSH",
+        "detalle": "PermitRootLogin no, PasswordAuthentication no, MaxAuthTries 3, ClientAliveInterval 300, ClientAliveCountMax 2, MaxSessions 3, AllowGroups, banner y llaves ED25519 por usuario.",
+        "evidencias": [
+          "E50",
+          "E52",
+          "E58"
+        ]
+      },
+      {
+        "area": "MFA",
+        "detalle": "TOTP (Google Authenticator) obligatorio para los 3 usuarios en ambas instancias: AuthenticationMethods publickey,keyboard-interactive.",
+        "evidencias": [
+          "E51",
+          "E53",
+          "E57",
+          "E59"
+        ]
+      },
+      {
+        "area": "Cifrado en reposo",
+        "detalle": "LUKS2 (aes-xts-plain64, argon2id) en /respaldos: volumen EBS en bd-02 y contenedor de 256 MB en web-02, apertura manual tras reinicio.",
+        "evidencias": [
+          "E81",
+          "E82",
+          "E84",
+          "E85"
+        ]
+      },
+      {
+        "area": "Auditoría",
+        "detalle": "auditd con reglas sobre sudo, /etc/passwd, /etc/group, sudoers, sshd_config, credenciales de la app, /respaldos y registro de accesos SSH.",
+        "evidencias": [
+          "E86",
+          "E88",
+          "E105",
+          "E106",
+          "E107"
+        ]
+      },
+      {
+        "area": "Firewall de host",
+        "detalle": "UFW deny incoming en ambas: web-02 22/80/443; bd-02 22 y 3306 solo desde 10.2.1.110.",
+        "evidencias": [
+          "E91",
+          "E92"
+        ]
+      },
+      {
+        "area": "Servidor web",
+        "detalle": "HTTPS TLS 1.2/1.3, redirección 301, sin listado de directorios, versiones de Apache y PHP ocultas.",
+        "evidencias": [
+          "E94",
+          "E95",
+          "E96"
+        ]
+      }
+    ],
+    "disponibilidad": [
+      {
+        "accion": "Zona de disponibilidad justificada",
+        "detalle": "us-east-1a para web-02 y bd-02 (ver selección cloud).",
+        "evidencias": [
+          "E03",
+          "E04"
+        ]
+      },
+      {
+        "accion": "Respaldo diario de la base de datos",
+        "detalle": "cron 03:30, mysqldump comprimido con SHA-256 en /respaldos cifrado, retención 7 días.",
+        "evidencias": [
+          "E98",
+          "E99"
+        ]
+      },
+      {
+        "accion": "Respaldo diario de la configuración web",
+        "detalle": "cron 03:40, tar de Apache, PHP, app, TLS, SSH, sudoers, auditd y UFW en el contenedor LUKS.",
+        "evidencias": [
+          "E101"
+        ]
+      },
+      {
+        "accion": "Restauración probada",
+        "detalle": "Base restaurada en base de prueba con los mismos totales; respaldo web idéntico al sistema.",
+        "evidencias": [
+          "E100",
+          "E102"
+        ]
+      },
+      {
+        "accion": "Snapshots de los volúmenes",
+        "detalle": "snap-web-02-raiz, snap-bd-02-raiz y snap-respaldos-02 completados.",
+        "evidencias": [
+          "E103",
+          "E104"
+        ]
+      }
+    ]
+  },
+  "bitacora": [
+    {
+      "id": "E01",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Creación de la VPC-02",
+      "descripcion": "Se creó la VPC-02 con CIDR 10.2.0.0/16 (solo la VPC, sin IPv6, tenencia predeterminada y sin control de cifrado de VPC). Es una red aislada propia del proyecto; no se usa la VPC por defecto.",
+      "comando": "VPC > Sus VPC > Crear VPC",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E01_red_vpc-02.png"
+      ]
+    },
+    {
+      "id": "E02",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "CM-6"
+      ],
+      "titulo": "Habilitación de DNS en VPC-02",
+      "descripcion": "Se activaron la resolución de DNS y los nombres de host DNS para que las instancias resuelvan nombres internos y los repositorios de paquetes. No se activaron las métricas de uso de direcciones (no son necesarias).",
+      "comando": "VPC-02 > Acciones > Editar configuración de VPC",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E02_red_vpc-02-dns.png"
+      ]
+    },
+    {
+      "id": "E03",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Creación de subnet-publica-02",
+      "descripcion": "Subred 10.2.1.0/24 en us-east-1a para la instancia web-02, que publica la aplicación del caso.",
+      "comando": "VPC > Subredes > Crear subred",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E03_red_subred_publica-02.png"
+      ]
+    },
+    {
+      "id": "E04",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Creación de subnet-privada-02",
+      "descripcion": "Subred 10.2.2.0/24 en us-east-1a para la instancia bd-02, aislada de Internet. Se usa la misma zona que la subred pública para minimizar la latencia web-BD y evitar costos de transferencia entre zonas; el punto único de falla se registra como riesgo residual.",
+      "comando": "VPC > Subredes > Crear subred",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E04_red_subredes_privada-02.png"
+      ]
+    },
+    {
+      "id": "E05",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "IP pública automática en subnet-publica-02",
+      "descripcion": "Se habilitó la asignación automática de IPv4 pública para que web-02 sea alcanzable desde Internet.",
+      "comando": "subnet-publica-02 > Editar configuración de la subred",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E05_red_ip-publica-auto.png"
+      ]
+    },
+    {
+      "id": "E06",
+      "fecha": "2026-12-07",
+      "rol": "auditoría",
+      "tarea": "T04",
+      "nist": [
+        "SC-7",
+        "AC-4"
+      ],
+      "titulo": "Verificación de subnet-privada-02 sin IP pública",
+      "descripcion": "Se verificó que la asignación automática de IPv4 pública queda deshabilitada en la subred privada, como exige la pauta. Ninguna instancia de esta subred recibe dirección pública.",
+      "comando": "subnet-privada-02 > Editar configuración de la subred",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E06_red_privada-sin-ip-publica.png"
+      ]
+    },
+    {
+      "id": "E07",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Creación y conexión de IGW-02",
+      "descripcion": "Se creó el Internet Gateway IGW-02 y se conectó a VPC-02 (estado Attached). Es la única puerta de salida a Internet de la VPC.",
+      "comando": "VPC > Puertas de enlace de Internet",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E07_red_igw-02.png"
+      ]
+    },
+    {
+      "id": "E08",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Tabla de rutas rt-publica-02",
+      "descripcion": "Rutas: 10.2.0.0/16 -> local y 0.0.0.0/0 -> IGW-02. La ruta por defecto hacia el IGW es lo que hace pública a la subred.",
+      "comando": "VPC > Tablas de enrutamiento > rt-publica-02 > Rutas",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E08_red_rt-publica-02-rutas.png"
+      ]
+    },
+    {
+      "id": "E09",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Asociación de rt-publica-02 a subnet-publica-02",
+      "descripcion": "Asociación explícita para que la subred pública no dependa de la tabla principal de la VPC.",
+      "comando": "rt-publica-02 > Asociaciones de subredes",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E09_red_rt-publica-02-asociacion.png"
+      ]
+    },
+    {
+      "id": "E10",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7",
+        "AC-4"
+      ],
+      "titulo": "Tabla de rutas rt-privada-02 sin salida a Internet",
+      "descripcion": "Tabla propia con una sola ruta, 10.2.0.0/16 -> local. Sin ruta 0.0.0.0/0, bd-02 no puede salir ni ser alcanzada desde Internet.",
+      "comando": "VPC > Tablas de enrutamiento > rt-privada-02 > Rutas",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E10_red_rt-privada-02-rutas.png"
+      ]
+    },
+    {
+      "id": "E11",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T04",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Asociación de rt-privada-02 a subnet-privada-02",
+      "descripcion": "Asociación explícita de la subred privada a su tabla propia, como exige la pauta.",
+      "comando": "rt-privada-02 > Asociaciones de subredes",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E11_red_rt-privada-02-asociacion.png"
+      ]
+    },
+    {
+      "id": "E12",
+      "fecha": "2026-12-07",
+      "rol": "auditoría",
+      "tarea": "T04",
+      "nist": [
+        "CM-8",
+        "SC-7"
+      ],
+      "titulo": "Verificación de la topología en el mapa de recursos",
+      "descripcion": "El mapa muestra VPC-02 con dos subredes en us-east-1a: subnet-publica-02 -> rt-publica-02 -> IGW-02 y subnet-privada-02 -> rt-privada-02 sin conexión externa. La tabla principal (rtb-07d1d048696e8844e) la crea AWS por defecto, no tiene subredes asociadas y solo tiene la ruta local.",
+      "comando": "VPC-02 > Mapa de recursos",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E12_red_mapa-vpc-02.png"
+      ]
+    },
+    {
+      "id": "E13",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T05",
+      "nist": [
+        "SC-7",
+        "AC-17"
+      ],
+      "titulo": "Security Group sg-web-02",
+      "descripcion": "Entrada: HTTP 80 y HTTPS 443 desde 0.0.0.0/0 (publicación de la app) y SSH 22 solo desde la IP de administración (/32). AWS no permite nombres de grupo con prefijo \"sg-\", por lo que el nombre del grupo es web-02 y la nomenclatura de la pauta se aplica en la etiqueta Name (sg-web-02). IP de administración ocultada parcialmente en la captura.",
+      "comando": "VPC > Grupos de seguridad > Crear grupo de seguridad",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E13_red_sg-web-02.png"
+      ]
+    },
+    {
+      "id": "E14",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T05",
+      "nist": [
+        "SC-7",
+        "AC-4",
+        "AC-6"
+      ],
+      "titulo": "Security Group sg-bd-02",
+      "descripcion": "Entrada: MySQL 3306 y SSH 22 con origen el Security Group sg-web-02 (sg-0e10e24fa84c80702), no un rango de red. Solo las instancias con sg-web-02 pueden llegar a la base de datos, aunque cambie su IP privada. Nombre del grupo bd-02, etiqueta Name sg-bd-02, creado en VPC-02.",
+      "comando": "VPC > Grupos de seguridad > Crear grupo de seguridad",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E14_red_sg-bd-02.png"
+      ]
+    },
+    {
+      "id": "E15",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "IA-5",
+        "IA-2"
+      ],
+      "titulo": "Creación del par de llaves kp-ti3062-02",
+      "descripcion": "Par de llaves ED25519 en formato .pem para el acceso inicial de administración (usuario ubuntu) a ambas instancias. ED25519 usa criptografía de curva elíptica, más robusta y con llaves más cortas que RSA. La llave privada queda solo en el PC de administración, fuera del repositorio.",
+      "comando": "EC2 > Pares de claves > Crear par de claves",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E15_ec2_par-llaves-kp-02.png"
+      ]
+    },
+    {
+      "id": "E16",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-7",
+        "SC-7"
+      ],
+      "titulo": "NAT Gateway temporal nat-temp-02",
+      "descripcion": "Se creó un NAT Gateway público en subnet-publica-02 con IP elástica propia para que bd-02 descargue paquetes durante su instalación sin tener IP pública. Es una salida temporal permitida por la pauta; se elimina al terminar la instalación (ver E24 y E25).",
+      "comando": "VPC > Puertas de enlace NAT > Crear",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E16_red_nat-temporal-02.png"
+      ]
+    },
+    {
+      "id": "E17",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-3",
+        "SC-7"
+      ],
+      "titulo": "Ruta temporal 0.0.0.0/0 hacia nat-temp-02 en rt-privada-02",
+      "descripcion": "Se agregó temporalmente la ruta por defecto hacia el NAT para la instalación inicial de paquetes en bd-02. El tráfico solo puede salir: el NAT no permite conexiones entrantes desde Internet. Cambio controlado y reversible.",
+      "comando": "Tablas de enrutamiento > rt-privada-02 > Editar rutas",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E17_red_rt-privada-ruta-temporal.png"
+      ]
+    },
+    {
+      "id": "E18",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-2",
+        "SC-7",
+        "SC-39"
+      ],
+      "titulo": "Lanzamiento de la instancia web-02",
+      "descripcion": "Ubuntu Server 26.04.1 LTS, t3.micro, en subnet-publica-02 con sg-web-02 y par kp-ti3062-02. Metadatos solo V2 (IMDSv2, token obligatorio) para evitar el robo de credenciales por SSRF. Los datos de usuario (cloud-init) definen el hostname web-02, la zona horaria America/Santiago e instalan Apache, PHP, cliente MariaDB, cryptsetup, auditd, Google Authenticator (PAM) y UFW. IP privada: 10.2.1.110",
+      "comando": "EC2 > Lanzar instancia",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E18_ec2_web-02-detalles.png"
+      ]
+    },
+    {
+      "id": "E19",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-2",
+        "SC-7",
+        "AC-4",
+        "SC-39"
+      ],
+      "titulo": "Lanzamiento de la instancia bd-02",
+      "descripcion": "Ubuntu Server 26.04.1 LTS, t3.micro, en subnet-privada-02 sin IP pública, con sg-bd-02 (solo accesible desde sg-web-02) y metadatos solo V2. Cloud-init define el hostname bd-02, la zona horaria e instala MariaDB Server, cryptsetup, auditd, Google Authenticator y UFW, usando la salida temporal por nat-temp-02. IP privada: 10.2.2.65",
+      "comando": "EC2 > Lanzar instancia",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E19_ec2_bd-02-detalles.png"
+      ]
+    },
+    {
+      "id": "E20",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-8",
+        "CP-2"
+      ],
+      "titulo": "IP elástica eip-web-02 asociada a web-02",
+      "descripcion": "La IP pública asignada al lanzar cambia cada vez que la instancia se detiene (sesiones de AWS Academy). La IP elástica deja una dirección fija para la URL de la aplicación y el acceso SSH, lo que asegura la disponibilidad del servicio el día de la defensa. No aumenta la exposición: sg-web-02 sigue limitando SSH a la IP de administración.",
+      "comando": "EC2 > Direcciones IP elásticas",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E20_ec2_eip-web-02.png"
+      ]
+    },
+    {
+      "id": "E21",
+      "fecha": "2026-12-07",
+      "rol": "auditoría",
+      "tarea": "T06",
+      "nist": [
+        "CM-8",
+        "SC-7"
+      ],
+      "titulo": "Verificación del estado de las instancias",
+      "descripcion": "web-02 y bd-02 en ejecución con sus comprobaciones de estado superadas. web-02 tiene IP elástica; bd-02 solo tiene IP privada (10.2.2.65), sin dirección pública, de acuerdo con el diseño. La instancia srv-coopandes-02 que aparece en la lista pertenece a la Evaluación 2 (VPC por defecto) y no forma parte de esta infraestructura.",
+      "comando": "EC2 > Instancias",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E21_ec2_instancias-02.png"
+      ]
+    },
+    {
+      "id": "E22",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-2",
+        "CM-6"
+      ],
+      "titulo": "Verificación de web-02 (cloud-init, hostname y paquetes)",
+      "descripcion": "Conexión SSH a 18.209.181.66 con kp-ti3062-02. cloud-init finalizó (status: done); hostname web-02, Ubuntu 26.04.1 LTS, zona horaria America/Santiago. Instalados: Apache 2.4.66, PHP 8.5.4 y cliente MariaDB 11.8.6.",
+      "comando": "cloud-init status --wait; hostnamectl; timedatectl; apache2 -v; php -v; mariadb --version",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E22_ec2_web-02-verificacion.png"
+      ]
+    },
+    {
+      "id": "E23",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "AC-17",
+        "SC-7",
+        "CM-2"
+      ],
+      "titulo": "Acceso a bd-02 por bastión y verificación de paquetes",
+      "descripcion": "Conexión a bd-02 (10.2.2.65) desde el PC de administración pasando por web-02 con ProxyCommand (-W); la llave privada nunca se copia a web-02. cloud-init finalizó; hostname bd-02, Ubuntu 26.04.1 LTS. MariaDB 11.8.6 activo; instalados auditd 4.1.2, cryptsetup 2.8.4, libpam-google-authenticator y UFW 0.36.2.",
+      "comando": "ssh -o ProxyCommand=\"ssh -W %h:%p ubuntu@18.209.181.66\" ubuntu@10.2.2.65",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E23_ec2_bd-02-verificacion.png"
+      ]
+    },
+    {
+      "id": "E24",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "SC-7",
+        "CM-3",
+        "AC-4"
+      ],
+      "titulo": "Eliminación de la ruta temporal: rt-privada-02 sin salida a Internet",
+      "descripcion": "Terminada la instalación, se eliminó la ruta 0.0.0.0/0 hacia nat-temp-02. rt-privada-02 queda solo con 10.2.0.0/16 -> local, que es el estado final evaluado: bd-02 no tiene salida ni entrada desde Internet.",
+      "comando": "Tablas de enrutamiento > rt-privada-02 > Editar rutas",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E24_red_rt-privada-sin-salida.png"
+      ]
+    },
+    {
+      "id": "E25",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-7",
+        "SC-7"
+      ],
+      "titulo": "Eliminación del NAT Gateway temporal nat-temp-02",
+      "descripcion": "Se eliminó nat-temp-02 (nat-1620884fa8664b82c), que queda en estado Deleted. Ya no existe ningún componente que dé salida a Internet a la subred privada y se detiene el cobro por hora del NAT.",
+      "comando": "VPC > Puertas de enlace NAT > Acciones > Eliminar",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E25_red_nat-eliminado.png"
+      ]
+    },
+    {
+      "id": "E26",
+      "fecha": "2026-12-07",
+      "rol": "administración",
+      "tarea": "T06",
+      "nist": [
+        "CM-7",
+        "CM-8"
+      ],
+      "titulo": "Liberación de la IP elástica del NAT temporal",
+      "descripcion": "Se liberó la IP elástica 3.233.95.172 que usaba nat-temp-02, para no dejar recursos huérfanos con costo. En la lista de IP elásticas ya no aparece; para este proyecto solo queda eip-web-02 (18.209.181.66) asociada a web-02 (10.2.1.110). eip-coopandes-02 pertenece a la Evaluación 2 (VPC por defecto, 172.31.0.0/16) y no forma parte de esta infraestructura.",
+      "comando": "EC2 > Direcciones IP elásticas > Acciones > Liberar",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E26_ec2_eip-nat-liberada.png"
+      ]
+    },
+    {
+      "id": "E27",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T07",
+      "nist": [
+        "CM-7",
+        "AC-2"
+      ],
+      "titulo": "Aseguramiento inicial de MariaDB en bd-02",
+      "descripcion": "Se ejecutó mariadb-secure-installation: se eliminaron los usuarios anónimos, se impidió el acceso remoto de root y se eliminó la base test. Quedan solo 3 cuentas, todas en localhost (mariadb.sys, root y mysql), y las bases del sistema. root solo puede entrar con sudo mariadb desde el propio servidor (unix_socket); su contraseña está marcada como inválida.",
+      "comando": "sudo mariadb-secure-installation; SELECT User, Host, plugin FROM mysql.user; SHOW DATABASES;",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E27_bd_mariadb-asegurado.png"
+      ]
+    },
+    {
+      "id": "E28",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T07",
+      "nist": [
+        "SC-7",
+        "CM-7"
+      ],
+      "titulo": "MariaDB escucha solo en la IP privada de bd-02",
+      "descripcion": "Se cambió bind-address de 127.0.0.1 a 10.2.2.65 en /etc/mysql/mariadb.conf.d/50-server.cnf para que web-02 pueda conectarse, sin escuchar en todas las interfaces (0.0.0.0). Tras reiniciar, ss confirma 10.2.2.65:3306. El acceso queda además limitado por sg-bd-02.",
+      "comando": "sed -i bind-address; systemctl restart mariadb; ss -tlnp | grep 3306",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E28_bd_bind-address.png"
+      ]
+    },
+    {
+      "id": "E29",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T07",
+      "nist": [
+        "SI-10",
+        "CM-2"
+      ],
+      "titulo": "Creación de la base ti3062_02 y sus tablas relacionadas",
+      "descripcion": "Base ti3062_02 (utf8mb4) con dos tablas InnoDB: vehiculos (PK id_vehiculo, seudónimo) y pagos_permiso (PK id_pago autoincremental). La clave foránea fk_pago_vehiculo une pagos_permiso con vehiculos; la restricción única (id_vehiculo, cuota) impide registrar dos veces la misma cuota y cuota es ENUM('1a','2a'). La integridad se controla en la propia base de datos.",
+      "comando": "sudo mariadb < /tmp/esquema_02.sql; SHOW TABLES; DESCRIBE; information_schema.REFERENTIAL_CONSTRAINTS",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E29_bd_esquema-tablas.png"
+      ]
+    },
+    {
+      "id": "E30",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T07",
+      "nist": [
+        "AC-6",
+        "AC-2",
+        "IA-5"
+      ],
+      "titulo": "Usuario exclusivo de la aplicación app02",
+      "descripcion": "Se creó app02@'10.2.1.110' con solo SELECT e INSERT sobre ti3062_02.*: sin ALL PRIVILEGES, sin UPDATE/DELETE y sin host '%'. Solo puede conectarse desde web-02. La contraseña es aleatoria (openssl rand -hex 16), se ingresó con read -s para que no quede en pantalla ni en el historial, y no aparece en ninguna captura (se verifica con SCHEMA_PRIVILEGES, no con SHOW GRANTS, que mostraría el hash).",
+      "comando": "CREATE USER 'app02'@'10.2.1.110'; GRANT SELECT, INSERT ON ti3062_02.*",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E30_bd_usuario-app02.png"
+      ]
+    },
+    {
+      "id": "E31",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T07",
+      "nist": [
+        "SI-19",
+        "SI-12"
+      ],
+      "titulo": "Carga inicial con datos seudonimizados",
+      "descripcion": "Se cargaron 300 vehículos y 574 pagos (300 de 1ª cuota y 274 de 2ª; 26 con la 2ª cuota pendiente), tomados como muestra aleatoria (semilla 2026) del dataset procesado de permisos de circulación 2025 de la EV4 de Minería de Datos. Los vehículos se identifican por seudónimo (V000444...): el servidor no almacena patentes reales (privacidad desde el diseño, Ley 21.719).",
+      "comando": "sudo mariadb < /tmp/carga_inicial_02.sql; SELECT COUNT(*)...",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E31_bd_carga-inicial.png"
+      ]
+    },
+    {
+      "id": "E32",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T08",
+      "nist": [
+        "IA-5",
+        "AC-3",
+        "AC-6"
+      ],
+      "titulo": "Credenciales de la base de datos fuera del código",
+      "descripcion": "Las credenciales de app02 se guardan en /etc/app02/db.env, fuera del código y del repositorio. Carpeta 750 y archivo 640 con dueño root:www-data: solo root puede modificarlo y solo Apache (grupo www-data) puede leerlo. La contraseña se ingresó con read -s y la captura muestra el contenido sin DB_PASS.",
+      "comando": "install -d -m 750 /etc/app02; printf ... | tee /etc/app02/db.env; chmod 640",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E32_web_credenciales-db-env.png"
+      ]
+    },
+    {
+      "id": "E33",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "CM-2",
+        "AC-3"
+      ],
+      "titulo": "Despliegue de la aplicación en web-02",
+      "descripcion": "index.php, registrar.php y estilo.css en /var/www/html (raíz pública de Apache), y db.php en /var/www/app02, fuera de la carpeta pública, para que la lógica de conexión no pueda pedirse desde el navegador. Se eliminó la página por defecto de Apache. Archivos 644 con dueño root (Apache solo lee).",
+      "comando": "install -m 644 ...; rm /var/www/html/index.html; ls -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E33_web_app-desplegada.png"
+      ]
+    },
+    {
+      "id": "E34",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-6",
+        "AC-3"
+      ],
+      "titulo": "Conexión web-02 -> bd-02 con el usuario de la aplicación",
+      "descripcion": "Desde web-02 el usuario app02 se conecta a 10.2.2.65 y consulta la base (CURRENT_USER = app02@10.2.1.110; 300 vehículos). Un DELETE es rechazado (ERROR 1142: DELETE command denied), lo que comprueba el mínimo privilegio: aunque se comprometa la aplicación, no puede borrar ni modificar registros.",
+      "comando": "mariadb -h 10.2.2.65 -u app02 -p ti3062_02 -e \"SELECT ...; DELETE ...\"",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E34_web_conexion-app02.png"
+      ]
+    },
+    {
+      "id": "E35",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "SC-7"
+      ],
+      "titulo": "Aplicación publicada: listado de pagos",
+      "descripcion": "La aplicación responde en http://18.209.181.66 y muestra los contadores (300 vehículos, 574 pagos, 26 con 2ª cuota pendiente) y la tabla de pagos obtenida con un JOIN entre pagos_permiso y vehiculos.",
+      "comando": "navegador > http://18.209.181.66",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E35_app_lista-pagos.png"
+      ]
+    },
+    {
+      "id": "E36",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "SI-10"
+      ],
+      "titulo": "Registro de un pago desde el formulario",
+      "descripcion": "Se registró la 2ª cuota del vehículo V015870 desde registrar.php (Pago N° 575). El formulario valida los datos en el servidor (seudónimo, cuota, monto entre 1 y 10.000.000 y fecha válida), usa sentencias preparadas (evita inyección SQL), token CSRF y escapa la salida HTML (evita XSS).",
+      "comando": "navegador > registrar.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E36_app_formulario-registro.png"
+      ]
+    },
+    {
+      "id": "E37",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AU-3",
+        "SI-10"
+      ],
+      "titulo": "Verificación del registro en el listado",
+      "descripcion": "El pago 575 aparece primero en el listado con origen formulario_web y el contador de 2ª cuota pendiente baja de 26 a 25. La columna registrado_por y la fecha creado_en permiten distinguir los registros ingresados por la aplicación de la carga inicial.",
+      "comando": "navegador > index.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E37_app_registro-listado.png"
+      ]
+    },
+    {
+      "id": "E38",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "CM-3",
+        "CM-2"
+      ],
+      "titulo": "Actualización de la aplicación (mejoras de usabilidad)",
+      "descripcion": "Se desplegó una nueva versión: index.php, registrar.php, estilo.css y el nuevo app.js en /var/www/html (644, dueño root). El JavaScript va en un archivo externo porque la política Content-Security-Policy (default-src 'self') bloquea scripts incrustados en el HTML. Cambio controlado: los archivos se suben por scp desde el PC de administración y se instalan con install -m 644.",
+      "comando": "scp ... ubuntu@18.209.181.66:/tmp/; sudo install -m 644 ... /var/www/html/",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E38_web_app-actualizada.png"
+      ]
+    },
+    {
+      "id": "E39",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "SI-10",
+        "AC-3"
+      ],
+      "titulo": "Listado de 2ª cuota pendiente con orden, búsqueda y copia",
+      "descripcion": "Las columnas se ordenan de forma ascendente o descendente (texto A-Z/Z-A, fechas y montos), con un buscador que filtra filas, un botón para copiar el seudónimo, filas resaltadas y el indicador de monto pendiente estimado ($2.395.636). El orden se elige con una lista blanca de columnas en el servidor: el usuario nunca envía SQL (?orden=1;DROP se ignora).",
+      "comando": "navegador > index.php?filtro=pendientes (ordenado por monto descendente)",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E39_app_mejoras-pendientes.png"
+      ]
+    },
+    {
+      "id": "E40",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "SI-10"
+      ],
+      "titulo": "Registro de 2ª cuota con formulario precargado",
+      "descripcion": "Desde el botón \"Registrar 2ª cuota\" se abre el formulario con el vehículo, la cuota y el monto ya cargados (parámetros validados en el servidor antes de usarse) y se registró el Pago N° 576. El formulario incluye un buscador de vehículos, monto sugerido según la 1ª cuota y aviso si la 2ª cuota ya está pagada; la restricción única de la base de datos impide duplicados.",
+      "comando": "navegador > registrar.php?vehiculo=...&cuota=2a&monto=...",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E40_app_registro-precargado.png"
+      ]
+    },
+    {
+      "id": "E41",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T09",
+      "nist": [
+        "AC-2",
+        "AC-5"
+      ],
+      "titulo": "Grupos y usuarios por rol en web-02",
+      "descripcion": "Se crearon 3 grupos (administradores02, desarrolladores02, auditores02) y 3 usuarios, uno por grupo (admin02, dev02, audit02), respetando el máximo de 3 usuarios por instancia y el sufijo 02. audit02 pertenece también al grupo adm, que permite leer los registros del sistema sin modificarlos. Cada usuario tiene contraseña solo para sudo; el acceso SSH será únicamente con llave.",
+      "comando": "groupadd; useradd -m -s /bin/bash -G ...; passwd; getent group; id",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E41_os_web-02-usuarios-grupos.png"
+      ]
+    },
+    {
+      "id": "E42",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T09",
+      "nist": [
+        "AC-3",
+        "AC-6"
+      ],
+      "titulo": "Carpetas de trabajo por rol en web-02",
+      "descripcion": "/srv/ti3062-02/{administracion,desarrollo,auditoria} con dueño root, el grupo de cada rol y permisos 2770: solo los miembros del grupo pueden leer y escribir; el resto no tiene acceso. El bit setgid (2) hace que los archivos creados dentro hereden el grupo de la carpeta.",
+      "comando": "mkdir -p; chown root:<grupo>; chmod 2770; ls -ld",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E42_os_web-02-carpetas-rol.png"
+      ]
+    },
+    {
+      "id": "E43",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T09",
+      "nist": [
+        "AC-6",
+        "CM-5"
+      ],
+      "titulo": "Despliegue de la aplicación sin sudo para desarrollo",
+      "descripcion": "/var/www/html pasa al grupo desarrolladores02 con permisos 2775 y archivos 664: dev02 puede actualizar la aplicación sin privilegios de root. Apache solo lee los archivos. db.php y las credenciales (/etc/app02) siguen siendo exclusivas de root.",
+      "comando": "chgrp -R desarrolladores02 /var/www/html; chmod 2775; chmod 664",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E43_os_web-02-webroot-desarrollo.png"
+      ]
+    },
+    {
+      "id": "E44",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T09",
+      "nist": [
+        "AC-6",
+        "AC-5",
+        "SI-16"
+      ],
+      "titulo": "Reglas de sudo por rol en web-02",
+      "descripcion": "/etc/sudoers.d/ti3062-02 (440, root:root), validado con visudo -cf antes de instalarse. administradores02: todos los comandos con contraseña; desarrolladores02: solo status/reload/restart de Apache, configtest y lectura de sus logs; auditores02: solo ausearch, aureport y ufw status. Los comandos llevan sus argumentos exactos (systemctl --no-pager, para evitar abrir un paginador como root). Ubuntu 26.04 usa sudo-rs (implementación en Rust, segura en memoria), que no admite la opción logfile: el primer intento fue rechazado por visudo antes de aplicarse y se corrigió. Opciones: use_pty, passwd_tries=3, timestamp_timeout=5.",
+      "comando": "visudo -cf /tmp/ti3062-02; install -m 440 ... /etc/sudoers.d/; visudo -c",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E44_os_web-02-sudoers.png"
+      ]
+    },
+    {
+      "id": "E45",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T09",
+      "nist": [
+        "AC-6",
+        "AU-2",
+        "AU-12"
+      ],
+      "titulo": "Verificación de permisos sudo y registro de su uso en web-02",
+      "descripcion": "sudo -l -U confirma los permisos de cada rol. El journal registra cada uso de sudo con usuario, terminal, directorio y comando ejecutado (journalctl -t sudo), lo que permite auditar quién hizo qué.",
+      "comando": "sudo -l -U admin02|dev02|audit02; journalctl --no-pager -t sudo -n 5",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E45_os_web-02-sudo-por-rol.png"
+      ]
+    },
+    {
+      "id": "E46",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T09",
+      "nist": [
+        "AC-2",
+        "AC-3",
+        "AC-5"
+      ],
+      "titulo": "Grupos, usuarios y carpetas por rol en bd-02",
+      "descripcion": "Los mismos 3 grupos y 3 usuarios que en web-02 (admin02, dev02, audit02; audit02 también en adm) y las carpetas /srv/ti3062-02/* con permisos 2770 por grupo.",
+      "comando": "groupadd; useradd; passwd; mkdir; chown; chmod 2770; getent; id; ls -ld",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E46_os_bd-02-usuarios-grupos.png"
+      ]
+    },
+    {
+      "id": "E47",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T09",
+      "nist": [
+        "AC-6",
+        "AC-5"
+      ],
+      "titulo": "Reglas de sudo por rol en bd-02",
+      "descripcion": "/etc/sudoers.d/ti3062-02 (440, root:root) validado con visudo. En bd-02 desarrolladores02 solo puede ver el estado y reiniciar MariaDB y leer sus registros (journalctl --no-pager -u mariadb -n 50); auditores02 mantiene solo comandos de lectura.",
+      "comando": "visudo -cf; install -m 440; visudo -c",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E47_os_bd-02-sudoers.png"
+      ]
+    },
+    {
+      "id": "E48",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T09",
+      "nist": [
+        "AC-6"
+      ],
+      "titulo": "Verificación de permisos sudo en bd-02",
+      "descripcion": "sudo -l -U muestra admin02 con (ALL : ALL) ALL, dev02 solo con los comandos de MariaDB y audit02 solo con ausearch, aureport y ufw status.",
+      "comando": "sudo -l -U admin02|dev02|audit02",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E48_os_bd-02-sudo-por-rol.png"
+      ]
+    },
+    {
+      "id": "E49",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "IA-2",
+        "IA-5",
+        "AC-17"
+      ],
+      "titulo": "Llaves ED25519 por usuario y configuración SSH del PC de administración",
+      "descripcion": "Se generó un par de llaves ED25519 para cada usuario (id_admin02, id_dev02, id_audit02) con permisos restringidos (icacls) en una carpeta fuera del repositorio. El archivo ~/.ssh/config define accesos por usuario a web-02 y a bd-02; los de bd-02 usan ProxyJump a través de web-02 (bastión), por lo que la llave privada nunca sale del PC.",
+      "comando": "ssh-keygen -t ed25519; icacls; ~/.ssh/config",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E49_ssh_pc-llaves-config.png",
+        "evidencias/E49b_ssh_pc-llaves.png"
+      ]
+    },
+    {
+      "id": "E50",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "IA-5",
+        "AC-3"
+      ],
+      "titulo": "Instalación de llaves públicas en web-02",
+      "descripcion": "La llave pública de cada usuario se instaló en su ~/.ssh/authorized_keys. Carpeta .ssh con 700 y archivo con 600, del propio usuario: nadie más puede leerlos ni agregar llaves.",
+      "comando": "install -d -m 700 ~/.ssh; install -m 600 id_<u>.pub authorized_keys",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E50_ssh_web-02-authorized-keys.png"
+      ]
+    },
+    {
+      "id": "E51",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "IA-2(2)"
+      ],
+      "titulo": "MFA TOTP para los 3 usuarios en web-02",
+      "descripcion": "Se configuró Google Authenticator para admin02, dev02 y audit02 (secreto propio por usuario y por servidor). Opciones: -t basado en tiempo, -d no permite reutilizar un código, -r 3 -R 30 máximo 3 intentos cada 30 s, -w 3 tolera desfase de reloj, -e 5 códigos de emergencia. Los archivos .google_authenticator quedan con permisos 400 de su usuario. Los códigos QR y de emergencia no se capturaron.",
+      "comando": "sudo -u <u> google-authenticator -t -d -f -r 3 -R 30 -w 3 -e 5 -i TI3062-02 -l <u>@web-02",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E51_ssh_web-02-mfa-usuarios.png",
+        "evidencias/E51b_ssh_celular-authenticator-web-02.png"
+      ]
+    },
+    {
+      "id": "E52",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "AC-17",
+        "IA-2(1)",
+        "AC-7",
+        "AC-8",
+        "AC-12",
+        "SC-7"
+      ],
+      "titulo": "Endurecimiento de SSH en web-02",
+      "descripcion": "PAM de sshd exige pam_google_authenticator (se desactivó common-auth: SSH no usa contraseña). /etc/ssh/sshd_config.d/10-ti3062-02.conf: AuthenticationMethods publickey,keyboard-interactive (llave Y código MFA), PermitRootLogin no, PasswordAuthentication no, AllowGroups solo para los 3 grupos del proyecto, MaxAuthTries 3, MaxSessions 3, LoginGraceTime 30, ClientAliveInterval 300 x2 (cierre por inactividad), sin X11 ni agent forwarding, AllowTcpForwarding local con PermitOpen 10.2.2.65:22 (web-02 solo puede servir de puente hacia el SSH de bd-02) y banner legal /etc/issue.net. Validado con sshd -t antes de reiniciar el servicio; sshd -T confirma los valores.",
+      "comando": "sed /etc/pam.d/sshd; tee sshd_config.d/10-ti3062-02.conf; sshd -t; systemctl restart ssh; sshd -T",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E52_ssh_web-02-sshd-config.png"
+      ]
+    },
+    {
+      "id": "E53",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-8"
+      ],
+      "titulo": "Inicio de sesión de admin02 con llave + MFA en web-02",
+      "descripcion": "ssh web02-admin muestra el banner de acceso restringido, pide el código de verificación (Verification code) y entra como admin02@web-02. sudo pide la contraseña del usuario y muestra (ALL : ALL) ALL.",
+      "comando": "ssh web02-admin; whoami; hostname; sudo -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E53_ssh_web-02-login-admin-mfa.png"
+      ]
+    },
+    {
+      "id": "E54",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "titulo": "Inicio de sesión de dev02 con llave + MFA en web-02",
+      "descripcion": "dev02 entra con llave y código MFA; sudo -l muestra solo los comandos de Apache y lectura de sus logs.",
+      "comando": "ssh web02-dev; whoami; hostname; sudo -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E54_ssh_web-02-login-dev.png"
+      ]
+    },
+    {
+      "id": "E55",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "titulo": "Inicio de sesión de audit02 con llave + MFA en web-02",
+      "descripcion": "audit02 entra con llave y código MFA; sudo -l muestra solo ausearch, aureport y ufw status.",
+      "comando": "ssh web02-audit; whoami; hostname; sudo -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E55_ssh_web-02-login-audit.png"
+      ]
+    },
+    {
+      "id": "E56",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "IA-5",
+        "IR-4"
+      ],
+      "titulo": "Instalación de llaves en bd-02 (fallida: origen del incidente)",
+      "descripcion": "Se intentó instalar las llaves públicas en bd-02, pero los archivos /tmp/id_<u>.pub no existían: la copia por scp no se completó. Las carpetas .ssh se crearon (700) sin authorized_keys. El error no se detectó antes de aplicar el endurecimiento de SSH (ver E58b).",
+      "comando": "install -d -m 700 ~/.ssh; install -m 600 /tmp/id_<u>.pub ... (No such file or directory)",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E56_ssh_bd-02-authorized-keys.png"
+      ]
+    },
+    {
+      "id": "E57",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "IA-2(2)"
+      ],
+      "titulo": "MFA TOTP para los 3 usuarios en bd-02",
+      "descripcion": "Google Authenticator para admin02, dev02 y audit02 con un secreto propio de bd-02 (etiquetas <u>@bd-02), mismas opciones que en web-02. Archivos .google_authenticator con permisos 400 de su usuario.",
+      "comando": "sudo -u <u> google-authenticator -t -d -f -r 3 -R 30 -w 3 -e 5 -i TI3062-02 -l <u>@bd-02",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E57_ssh_bd-02-mfa-usuarios.png"
+      ]
+    },
+    {
+      "id": "E58",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "AC-17",
+        "IA-2(1)",
+        "AC-7",
+        "AC-8",
+        "AC-12",
+        "SC-7"
+      ],
+      "titulo": "Endurecimiento de SSH en bd-02",
+      "descripcion": "Igual que web-02 (PAM con pam_google_authenticator, llave + MFA, sin root ni contraseña, AllowGroups, MaxAuthTries 3, MaxSessions 3, LoginGraceTime 30, cierre por inactividad, banner legal), pero con AllowTcpForwarding no: bd-02 no sirve de puente hacia ningún otro equipo. Validado con sshd -t; sshd -T confirma los valores.",
+      "comando": "sed /etc/pam.d/sshd; tee sshd_config.d/10-ti3062-02.conf; sshd -t; systemctl restart ssh; sshd -T",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E58_ssh_bd-02-sshd-config.png"
+      ]
+    },
+    {
+      "id": "E58b",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "IR-4",
+        "CP-10"
+      ],
+      "titulo": "Incidente: pérdida de acceso SSH a bd-02 y recuperación",
+      "descripcion": "Tras aplicar AllowGroups, la sesión de respaldo del usuario ubuntu se cortó y admin02 era rechazado (Permission denied (publickey)) porque no tenía authorized_keys (E56). Al no haber acceso por SSH, se detuvo bd-02 y se reemplazaron sus datos de usuario por un script multipart (scripts-user, always) que reinstala las llaves públicas de los 3 usuarios con permisos 700/600 y deja un registro en /var/log/recuperacion-ssh-ti3062-02.log. Al reiniciar se recuperó el acceso sin pérdida de datos. Lección aprendida: verificar la copia de las llaves (ls /tmp/*.pub) y probar el acceso antes de aplicar AllowGroups.",
+      "comando": "EC2 > bd-02 > Detener > Acciones > Configuración de instancia > Editar datos de usuario",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E58b_incidente_bd-02-userdata-recuperacion.png"
+      ]
+    },
+    {
+      "id": "E58c",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "CM-3",
+        "CM-6"
+      ],
+      "titulo": "Restauración de los datos de usuario originales de bd-02",
+      "descripcion": "Los datos de usuario de recuperación no definían hostname, por lo que bd-02 arrancó como ip-10-2-2-65; además el script se ejecutaba en cada arranque. Se detuvo la instancia y se restauró el cloud-config original (hostname bd-02, zona horaria, paquetes). Los paquetes no se reinstalan (solo corren en el primer arranque); el hostname vuelve a bd-02 y las llaves quedan en disco. Se confirma Static hostname: bd-02.",
+      "comando": "EC2 > bd-02 > Editar datos de usuario; hostnamectl",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E58c_incidente_bd-02-userdata-restaurado.png"
+      ]
+    },
+    {
+      "id": "E59",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-17",
+        "SC-7"
+      ],
+      "titulo": "Acceso a bd-02 por el bastión con doble MFA",
+      "descripcion": "ssh bd02-admin pasa por web-02 (ProxyJump) y pide dos códigos: primero el de admin02@web-02 (bastión) y luego el de admin02@bd-02. Llegar a la base de datos exige la llave y dos factores TOTP independientes (defensa en profundidad).",
+      "comando": "ssh bd02-admin",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E59_ssh_bd-02-login-admin-mfa.png"
+      ]
+    },
+    {
+      "id": "E59b",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "titulo": "Verificación de admin02 en bd-02",
+      "descripcion": "Static hostname bd-02, authorized_keys 600 de admin02 y sudo -l con (ALL : ALL) ALL.",
+      "comando": "hostnamectl; ls -l ~/.ssh/authorized_keys; whoami; hostname; sudo -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E59b_ssh_bd-02-login-admin-mfa.png"
+      ]
+    },
+    {
+      "id": "E60a",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "titulo": "Acceso de dev02 a bd-02",
+      "descripcion": "dev02 entra por el bastión con llave y doble MFA; sudo -l muestra solo status/restart de MariaDB y lectura de su journal. Un sudo no permitido (sudo cat de un log) fue rechazado: ver evidencia de la prueba P7.",
+      "comando": "ssh bd02-dev; whoami; hostname; sudo -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E60a_ssh_bd-02-login-dev.png"
+      ]
+    },
+    {
+      "id": "E60b",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "titulo": "Acceso de audit02 a bd-02",
+      "descripcion": "audit02 entra por el bastión con llave y doble MFA; sudo -l muestra solo ausearch, aureport y ufw status.",
+      "comando": "ssh bd02-audit; whoami; hostname; sudo -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E60b_ssh_bd-02-login-audit.png"
+      ]
+    },
+    {
+      "id": "E61",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "AC-2",
+        "AC-6",
+        "CM-7"
+      ],
+      "titulo": "Eliminación del usuario ubuntu en web-02",
+      "descripcion": "El usuario por defecto de la AMI (ubuntu) tenía sudo sin contraseña (/etc/sudoers.d/90-cloud-init-users: ubuntu ALL=(ALL) NOPASSWD:ALL) y no tenía MFA. Se eliminó ese archivo y la cuenta (userdel -r). visudo -c confirma la sintaxis y quedan solo admin02, dev02 y audit02 (máximo 3 usuarios).",
+      "comando": "rm /etc/sudoers.d/90-cloud-init-users; userdel -r ubuntu; visudo -c; getent passwd",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E61_os_web-02-ubuntu-eliminado.png"
+      ]
+    },
+    {
+      "id": "E62",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T10",
+      "nist": [
+        "AC-2",
+        "AC-6",
+        "CM-7"
+      ],
+      "titulo": "Eliminación del usuario ubuntu en bd-02",
+      "descripcion": "Mismo procedimiento que en web-02; quedan solo admin02, dev02 y audit02.",
+      "comando": "rm /etc/sudoers.d/90-cloud-init-users; userdel -r ubuntu; visudo -c; getent passwd",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E62_os_bd-02-ubuntu-eliminado.png"
+      ]
+    },
+    {
+      "id": "E63",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T10",
+      "nist": [
+        "AC-2",
+        "AC-17"
+      ],
+      "titulo": "Verificación: el usuario ubuntu ya no puede entrar",
+      "descripcion": "ssh web02-ubuntu con la llave original de la instancia (kp-ti3062-02) termina en Permission denied (publickey).",
+      "comando": "ssh web02-ubuntu",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E63_ssh_ubuntu-rechazado.png"
+      ]
+    },
+    {
+      "id": "E64",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T08",
+      "nist": [
+        "AC-6",
+        "AU-9"
+      ],
+      "titulo": "Tablas de usuarios y bitácora de la aplicación con permisos por tabla",
+      "descripcion": "Se crearon usuarios_app (usuario, rol, hash de contraseña, secreto MFA) y eventos_app (bitácora de actividad). Los permisos de app02 pasaron de SELECT/INSERT sobre toda la base a permisos por tabla: SELECT en toda la base e INSERT solo en pagos_permiso y eventos_app. La aplicación no puede crear usuarios ni modificar o borrar registros, ni siquiera de su propia bitácora.",
+      "comando": "sudo mariadb < migracion_login_02.sql; information_schema.TABLE_PRIVILEGES / SCHEMA_PRIVILEGES",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E64_bd_migracion-login.png"
+      ]
+    },
+    {
+      "id": "E65",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T08",
+      "nist": [
+        "AC-3",
+        "AC-6",
+        "CM-5"
+      ],
+      "titulo": "Despliegue de la lógica de autenticación fuera de la carpeta pública",
+      "descripcion": "auth.php (sesión, verificación TOTP, roles y registro de eventos) se instaló en /var/www/app02 (root, 644). La herramienta de alta de usuarios quedó en /var/www/app02/herramientas con permisos 750/640 root:administradores02: solo los administradores pueden ejecutarla. Se instaló qrencode para mostrar el código QR en la terminal.",
+      "comando": "install -m 644 auth.php; install -d -m 750 -g administradores02 herramientas; apt-get install qrencode",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E65_web_login-desplegado.png"
+      ]
+    },
+    {
+      "id": "E65b",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "CM-5",
+        "AC-5"
+      ],
+      "titulo": "Despliegue de las páginas de login por el rol de desarrollo",
+      "descripcion": "login.php, logout.php y actividad.php fueron subidas por dev02 a /var/www/html sin usar sudo (aparecen con dueño dev02, grupo desarrolladores02) y se actualizaron index.php, registrar.php y estilo.css. Separación de funciones: desarrollo despliega el código público; administración, la parte privada y los usuarios.",
+      "comando": "scp ... web02-dev:/var/www/html/; ls -l /var/www/html",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E65b_web_login-archivos-web.png"
+      ]
+    },
+    {
+      "id": "E66",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T08",
+      "nist": [
+        "IA-2(1)",
+        "IA-5"
+      ],
+      "titulo": "Alta de los 3 usuarios de la aplicación con MFA",
+      "descripcion": "Con crear_usuario_app.php se crearon admin.rentas02 (administrador), operador02 (operador de Rentas) y auditor02 (auditor). La herramienta pide la contraseña sin mostrarla (mínimo 12 caracteres con letras y números), la guarda como hash bcrypt (costo 12), genera un secreto TOTP aleatorio de 160 bits y muestra el QR para Google Authenticator (\"Rentas TI3062-02\"). No escribe en la base: genera un SQL temporal (permisos 600) que el administrador ejecuta en bd-02. Los QR no se capturaron.",
+      "comando": "php crear_usuario_app.php <usuario> <rol> \"<nombre>\"; cat alta_*.sql > altas_app.sql",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E66_web_usuarios-app-creados.png"
+      ]
+    },
+    {
+      "id": "E67",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T08",
+      "nist": [
+        "IA-5(1)",
+        "AC-2"
+      ],
+      "titulo": "Registro de los usuarios de la aplicación en bd-02",
+      "descripcion": "El SQL se trasladó de web-02 a bd-02 pasando por el PC de administración (web-02 no tiene llaves para conectarse a bd-02) y se eliminó en cada equipo después de usarlo. La consulta muestra los 3 usuarios con su rol y hash bcrypt ($2y$12$); el secreto MFA no se muestra.",
+      "comando": "scp web02-admin:/tmp/altas_app.sql ...; sudo mariadb < altas_app.sql; SELECT ... FROM usuarios_app",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E67_bd_usuarios-app.png"
+      ]
+    },
+    {
+      "id": "E68",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "IA-2(1)"
+      ],
+      "titulo": "Login de la aplicación en dos pasos",
+      "descripcion": "Tras ingresar usuario y contraseña correctos, la aplicación pide el código de 6 dígitos de Google Authenticator. Un mismo código no se acepta dos veces.",
+      "comando": "navegador > login.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E68_app_login-mfa.png"
+      ]
+    },
+    {
+      "id": "E69",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-3",
+        "AU-3"
+      ],
+      "titulo": "El operador registra un pago y queda trazado con su usuario",
+      "descripcion": "operador02 (menú sin Bitácora) registró la 2ª cuota del vehículo V072663 (Pago N° 577). El origen del pago es operador02, no un valor genérico, por lo que cada registro identifica a quién lo hizo. Hallazgo: el pago quedó con fecha 2026-12-09 porque PHP usaba la hora UTC; se corrige configurando la zona horaria America/Santiago (ver E75).",
+      "comando": "navegador > index.php / registrar.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E69_app_operador-registra.png"
+      ]
+    },
+    {
+      "id": "E70",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-3",
+        "AC-5",
+        "AU-2"
+      ],
+      "titulo": "El operador no puede ver la bitácora de actividad",
+      "descripcion": "Al abrir actividad.php como operador02 la aplicación responde Acceso denegado (HTTP 403) y registra el intento como acceso_denegado.",
+      "comando": "navegador > /actividad.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E70_app_operador-denegado.png"
+      ]
+    },
+    {
+      "id": "E71",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AU-6",
+        "AC-3"
+      ],
+      "titulo": "El auditor revisa la bitácora de actividad",
+      "descripcion": "auditor02 ve el menú con Bitácora de actividad (sin Registrar pago) y consulta los eventos: inicios de sesión, cierres, intentos fallidos, accesos denegados y pagos, con fecha, usuario e IP.",
+      "comando": "navegador > actividad.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E71_app_auditor-bitacora.png"
+      ]
+    },
+    {
+      "id": "E72",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-3",
+        "AC-5"
+      ],
+      "titulo": "El auditor no puede registrar pagos",
+      "descripcion": "Al abrir registrar.php como auditor02 la aplicación responde Acceso denegado y lo registra. El auditor solo consulta (separación de funciones).",
+      "comando": "navegador > /registrar.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E72_app_auditor-denegado.png"
+      ]
+    },
+    {
+      "id": "E73",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-7"
+      ],
+      "titulo": "Bloqueo de cuenta por intentos fallidos",
+      "descripcion": "Tras 5 contraseñas incorrectas, el siguiente intento de auditor02 (aunque sea con la contraseña correcta) muestra Cuenta bloqueada temporalmente. Hallazgo: el aviso de bloqueo recién aparecía en el 6º intento; se mejoró para bloquear y avisar en el 5º intento fallido (ver E75).",
+      "comando": "navegador > login.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E73_app_bloqueo.png"
+      ]
+    },
+    {
+      "id": "E74",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AU-2",
+        "AU-3",
+        "AU-6"
+      ],
+      "titulo": "Bitácora completa vista por el administrador",
+      "descripcion": "admin.rentas02 ve todos los eventos: inicios de sesión de los 3 roles, el acceso denegado del auditor, las 5 contraseñas incorrectas, el intento con un usuario inexistente y el bloqueo de auditor02, con IP de origen.",
+      "comando": "navegador > actividad.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E74_app_admin-bitacora-completa.png"
+      ]
+    },
+    {
+      "id": "E75",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "SI-2",
+        "AC-7",
+        "AU-8"
+      ],
+      "titulo": "Corrección de hallazgos: zona horaria y bloqueo de cuentas",
+      "descripcion": "Se corrigieron los dos hallazgos de E69 y E73. db.php fija la zona horaria America/Santiago (las fechas de pago ya no quedan con el día siguiente). El bloqueo se aplica en el 5º intento fallido (contraseña o código MFA) y dura 15 minutos desde ese momento; los intentos posteriores muestran la hora de desbloqueo. dev02 desplegó login.php y actividad.php; admin02 instaló db.php y auth.php en /var/www/app02.",
+      "comando": "scp ... web02-dev:/var/www/html/; sudo install -m 644 db.php auth.php /var/www/app02/",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E75_web_correccion-bloqueo-zona-horaria.png"
+      ]
+    },
+    {
+      "id": "E76a",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-7"
+      ],
+      "titulo": "Aviso de intentos restantes",
+      "descripcion": "Tras cada contraseña incorrecta se informa cuántos intentos quedan antes del bloqueo (el 4º fallo muestra \"Te queda 1 intento\"). El mensaje es el mismo para usuarios existentes e inexistentes, por lo que no revela qué cuentas existen.",
+      "comando": "navegador > login.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E76a_app_intentos-restantes.png"
+      ]
+    },
+    {
+      "id": "E76b",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-7"
+      ],
+      "titulo": "Bloqueo en el 5º intento fallido",
+      "descripcion": "El 5º intento fallido bloquea la cuenta de inmediato y muestra \"Cuenta bloqueada por 5 intentos fallidos. Podrás intentarlo de nuevo a las HH:MM\". Mientras dure el bloqueo, cualquier intento (incluso con la contraseña correcta) se rechaza y queda registrado como intento con cuenta bloqueada.",
+      "comando": "navegador > login.php",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E76b_app_bloqueo-5to-intento.png"
+      ]
+    },
+    {
+      "id": "E77",
+      "fecha": "2026-12-08",
+      "rol": "desarrollo",
+      "tarea": "T08",
+      "nist": [
+        "CM-3",
+        "AC-2"
+      ],
+      "titulo": "Despliegue del desbloqueo de cuentas por el administrador",
+      "descripcion": "Se desplegó la función de desbloqueo (auth.php por admin02; actividad.php y estilo.css por dev02). El desbloqueo no modifica registros: agrega el evento cuenta_desbloqueada, que anula el bloqueo y reinicia el contador. app02 sigue sin permisos UPDATE ni DELETE.",
+      "comando": "scp ... web02-dev:/var/www/html/; sudo install -m 644 auth.php /var/www/app02/",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E77_web_desbloqueo-desplegado.png"
+      ]
+    },
+    {
+      "id": "E78",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T08",
+      "nist": [
+        "AC-2",
+        "AU-6"
+      ],
+      "titulo": "Listado de cuentas bloqueadas",
+      "descripcion": "La Bitácora de actividad muestra las cuentas con bloqueo vigente y la hora en que se liberan. El administrador ve el botón Desbloquear; el auditor ve la lista sin el botón (si intenta forzar la acción recibe 403 y queda registrado).",
+      "comando": "navegador > actividad.php (admin.rentas02)",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E78_app_cuentas-bloqueadas.png"
+      ]
+    },
+    {
+      "id": "E79",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T08",
+      "nist": [
+        "AC-2",
+        "AU-3"
+      ],
+      "titulo": "Desbloqueo de una cuenta por el administrador",
+      "descripcion": "admin.rentas02 desbloqueó a auditor02 (formulario con token CSRF). La bitácora registra \"Cuenta desbloqueada - Desbloqueada por admin.rentas02\" con fecha e IP, y la lista de cuentas bloqueadas queda vacía.",
+      "comando": "navegador > actividad.php > Desbloquear",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E79_app_desbloqueo-admin.png"
+      ]
+    },
+    {
+      "id": "E80",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "CP-9",
+        "SC-28"
+      ],
+      "titulo": "Creación y asociación del volumen de respaldos vol-respaldos-02",
+      "descripcion": "Se creó un volumen EBS gp3 de 1 GiB en us-east-1a (misma zona que bd-02), etiqueta vol-respaldos-02 (vol-0492322ca4ff5dd99), sin cifrado EBS: el cifrado se aplica con LUKS dentro del sistema operativo, con una llave que controla el administrador. Se asoció a bd-02 como /dev/sdf. Los respaldos quedan en un disco distinto del disco del sistema.",
+      "comando": "EC2 > Volúmenes > Crear volumen > Acciones > Asociar volumen",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E80_ec2_asociar-vol-respaldos-02.png"
+      ]
+    },
+    {
+      "id": "E81",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "SC-28(1)"
+      ],
+      "titulo": "Identificación del disco y formato LUKS2",
+      "descripcion": "lsblk muestra el volumen nuevo como nvme1n1 (1G, sin particiones ni sistema de archivos), distinto del disco del sistema nvme0n1. Se ejecutó cryptsetup luksFormat --type luks2: la operación exige confirmar con YES en mayúsculas (un primer intento con \"yes\" fue cancelado por la herramienta, lo que evita formatear un disco por error) y luego pide la frase de cifrado dos veces. La frase no se muestra ni se registra.",
+      "comando": "lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT; sudo cryptsetup luksFormat --type luks2 /dev/nvme1n1",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E81_bd_luks-identificar-formato.png"
+      ]
+    },
+    {
+      "id": "E81b",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "SC-28(1)",
+        "CP-9"
+      ],
+      "titulo": "Apertura del volumen cifrado y montaje en /respaldos",
+      "descripcion": "Se abrió el volumen LUKS como /dev/mapper/respaldos02 (pide la frase de cifrado), se creó un sistema de archivos ext4 con etiqueta respaldos02 y se montó en /respaldos con dueño root, grupo administradores02 y permisos 2770: solo los administradores acceden a los respaldos.",
+      "comando": "cryptsetup open /dev/nvme1n1 respaldos02; mkfs.ext4 -L respaldos02; mount; chown root:administradores02; chmod 2770",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E81b_bd_luks-apertura-montaje.png"
+      ]
+    },
+    {
+      "id": "E82",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T12",
+      "nist": [
+        "SC-28(1)",
+        "SC-13"
+      ],
+      "titulo": "Verificación del cifrado LUKS2 del volumen de respaldos",
+      "descripcion": "luksDump confirma LUKS versión 2, cifrado aes-xts-plain64 con llave de 512 bits y derivación de llave argon2id (resistente a fuerza bruta). lsblk muestra nvme1n1 (crypto_LUKS) -> respaldos02 (ext4) -> /respaldos; df indica 974 MB disponibles. Sin la frase, una copia o snapshot del volumen es ilegible.",
+      "comando": "cryptsetup luksDump /dev/nvme1n1; lsblk; df -h /respaldos; ls -ld /respaldos",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E82_bd_luks-verificacion.png"
+      ]
+    },
+    {
+      "id": "E83",
+      "fecha": "2026-12-08",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "SC-28",
+        "SC-12",
+        "CP-10"
+      ],
+      "titulo": "Apertura manual del volumen tras un reinicio",
+      "descripcion": "/etc/crypttab (respaldos02 UUID=087c4154-... none luks,noauto) y /etc/fstab (/dev/mapper/respaldos02 /respaldos ext4 defaults,noauto,nofail) definen el volumen sin guardar la frase en el servidor: tras un reinicio un administrador lo abre manualmente y el arranque no falla si sigue cerrado (nofail). Se probó el ciclo: desmontar y cerrar (queda crypto_LUKS) y volver a abrir con cryptdisks_start y montar.",
+      "comando": "cryptsetup luksUUID; tee -a /etc/crypttab /etc/fstab; umount; cryptsetup close; cryptdisks_start respaldos02; mount /respaldos",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E83_bd_luks-montaje-manual.png"
+      ]
+    },
+    {
+      "id": "E84",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "SC-28(1)",
+        "CP-9"
+      ],
+      "titulo": "Contenedor cifrado LUKS2 para respaldos en web-02",
+      "descripcion": "web-02 no tiene un disco adicional, por lo que se creó un archivo contenedor de 256 MB (/var/lib/cifrado/respaldos02.img, carpeta 700 y archivo 600 de root) y se formateó con LUKS2 con una frase distinta a la de bd-02. Se abrió como /dev/mapper/respaldos02, se creó un sistema ext4 y se montó en /respaldos con dueño root, grupo administradores02 y permisos 2770. lsblk muestra loop3 (crypto_LUKS) -> respaldos02 (ext4) -> /respaldos.",
+      "comando": "install -d -m 700; fallocate -l 256M; cryptsetup luksFormat --type luks2; cryptsetup open; mkfs.ext4; mount; chmod 2770",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E84_web_luks-contenedor.png"
+      ]
+    },
+    {
+      "id": "E85",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "SC-28(1)",
+        "SC-12",
+        "CP-10"
+      ],
+      "titulo": "Verificación del contenedor y apertura manual tras reinicio en web-02",
+      "descripcion": "luksDump confirma LUKS versión 2, cifrado aes-xts-plain64 y derivación argon2id. /etc/crypttab (luks,noauto) y /etc/fstab (noauto,nofail) definen el contenedor sin guardar la frase en el servidor. Se probó el ciclo: desmontar y cerrar (respaldos02 desaparece de /dev/mapper) y volver a abrir con cryptdisks_start y montar. Una copia o snapshot del disco de web-02 deja el archivo ilegible sin la frase.",
+      "comando": "tee -a /etc/crypttab /etc/fstab; cryptsetup luksDump; umount; cryptsetup close; ls /dev/mapper; cryptdisks_start respaldos02; mount /respaldos",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E85_web_luks-verificacion-ciclo.png"
+      ]
+    },
+    {
+      "id": "E86",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "AU-2",
+        "AU-12",
+        "CM-6"
+      ],
+      "titulo": "Reglas de auditoría auditd en web-02",
+      "descripcion": "Se creó /etc/audit/rules.d/50-ti3062-02.rules y se cargó con augenrules. Vigila cambios en /etc/app02 (credenciales), /var/www/app02, /var/www/html, el contenedor cifrado y crypttab, la configuración SSH, sudoers, passwd y group. Además registra las lecturas de /etc/app02 hechas por personas (auid>=1000, excluye a Apache para evitar ruido) y cada ejecución de sudo (binario real de sudo-rs: /usr/lib/cargo/bin/sudo). auditd queda activo.",
+      "comando": "readlink -f /usr/bin/sudo; tee /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; systemctl is-active auditd; auditctl -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E86_web_auditd-reglas.png"
+      ]
+    },
+    {
+      "id": "E87",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T12",
+      "nist": [
+        "AU-3",
+        "AU-6",
+        "AC-5"
+      ],
+      "titulo": "Revisión de eventos de auditoría en web-02 por el rol auditor",
+      "descripcion": "admin02 leyó /etc/app02/db.env con sudo (sin mostrarlo). Luego audit02 revisó la auditoría con ausearch y aureport: el evento queda con auid=admin02 aunque se ejecutó como root (comm=cat, key=lectura_credenciales), y cada uso de sudo queda con la identidad de quien inició sesión. El resumen por clave muestra eventos en uso_sudo, lectura_credenciales, sudoers, identidad y las demás reglas. El administrador no revisa su propia actividad.",
+      "comando": "ausearch -k lectura_credenciales -i; ausearch -k uso_sudo -i; aureport -k --summary",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E87_web_auditd-evento-auditor.png"
+      ]
+    },
+    {
+      "id": "E88",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "AU-2",
+        "AU-12",
+        "CM-6"
+      ],
+      "titulo": "Reglas de auditoría auditd en bd-02",
+      "descripcion": "Se cargaron reglas que vigilan /etc/mysql (configuración de MariaDB), /respaldos y crypttab, la configuración SSH, sudoers, passwd y group, y cada ejecución de sudo por un usuario humano. auditd queda activo.",
+      "comando": "tee /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; systemctl is-active auditd; auditctl -l",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E88_bd_auditd-reglas.png"
+      ]
+    },
+    {
+      "id": "E89",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T12",
+      "nist": [
+        "AU-3",
+        "AU-6",
+        "AC-5"
+      ],
+      "titulo": "Revisión de eventos de auditoría en bd-02 por el rol auditor",
+      "descripcion": "admin02 creó y borró un archivo de prueba en /respaldos; audit02 encontró ambos eventos (touch y rm) con auid=admin02 y key=respaldos. En ese momento el volumen LUKS estaba cerrado (mountpoint indicó que /respaldos no estaba montado, tras el reinicio del laboratorio), por lo que la prueba se hizo sobre el punto de montaje; la regla vigila la ruta igual. Hallazgo: tras cada reinicio un administrador debe abrir el volumen antes de los respaldos (E90).",
+      "comando": "touch/rm /respaldos/prueba_auditd; ausearch -k respaldos -i; aureport -k --summary",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E89_bd_auditd-evento-auditor.png"
+      ]
+    },
+    {
+      "id": "E90",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "SC-28(1)",
+        "CP-10"
+      ],
+      "titulo": "Reapertura del volumen cifrado de bd-02 tras el reinicio del laboratorio",
+      "descripcion": "Tras el reinicio del laboratorio el volumen LUKS de bd-02 estaba cerrado (ver E89), como se diseñó: la frase no se guarda en el servidor. Un administrador lo abrió con cryptdisks_start (pide la frase) y lo montó; mountpoint confirma que /respaldos vuelve a estar montado sobre /dev/mapper/respaldos02 antes de configurar los respaldos.",
+      "comando": "cryptdisks_start respaldos02; mount /respaldos; mountpoint /respaldos; df -h /respaldos",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E90_bd_luks-reapertura.png"
+      ]
+    },
+    {
+      "id": "E91",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T11",
+      "nist": [
+        "SC-7",
+        "SC-7(5)",
+        "AC-4"
+      ],
+      "titulo": "Firewall UFW en bd-02",
+      "descripcion": "Política por defecto: denegar entrante y permitir saliente. Solo se aceptan SSH (22) y MariaDB (3306) desde web-02 (10.2.1.110), que es el bastión y el único cliente de la base de datos. Las reglas se agregaron y revisaron con ufw show added antes de activar el firewall, y se probó un acceso nuevo (bd02-audit) y la app sin cerrar la sesión abierta, para evitar repetir el incidente de bloqueo. Complementa al grupo de seguridad sg-bd-02 (defensa en profundidad).",
+      "comando": "ufw default deny incoming; ufw default allow outgoing; ufw allow from 10.2.1.110 to any port 22,3306 proto tcp; ufw show added; ufw --force enable; ufw status verbose",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E91_bd_ufw.png"
+      ]
+    },
+    {
+      "id": "E92",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T11",
+      "nist": [
+        "SC-7",
+        "CM-7"
+      ],
+      "titulo": "Firewall UFW en web-02",
+      "descripcion": "Política por defecto: denegar entrante y permitir saliente. Solo se abren SSH (22, protegido con llave + MFA y limitado por sg-web-02 a la IP de administración), HTTP (80, únicamente para redirigir) y HTTPS (443). Todo otro puerto entrante queda bloqueado aunque un servicio se instale por error.",
+      "comando": "ufw default deny incoming; ufw allow 22/tcp; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable; ufw status verbose",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E92_web_ufw.png"
+      ]
+    },
+    {
+      "id": "E93",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T11",
+      "nist": [
+        "SC-8",
+        "SC-12",
+        "SC-17"
+      ],
+      "titulo": "Certificado TLS autofirmado para la app en web-02",
+      "descripcion": "Se generó un certificado X.509 autofirmado RSA 2048 válido por 365 días para la IP 18.209.181.66 (CN y subjectAltName). La llave privada queda en /etc/ssl/private con permisos 600 de root. Se usa autofirmado porque el proyecto no tiene dominio y las autoridades públicas como Let's Encrypt no emiten certificados para IP; en producción se usaría un dominio con un certificado de una CA pública o ACM.",
+      "comando": "openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj ... -addext subjectAltName=IP:...; chmod 600; openssl x509 -noout -subject -dates",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E93_web_https-certificado.png"
+      ]
+    },
+    {
+      "id": "E94",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T11",
+      "nist": [
+        "SC-8",
+        "SC-8(1)",
+        "CM-7"
+      ],
+      "titulo": "Sitio HTTPS y redirección de HTTP a HTTPS",
+      "descripcion": "Se creó el sitio app02-ssl: el puerto 80 solo redirige (301) a https://18.209.181.66/ y el puerto 443 sirve la app con TLS 1.2 y 1.3 únicamente, sin listado de directorios (Options -Indexes) ni .htaccess. Se habilitó mod_ssl, se deshabilitó el sitio por defecto 000-default y se habilitó app02-ssl.",
+      "comando": "tee /etc/apache2/sites-available/app02-ssl.conf; a2enmod ssl; a2dissite 000-default; a2ensite app02-ssl",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E94_web_https-sitio-redireccion.png"
+      ]
+    },
+    {
+      "id": "E95",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T11",
+      "nist": [
+        "CM-7",
+        "SI-11"
+      ],
+      "titulo": "Ocultar versiones de Apache y PHP",
+      "descripcion": "Se creó la configuración ti3062-02-seguridad (ServerTokens Prod, ServerSignature Off, TraceEnable Off) y expose_php = Off para PHP. Así las respuestas y páginas de error no revelan versiones que un atacante podría usar para buscar vulnerabilidades, y se deshabilita el método TRACE. configtest responde Syntax OK y Apache se recargó sin cortar el servicio.",
+      "comando": "tee /etc/apache2/conf-available/ti3062-02-seguridad.conf; a2enconf; tee /etc/php/<ver>/apache2/conf.d/99-ti3062-02.ini; apache2ctl configtest; systemctl reload apache2",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E95_web_ocultar-versiones.png"
+      ]
+    },
+    {
+      "id": "E96",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T11",
+      "nist": [
+        "SC-8",
+        "SC-23",
+        "CM-7"
+      ],
+      "titulo": "Verificación de redirección HTTPS y cabeceras de seguridad",
+      "descripcion": "HTTP responde 301 hacia https://18.209.181.66/. Por HTTPS el login responde 200 con \"Server: Apache\" sin número de versión y sin cabecera X-Powered-By (PHP oculto). La cookie de sesión APP02SESION sale con los atributos secure, HttpOnly y SameSite=Strict: la app activa secure sola al detectar HTTPS, así la cookie nunca viaja sin cifrar ni es legible desde JavaScript. La sesión mostrada es anónima (curl sin iniciar sesión).",
+      "comando": "curl -sI http://localhost; curl -skI https://localhost/login.php",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E96_web_https-cabeceras.png"
+      ]
+    },
+    {
+      "id": "E97",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T11",
+      "nist": [
+        "SC-8",
+        "SC-17"
+      ],
+      "titulo": "Acceso a la app por HTTPS desde el navegador",
+      "descripcion": "Al entrar a la app el navegador queda en https://18.209.181.66 y la app funciona con normalidad (sesión de administradora, 300 vehículos y 577 pagos). El aviso \"No es seguro\" se debe a que el certificado es autofirmado: la conexión sí está cifrada, pero el navegador no reconoce a quien lo firmó.",
+      "comando": "navegador > http://18.209.181.66 (redirige a https)",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E97_app_https-navegador.png"
+      ]
+    },
+    {
+      "id": "E98",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CP-9",
+        "CP-9(8)"
+      ],
+      "titulo": "Script de respaldo de MariaDB y programación diaria en bd-02",
+      "descripcion": "Se creó /usr/local/sbin/respaldo_bd_02.sh (750 root): verifica que /respaldos (LUKS) esté montado y, si está cerrado, no respalda en el disco sin cifrar sino que registra el error y termina. Genera un mysqldump consistente (--single-transaction) comprimido, con permisos 640 grupo administradores02, calcula su suma SHA-256, borra respaldos de más de 7 días y deja un registro en el journal (etiqueta respaldo02). cron lo ejecuta cada día a las 03:30.",
+      "comando": "tee /usr/local/sbin/respaldo_bd_02.sh; chmod 750; tee /etc/cron.d/respaldo-ti3062-02 (30 3 * * *)",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E98_bd_respaldo-script-cron.png"
+      ]
+    },
+    {
+      "id": "E99",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CP-9",
+        "SI-7"
+      ],
+      "titulo": "Ejecución y verificación del respaldo de la base de datos",
+      "descripcion": "Se ejecutó el script manualmente: generó ti3062_02_2026-12-09_0159.sql.gz (16 KB) y su .sha256 dentro del volumen cifrado. sha256sum -c responde OK (el archivo no está dañado ni alterado) y el journal registra la ejecución correcta.",
+      "comando": "respaldo_bd_02.sh; ls -l /respaldos/mariadb; sha256sum -c; journalctl -t respaldo02",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E99_bd_respaldo-ejecucion.png"
+      ]
+    },
+    {
+      "id": "E100",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CP-9(1)",
+        "CP-10"
+      ],
+      "titulo": "Prueba de restauración de la base de datos",
+      "descripcion": "El respaldo se restauró en una base de prueba aparte (ti3062_02_restore) para no tocar la base en uso. La comparación muestra los mismos totales en la original y en la restaurada: 300 vehículos, 577 pagos y 3 usuarios de la app. Luego la base de prueba se eliminó. Esto demuestra que el respaldo sirve para recuperar los datos.",
+      "comando": "CREATE DATABASE ti3062_02_restore; zcat respaldo | mariadb ti3062_02_restore; SELECT COUNT(*) ... UNION ALL ...; DROP DATABASE",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E100_bd_restauracion-prueba.png"
+      ]
+    },
+    {
+      "id": "E101",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CP-9",
+        "CM-2(3)"
+      ],
+      "titulo": "Respaldo de configuración y código web en web-02",
+      "descripcion": "Se creó /usr/local/sbin/respaldo_web_02.sh con la misma lógica de seguridad (solo respalda si el contenedor LUKS está montado). Empaqueta la configuración de Apache, PHP, la app (/etc/app02), el certificado TLS, SSH, sudoers, auditd, UFW y el código (/var/www/app02 y /var/www/html). cron lo ejecuta cada día a las 03:40. La ejecución manual generó web02_config_2026-12-09_0200.tar.gz (108 KB) con suma SHA-256 verificada (OK). Las credenciales incluidas quedan protegidas por el cifrado del contenedor.",
+      "comando": "tee /usr/local/sbin/respaldo_web_02.sh; tee /etc/cron.d/respaldo-ti3062-02 (40 3 * * *); respaldo_web_02.sh; sha256sum -c",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E101_web_respaldo-script-ejecucion.png"
+      ]
+    },
+    {
+      "id": "E102",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CP-9(1)",
+        "CP-10"
+      ],
+      "titulo": "Prueba de restauración de la configuración web",
+      "descripcion": "El respaldo se extrajo en una carpeta temporal y se comparó con diff contra el sistema en uso: el código web, la configuración de Apache y el archivo de credenciales resultaron idénticos (las credenciales no se mostraron). La carpeta temporal se eliminó de inmediato porque contenía una copia de las credenciales.",
+      "comando": "tar -xzf respaldo -C /tmp/prueba_restauracion; diff -r ...; rm -rf /tmp/prueba_restauracion",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E102_web_restauracion-prueba.png"
+      ]
+    },
+    {
+      "id": "E103",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CM-8",
+        "CP-9"
+      ],
+      "titulo": "Identificación y etiquetado de los volúmenes EBS",
+      "descripcion": "Se identificó cada volumen por su instancia asociada y su fecha de creación y se etiquetaron los discos raíz como vol-raiz-web-02 y vol-raiz-bd-02 (vol-respaldos-02 ya tenía nombre). El volumen de 8 GiB sin nombre pertenece a srv-coopandes-02 (Evaluación 2) y no se modificó.",
+      "comando": "EC2 > Volúmenes > Name (editar etiqueta)",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E103_ec2_volumenes-02.png"
+      ]
+    },
+    {
+      "id": "E104",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T13",
+      "nist": [
+        "CP-9",
+        "CP-6"
+      ],
+      "titulo": "Snapshots de los volúmenes del proyecto",
+      "descripcion": "Se crearon instantáneas de los tres volúmenes (snap-web-02-raiz, snap-bd-02-raiz y snap-respaldos-02, descripción \"TI3062-02 respaldo 2026-12-09\"), todas en estado Completado. Se guardan en Amazon S3, fuera de las instancias, lo que permite recrear un servidor completo si se pierde. El snapshot de vol-respaldos-02 sigue cifrado con LUKS aunque EBS indique \"No cifrado\": sin la frase su contenido es ilegible.",
+      "comando": "EC2 > Volúmenes > Acciones > Crear instantánea; EC2 > Instantáneas",
+      "tipoComando": "Dónde",
+      "evidencias": [
+        "evidencias/E104_ec2_snapshots-02.png"
+      ]
+    },
+    {
+      "id": "E105",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "AU-2",
+        "CM-6"
+      ],
+      "titulo": "auditd vigila también sshd_config en web-02",
+      "descripcion": "Se agregó la regla -w /etc/ssh/sshd_config -p wa -k ssh_config, de modo que se registra cualquier cambio en el archivo principal de SSH además de la carpeta sshd_config.d (lo pide la pauta junto a passwd, sudoers y sudo).",
+      "comando": "tee -a /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; auditctl -l | grep ssh",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E105_web_auditd-sshd-config.png"
+      ]
+    },
+    {
+      "id": "E106",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T12",
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AC-7"
+      ],
+      "titulo": "Registro de accesos SSH en web-02",
+      "descripcion": "audit02 consultó el reporte de inicios de sesión de auditd: cada acceso SSH queda con fecha, usuario, IP de origen y resultado. Se ven accesos exitosos (yes) de admin02 y audit02, intentos fallidos (no) por código MFA incorrecto y el intento como root (invalid user), lo que confirma que también se registran los accesos rechazados. La IP de origen se ocultó en la captura.",
+      "comando": "aureport -l -i",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E106_web_auditd-accesos-ssh.png"
+      ]
+    },
+    {
+      "id": "E107",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T12",
+      "nist": [
+        "AU-2",
+        "CM-6"
+      ],
+      "titulo": "auditd vigila también sshd_config en bd-02",
+      "descripcion": "Se agregó la misma regla sobre /etc/ssh/sshd_config en bd-02 y se cargó; auditctl muestra ambas reglas de SSH activas.",
+      "comando": "tee -a /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; auditctl -l | grep ssh",
+      "tipoComando": "Comando",
+      "evidencias": [
+        "evidencias/E107_bd_auditd-sshd-config.png"
+      ]
+    }
+  ],
+  "pruebas": [
+    {
+      "id": "P1",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "SC-8",
+        "AC-3",
+        "SI-10"
+      ],
+      "titulo": "Acceso a la aplicación desde Internet (80/443)",
+      "objetivo": "Verificar que la app es accesible desde Internet y que inserta y lista datos desde la base de datos.",
+      "comando": "navegador > http://18.209.181.66 (redirige a https) > operador02 > Registrar 2ª cuota",
+      "esperado": "Aplicación operativa, inserta y lista datos.",
+      "obtenido": "Por HTTPS, operador02 registró el pago N° 578 (\"registrado correctamente\"); P3a confirma 578 pagos en la base y E69 muestra el listado de pagos leído desde la base. El puerto 443 responde desde Internet (P2b).",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P1_prueba_app-inserta-lista.png",
+        "evidencias/P2b_prueba_puertos-web-desde-internet.png",
+        "evidencias/P3a_prueba_conexion-bd-desde-web.png",
+        "evidencias/E69_app_operador-registra.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P2",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "SC-7",
+        "SC-7(5)",
+        "CM-7"
+      ],
+      "titulo": "Escaneo de puertos (nmap) a la base de datos desde el exterior",
+      "objetivo": "Verificar que bd-02 no es alcanzable desde Internet.",
+      "comando": "nmap -Pn -sT -p 22,3306 10.2.2.65; nmap -Pn -sT -p 22,80,443,3306 18.209.181.66",
+      "esperado": "Sin acceso; sin IP pública.",
+      "obtenido": "bd-02 (10.2.2.65, solo IP privada, ver E19) responde filtered en 22 y 3306. En la IP pública de web-02 solo 22, 80 y 443 están abiertos y 3306 está filtered. Test-NetConnection confirma 443 True y 3306/8080 False.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P2_prueba_nmap-bd-desde-exterior.png",
+        "evidencias/P2b_prueba_puertos-web-desde-internet.png",
+        "evidencias/P2c_prueba_puerto-8080-cerrado.png",
+        "evidencias/E19_ec2_bd-02-detalles.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P3",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "AC-3",
+        "AC-6",
+        "IA-2"
+      ],
+      "titulo": "Conexión web -> base de datos con el usuario de la aplicación",
+      "objetivo": "Verificar que app02 se conecta desde web-02 y desde ningún otro equipo.",
+      "comando": "web-02: mariadb -h 10.2.2.65 -u app02 ti3062_02 -e \"SELECT CURRENT_USER(), COUNT(*) ...\" (contraseña leída de db.env sin mostrarla); bd-02: mariadb -h 10.2.2.65 -u app02 -p ...",
+      "esperado": "Conexión exitosa solo desde web-NN.",
+      "obtenido": "Desde web-02 la conexión es exitosa como app02@10.2.1.110 (578 pagos). Desde bd-02 MariaDB rechaza la conexión antes de pedir la contraseña: \"1130 - Host 'ip-10-2-2-65...' is not allowed to connect\", porque app02 solo existe para la IP de web-02.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P3a_prueba_conexion-bd-desde-web.png",
+        "evidencias/P3b_prueba_conexion-bd-desde-otro-host.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P4",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "SC-7",
+        "SC-7(5)",
+        "AC-4"
+      ],
+      "titulo": "Salida a Internet desde bd-02 (ping/curl)",
+      "objetivo": "Verificar que la subred privada no tiene salida a Internet.",
+      "comando": "curl -m 5 -sI https://example.com; ping -c 2 -W 2 8.8.8.8; ip route",
+      "esperado": "Falla.",
+      "obtenido": "curl agota el tiempo y ping pierde el 100 % de los paquetes. La ruta por defecto del sistema apunta al router de la VPC (10.2.2.1), pero rt-privada-02 no tiene ruta 0.0.0.0/0 (E24), por lo que el tráfico se descarta.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P4_prueba_bd-sin-internet.png",
+        "evidencias/E24_red_rt-privada-sin-salida.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P5",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "IA-2",
+        "IA-5",
+        "AC-6(2)",
+        "AC-17"
+      ],
+      "titulo": "SSH con contraseña o como root",
+      "objetivo": "Verificar que no se puede entrar por SSH con contraseña ni como root.",
+      "comando": "ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive admin02@18.209.181.66; ssh -i id_admin02 root@18.209.181.66",
+      "esperado": "Rechazado.",
+      "obtenido": "Ambos intentos terminan en \"Permission denied (publickey)\" sin llegar a pedir contraseña (PasswordAuthentication no, PermitRootLogin no). El intento como root queda registrado en auditd como invalid user (E106).",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P5_prueba_ssh-contrasena-rechazado.png",
+        "evidencias/P5b_prueba_ssh-root-rechazado.png",
+        "evidencias/E106_web_auditd-accesos-ssh.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P6",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "IA-2(1)",
+        "IA-2(2)",
+        "AC-7"
+      ],
+      "titulo": "SSH administrativo sin código TOTP",
+      "objetivo": "Verificar que la llave sola no basta y que se exige el segundo factor.",
+      "comando": "ssh web02-audit con llave válida e ingreso de código 000000",
+      "esperado": "Rechazado.",
+      "obtenido": "Tras 3 códigos incorrectos el servidor corta la conexión (\"Too many authentication failures\"); los intentos fallidos quedan registrados (E106).",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P6_prueba_ssh-sin-totp-rechazado.png",
+        "evidencias/E106_web_auditd-accesos-ssh.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P7",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "AC-6",
+        "AC-6(9)",
+        "AU-2",
+        "AU-3"
+      ],
+      "titulo": "Comando no autorizado en sudoers",
+      "objetivo": "Verificar que un usuario no administrador no puede ejecutar comandos fuera de sus reglas y que el intento queda auditado.",
+      "comando": "dev02: sudo cat /etc/shadow; audit02: ausearch -k uso_sudo -i -ua 1002 | grep PROCTITLE",
+      "esperado": "Denegado y registrado en auditd.",
+      "obtenido": "sudo responde \"I'm sorry dev02. I'm afraid I can't do that\" y auditd registra el intento con el comando completo (proctitle=sudo cat /etc/shadow). La primera evidencia (P7) muestra el mismo rechazo en bd-02 con sudo -l.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P7b_prueba_sudo-denegado-auditd.png",
+        "evidencias/P7_prueba_sudo-denegado-dev02.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P8",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T14",
+      "nist": [
+        "SC-28(1)",
+        "SC-12"
+      ],
+      "titulo": "Lectura del volumen LUKS cerrado",
+      "objetivo": "Verificar que los respaldos son ilegibles si el volumen está cerrado.",
+      "comando": "umount /respaldos; cryptsetup close respaldos02; ls -la /respaldos; file respaldos02.img; strings respaldos02.img | grep -c -E \"DB_PASS|ServerTokens|VirtualHost\"",
+      "esperado": "Datos ilegibles.",
+      "obtenido": "/respaldos queda vacío, el archivo se identifica como \"LUKS encrypted file, ver 2\" y hay 0 coincidencias de texto legible aunque contiene un respaldo con esos datos. Con la frase, los respaldos vuelven a verse.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P8_prueba_luks-cerrado-ilegible.png"
+      ],
+      "adicional": false
+    },
+    {
+      "id": "P9",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "SI-10",
+        "SA-11"
+      ],
+      "titulo": "Prueba adicional: inyección SQL en el login",
+      "objetivo": "Verificar que la entrada del usuario no se ejecuta como SQL.",
+      "comando": "login con usuario ' OR '1'='1' -- y contraseña cualquiera",
+      "esperado": "Acceso rechazado.",
+      "obtenido": "\"Usuario o contraseña incorrectos\": las consultas usan sentencias preparadas (PDO), la entrada se trata como texto.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/P9_prueba_inyeccion-sql-rechazada.png"
+      ],
+      "adicional": true
+    },
+    {
+      "id": "P10",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "AC-2",
+        "AC-2(3)"
+      ],
+      "titulo": "Prueba adicional: el usuario por defecto ubuntu ya no puede entrar",
+      "objetivo": "Verificar que no quedan cuentas por defecto con acceso.",
+      "comando": "ssh web02-ubuntu (llave original de AWS)",
+      "esperado": "Rechazado.",
+      "obtenido": "\"Permission denied (publickey)\": el usuario ubuntu y su sudo sin contraseña fueron eliminados (E61, E62).",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/E63_ssh_ubuntu-rechazado.png"
+      ],
+      "adicional": true
+    },
+    {
+      "id": "P11",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "AC-3",
+        "AC-5",
+        "AC-6"
+      ],
+      "titulo": "Prueba adicional: roles de la aplicación",
+      "objetivo": "Verificar que cada rol de la app solo accede a sus secciones.",
+      "comando": "operador02 > actividad.php; auditor02 > registrar.php",
+      "esperado": "Acceso denegado y registrado.",
+      "obtenido": "Ambos reciben \"Tu rol no tiene permiso para esta sección. El intento quedó registrado\" y el evento aparece en la bitácora de la app.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/E70_app_operador-denegado.png",
+        "evidencias/E72_app_auditor-denegado.png",
+        "evidencias/E74_app_admin-bitacora-completa.png"
+      ],
+      "adicional": true
+    },
+    {
+      "id": "P12",
+      "fecha": "2026-12-08",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "AC-7",
+        "AU-2"
+      ],
+      "titulo": "Prueba adicional: bloqueo de cuenta por intentos fallidos en la app",
+      "objetivo": "Verificar que la cuenta se bloquea al 5.º intento fallido.",
+      "comando": "login con contraseña incorrecta 5 veces",
+      "esperado": "Aviso de intentos restantes y bloqueo al 5.º intento.",
+      "obtenido": "Al 4.º intento indica \"Te queda 1 intento\"; al 5.º bloquea la cuenta 15 minutos con la hora de término; solo un administrador puede desbloquearla.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/E76a_app_intentos-restantes.png",
+        "evidencias/E76b_app_bloqueo-5to-intento.png",
+        "evidencias/E78_app_cuentas-bloqueadas.png",
+        "evidencias/E79_app_desbloqueo-admin.png"
+      ],
+      "adicional": true
+    },
+    {
+      "id": "P13",
+      "fecha": "2026-12-09",
+      "rol": "auditoría",
+      "tarea": "T14",
+      "nist": [
+        "SC-8",
+        "SC-23",
+        "CM-7"
+      ],
+      "titulo": "Prueba adicional: HTTPS, versiones ocultas y cookie segura",
+      "objetivo": "Verificar el cifrado en tránsito y la configuración segura del servidor.",
+      "comando": "curl -sI http://localhost; curl -skI https://localhost/login.php",
+      "esperado": "Redirección a HTTPS, sin versiones y cookie protegida.",
+      "obtenido": "301 hacia https, \"Server: Apache\" sin versión, sin X-Powered-By, y cookie con secure, HttpOnly y SameSite=Strict.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/E96_web_https-cabeceras.png",
+        "evidencias/E97_app_https-navegador.png"
+      ],
+      "adicional": true
+    },
+    {
+      "id": "P14",
+      "fecha": "2026-12-09",
+      "rol": "administración",
+      "tarea": "T14",
+      "nist": [
+        "CP-9(1)",
+        "CP-10"
+      ],
+      "titulo": "Prueba adicional: restauración de respaldos",
+      "objetivo": "Verificar que los respaldos permiten recuperar los datos.",
+      "comando": "restauración en base de prueba y comparación de totales; extracción del respaldo web y diff contra el sistema",
+      "esperado": "Datos y configuración idénticos.",
+      "obtenido": "Base original y restaurada con 300 vehículos, 577 pagos y 3 usuarios; código, Apache y credenciales idénticos.",
+      "resultado": "Aprobada",
+      "evidencias": [
+        "evidencias/E100_bd_restauracion-prueba.png",
+        "evidencias/E102_web_restauracion-prueba.png"
+      ],
+      "adicional": true
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "HZ-01",
+      "titulo": "Pérdida de acceso a bd-02 al endurecer SSH",
+      "tipo": "Falla",
+      "descripcion": "Las llaves públicas no se copiaron a bd-02 (E56) y AllowGroups bloqueó a ubuntu; se perdió el acceso SSH.",
+      "requerimiento": "RNF-05",
+      "control": "AC-17",
+      "impacto": "Indisponibilidad de la administración de bd-02 por ~1 hora.",
+      "correccion": "Recuperación con user data de un solo uso y restauración de la configuración original (E58b, E58c). Se adoptó la regla de probar el acceso en una segunda sesión antes de cerrar la actual (aplicada en E91).",
+      "estado": "Corregido"
+    },
+    {
+      "id": "HZ-02",
+      "titulo": "Fecha de pago registrada en UTC",
+      "tipo": "Falla",
+      "descripcion": "PHP usaba UTC y los pagos registrados de noche quedaban con fecha del día siguiente.",
+      "requerimiento": "RF-03",
+      "control": "AU-8",
+      "impacto": "Integridad de la fecha de los pagos y de la bitácora.",
+      "correccion": "Zona horaria America/Santiago en db.php (E75).",
+      "estado": "Corregido"
+    },
+    {
+      "id": "HZ-03",
+      "titulo": "Bloqueo de cuenta al 6.º intento",
+      "tipo": "Desviación",
+      "descripcion": "La cuenta se bloqueaba en el intento siguiente al 5.º fallido, distinto a lo especificado.",
+      "requerimiento": "RF-06",
+      "control": "AC-7",
+      "impacto": "Un intento extra de fuerza bruta.",
+      "correccion": "Se bloquea al 5.º intento y se informa cuántos quedan (E76a, E76b).",
+      "estado": "Corregido"
+    },
+    {
+      "id": "HZ-04",
+      "titulo": "Volumen LUKS cerrado tras reinicio del laboratorio",
+      "tipo": "Comportamiento esperado",
+      "descripcion": "Después del reinicio /respaldos no estaba montado en bd-02 (E89), porque la frase no se guarda en el servidor.",
+      "requerimiento": "RNF-03",
+      "control": "SC-28(1)",
+      "impacto": "Si nadie abre el volumen, el respaldo del día se omite.",
+      "correccion": "Los scripts verifican mountpoint y registran el error en el journal en vez de respaldar sin cifrar; reapertura manual (E90).",
+      "estado": "Aceptado"
+    },
+    {
+      "id": "HZ-05",
+      "titulo": "Certificado TLS autofirmado",
+      "tipo": "Riesgo",
+      "descripcion": "El navegador muestra \"No es seguro\" porque no reconoce a quien firmó el certificado.",
+      "requerimiento": "RNF-02",
+      "control": "SC-17",
+      "impacto": "Usuarios acostumbrados a aceptar advertencias podrían aceptar un certificado falso (MITM).",
+      "correccion": "Usar un dominio con certificado de CA pública o ACM (M-05).",
+      "estado": "Abierto"
+    },
+    {
+      "id": "HZ-06",
+      "titulo": "Conexión web-BD sin TLS verificado",
+      "tipo": "Riesgo",
+      "descripcion": "Al probar P3 el cliente exigió verificar el certificado autogenerado de MariaDB; la app se conecta sin verificar el certificado del servidor.",
+      "requerimiento": "RNF-02",
+      "control": "SC-8(1)",
+      "impacto": "El tráfico interno web-BD podría ser interceptado por alguien dentro de la VPC.",
+      "correccion": "Certificado propio para MariaDB y verificación en PDO (M-06).",
+      "estado": "Abierto"
+    },
+    {
+      "id": "HZ-07",
+      "titulo": "Actualizaciones de bd-02 requieren salida temporal",
+      "tipo": "Desviación",
+      "descripcion": "Para instalar paquetes se usó un NAT temporal que luego se eliminó (E16, E25); no existe un mecanismo permanente de parches.",
+      "requerimiento": "RNF-01",
+      "control": "SI-2",
+      "impacto": "Parches de seguridad pueden retrasarse.",
+      "correccion": "Ventana de mantenimiento con NAT controlado o repositorio interno (M-08).",
+      "estado": "Abierto"
+    },
+    {
+      "id": "HZ-08",
+      "titulo": "SSH abierto a Anywhere en UFW de web-02",
+      "tipo": "Riesgo",
+      "descripcion": "UFW permite 22 desde cualquier origen; el filtro por IP de administración depende solo de sg-web-02.",
+      "requerimiento": "RNF-05",
+      "control": "SC-7",
+      "impacto": "Si se modifica el SG por error, SSH quedaría expuesto (mitigado por llave + TOTP).",
+      "correccion": "Restringir 22 en UFW a la IP de administración cuando sea estable.",
+      "estado": "Abierto"
+    }
+  ],
+  "cia": [
+    {
+      "dimension": "Confidencialidad",
+      "controles": "SC-7, SC-7(5), SC-8, SC-28(1), IA-2(1), AC-6, SI-19",
+      "verificacion": "P2 (BD inaccesible), P3 (app02 solo desde web-02), P5/P6 (SSH sin contraseña ni sin TOTP), P8 (LUKS ilegible), P13 (HTTPS).",
+      "impacto": "Los datos de los contribuyentes solo son accesibles para usuarios autenticados con MFA y viajan y se respaldan cifrados."
+    },
+    {
+      "dimension": "Integridad",
+      "controles": "AC-3, AC-6, SI-10, AU-2, AU-3, AU-9",
+      "verificacion": "P9 (inyección SQL rechazada), P11 (roles), E34 (app02 no puede borrar), SHA-256 de respaldos (E99, E101).",
+      "impacto": "Los montos solo se insertan por usuarios autorizados, cada pago es atribuible y la app no puede alterar ni borrar registros."
+    },
+    {
+      "dimension": "Disponibilidad",
+      "controles": "CP-9, CP-10, CP-6, CM-7, AC-7",
+      "verificacion": "P14 (restauración), E104 (snapshots), P1 (app operativa desde Internet).",
+      "impacto": "Ante una falla se recupera la base del día anterior (RPO 24 h) en menos de 1 hora (RTO); la zona única es el principal riesgo."
+    }
+  ],
+  "riesgos": [
+    {
+      "id": "RR-01",
+      "riesgo": "Falla de la zona us-east-1a o de una instancia única",
+      "impacto": "Alto",
+      "probabilidad": "Baja",
+      "nivel": "Medio",
+      "continuidad": "Servicio detenido hasta recrear la instancia desde snapshot (~1 h).",
+      "mejora": "M-01",
+      "control": "CP-7"
+    },
+    {
+      "id": "RR-02",
+      "riesgo": "Pérdida de los registros entre dos respaldos",
+      "impacto": "Medio",
+      "probabilidad": "Media",
+      "nivel": "Medio",
+      "continuidad": "Hasta 24 h de pagos deben reingresarse.",
+      "mejora": "M-02",
+      "control": "CP-9"
+    },
+    {
+      "id": "RR-03",
+      "riesgo": "Respaldos y snapshots en la misma región y cuenta",
+      "impacto": "Alto",
+      "probabilidad": "Baja",
+      "nivel": "Medio",
+      "continuidad": "Un incidente regional o de la cuenta afecta datos y respaldos a la vez.",
+      "mejora": "M-03",
+      "control": "CP-6"
+    },
+    {
+      "id": "RR-04",
+      "riesgo": "LUKS cerrado tras reinicio sin que nadie lo abra",
+      "impacto": "Medio",
+      "probabilidad": "Media",
+      "nivel": "Medio",
+      "continuidad": "Respaldos omitidos sin aviso al equipo.",
+      "mejora": "M-04",
+      "control": "SI-4"
+    },
+    {
+      "id": "RR-05",
+      "riesgo": "Certificado autofirmado (suplantación del sitio)",
+      "impacto": "Medio",
+      "probabilidad": "Baja",
+      "nivel": "Bajo",
+      "continuidad": "Pérdida de confianza y posible robo de credenciales.",
+      "mejora": "M-05",
+      "control": "SC-17"
+    },
+    {
+      "id": "RR-06",
+      "riesgo": "Tráfico web-BD sin TLS verificado",
+      "impacto": "Medio",
+      "probabilidad": "Baja",
+      "nivel": "Bajo",
+      "continuidad": "Exposición de datos dentro de la VPC.",
+      "mejora": "M-06",
+      "control": "SC-8(1)"
+    },
+    {
+      "id": "RR-07",
+      "riesgo": "Registros de auditoría solo locales",
+      "impacto": "Alto",
+      "probabilidad": "Baja",
+      "nivel": "Medio",
+      "continuidad": "Un atacante con root podría borrar la evidencia.",
+      "mejora": "M-07",
+      "control": "AU-9(2)"
+    },
+    {
+      "id": "RR-08",
+      "riesgo": "Parches de seguridad atrasados en bd-02",
+      "impacto": "Medio",
+      "probabilidad": "Media",
+      "nivel": "Medio",
+      "continuidad": "Vulnerabilidades conocidas sin corregir.",
+      "mejora": "M-08",
+      "control": "SI-2"
+    },
+    {
+      "id": "RR-09",
+      "riesgo": "Sin IAM ni CloudTrail en la cuenta (AWS Academy)",
+      "impacto": "Alto",
+      "probabilidad": "Baja",
+      "nivel": "Medio",
+      "continuidad": "Cambios en la consola AWS no quedan auditados.",
+      "mejora": "M-09",
+      "control": "AU-2"
+    },
+    {
+      "id": "RR-10",
+      "riesgo": "Pérdida del celular con el autenticador TOTP",
+      "impacto": "Medio",
+      "probabilidad": "Media",
+      "nivel": "Medio",
+      "continuidad": "Bloqueo del acceso administrativo hasta recuperar los secretos.",
+      "mejora": "M-10",
+      "control": "IA-5"
+    }
+  ],
+  "gobierno": [
+    {
+      "dominio": "Identidad",
+      "practica": "Cuentas nominativas por rol en SO y app, sin cuentas compartidas ni por defecto.",
+      "evidencia": "E41, E46, E61, E67",
+      "coherencia": "Cada acción se atribuye a una persona; base para rendición de cuentas."
+    },
+    {
+      "dominio": "Acceso",
+      "practica": "Mínimo privilegio, separación de funciones y MFA en todos los accesos.",
+      "evidencia": "E44, E47, E53, E70, P6, P7",
+      "coherencia": "El acceso se otorga según la función y se verifica con pruebas."
+    },
+    {
+      "dominio": "Monitoreo",
+      "practica": "auditd, journal de sudo y bitácora de la app revisados por el rol de auditoría.",
+      "evidencia": "E86, E87, E106, E74",
+      "coherencia": "Quien administra no se audita a sí mismo; los eventos tienen identidad y hora."
+    },
+    {
+      "dominio": "Continuidad",
+      "practica": "Zona justificada, snapshots y procedimiento de recuperación probado (RTO < 1 h).",
+      "evidencia": "E104, E100, HZ-01",
+      "coherencia": "El incidente HZ-01 se resolvió con un procedimiento documentado y reutilizable."
+    },
+    {
+      "dominio": "Respaldo",
+      "practica": "Respaldos diarios automáticos, cifrados, con suma SHA-256, retención 7 días y restauración probada.",
+      "evidencia": "E98, E99, E101, E102",
+      "coherencia": "Cumple la política de respaldo: automatizado, protegido y verificado."
+    }
+  ],
+  "mejoras": [
+    {
+      "id": "M-01",
+      "accion": "Desplegar web y BD en dos zonas (réplica de MariaDB o RDS Multi-AZ) con balanceador.",
+      "riesgo": "RR-01",
+      "control": "CP-7",
+      "gobierno": "Continuidad",
+      "impacto": "Elimina el punto único de falla; disponibilidad en los períodos de pago.",
+      "evidencia": "Prueba de conmutación con una zona detenida.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "M-02",
+      "accion": "Respaldos incrementales cada hora con binlog de MariaDB.",
+      "riesgo": "RR-02",
+      "control": "CP-9",
+      "gobierno": "Respaldo",
+      "impacto": "Reduce el RPO de 24 h a 1 h.",
+      "evidencia": "Restauración a un punto en el tiempo.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "M-03",
+      "accion": "Copiar respaldos y snapshots a otra región o cuenta (S3 con Object Lock, Data Lifecycle Manager).",
+      "riesgo": "RR-03",
+      "control": "CP-6",
+      "gobierno": "Respaldo",
+      "impacto": "Los respaldos sobreviven a un incidente regional o de la cuenta.",
+      "evidencia": "Snapshot copiado y restaurado en otra región.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "M-04",
+      "accion": "Alerta automática cuando el script registra \"LUKS cerrado\" (journal a correo o CloudWatch).",
+      "riesgo": "RR-04",
+      "control": "SI-4",
+      "gobierno": "Monitoreo",
+      "impacto": "Ningún respaldo se omite sin que el equipo lo sepa.",
+      "evidencia": "Alerta recibida en una prueba con el volumen cerrado.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "M-05",
+      "accion": "Dominio propio con certificado de CA pública (Let's Encrypt o ACM).",
+      "riesgo": "RR-05",
+      "control": "SC-17",
+      "gobierno": "Acceso",
+      "impacto": "El navegador valida el sitio y desaparece la advertencia.",
+      "evidencia": "Candado válido y prueba con SSL Labs.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "M-06",
+      "accion": "TLS con verificación de certificado entre la app y MariaDB (require_secure_transport).",
+      "riesgo": "RR-06",
+      "control": "SC-8(1)",
+      "gobierno": "Acceso",
+      "impacto": "Cifra y autentica el tráfico interno web-BD.",
+      "evidencia": "Conexión rechazada sin TLS y aceptada con certificado válido.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "M-07",
+      "accion": "Enviar auditd y journal a un servidor o servicio central inmutable (rsyslog/CloudWatch Logs).",
+      "riesgo": "RR-07",
+      "control": "AU-9(2)",
+      "gobierno": "Monitoreo",
+      "impacto": "La evidencia no puede borrarse desde el servidor comprometido.",
+      "evidencia": "Eventos visibles en el repositorio central.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "M-08",
+      "accion": "Ventana mensual de parches con salida temporal controlada o repositorio interno de paquetes.",
+      "riesgo": "RR-08",
+      "control": "SI-2",
+      "gobierno": "Continuidad",
+      "impacto": "Vulnerabilidades corregidas sin exponer la subred privada.",
+      "evidencia": "Registro de apt y ruta temporal eliminada.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "M-09",
+      "accion": "En la cuenta productiva: IAM con roles y MFA en la consola, CloudTrail y AWS Config.",
+      "riesgo": "RR-09",
+      "control": "AU-2",
+      "gobierno": "Identidad",
+      "impacto": "Los cambios en la nube quedan auditados y con mínimo privilegio.",
+      "evidencia": "Trail activo y política IAM revisada.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "M-10",
+      "accion": "Resguardar los códigos de emergencia en caja fuerte y registrar un segundo dispositivo TOTP por administrador.",
+      "riesgo": "RR-10",
+      "control": "IA-5",
+      "gobierno": "Identidad",
+      "impacto": "La pérdida de un celular no bloquea la administración.",
+      "evidencia": "Acceso probado con el segundo dispositivo.",
+      "prioridad": "Media"
+    }
+  ]
 }
