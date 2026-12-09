@@ -742,3 +742,40 @@ desmontar y cerrar (respaldos02 desaparece de /dev/mapper) y volver a abrir con
 cryptdisks_start y montar. Una copia o snapshot del disco de web-02 deja el
 archivo ilegible sin la frase.
 Comando: tee -a /etc/crypttab /etc/fstab; cryptsetup luksDump; umount; cryptsetup close; ls /dev/mapper; cryptdisks_start respaldos02; mount /respaldos
+
+E86 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: AU-2, AU-12, CM-6
+Título: Reglas de auditoría auditd en web-02
+Descripción: Se creó /etc/audit/rules.d/50-ti3062-02.rules y se cargó con
+augenrules. Vigila cambios en /etc/app02 (credenciales), /var/www/app02,
+/var/www/html, el contenedor cifrado y crypttab, la configuración SSH, sudoers,
+passwd y group. Además registra las lecturas de /etc/app02 hechas por personas
+(auid>=1000, excluye a Apache para evitar ruido) y cada ejecución de sudo
+(binario real de sudo-rs: /usr/lib/cargo/bin/sudo). auditd queda activo.
+Comando: readlink -f /usr/bin/sudo; tee /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; systemctl is-active auditd; auditctl -l
+
+E87 | 2026-12-09 | Rol: auditoría | Tarea: T12 | NIST: AU-3, AU-6, AC-5
+Título: Revisión de eventos de auditoría en web-02 por el rol auditor
+Descripción: admin02 leyó /etc/app02/db.env con sudo (sin mostrarlo). Luego
+audit02 revisó la auditoría con ausearch y aureport: el evento queda con
+auid=admin02 aunque se ejecutó como root (comm=cat, key=lectura_credenciales),
+y cada uso de sudo queda con la identidad de quien inició sesión. El resumen
+por clave muestra eventos en uso_sudo, lectura_credenciales, sudoers, identidad
+y las demás reglas. El administrador no revisa su propia actividad.
+Comando: ausearch -k lectura_credenciales -i; ausearch -k uso_sudo -i; aureport -k --summary
+
+E88 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: AU-2, AU-12, CM-6
+Título: Reglas de auditoría auditd en bd-02
+Descripción: Se cargaron reglas que vigilan /etc/mysql (configuración de
+MariaDB), /respaldos y crypttab, la configuración SSH, sudoers, passwd y group,
+y cada ejecución de sudo por un usuario humano. auditd queda activo.
+Comando: tee /etc/audit/rules.d/50-ti3062-02.rules; augenrules --load; systemctl is-active auditd; auditctl -l
+
+E89 | 2026-12-09 | Rol: auditoría | Tarea: T12 | NIST: AU-3, AU-6, AC-5
+Título: Revisión de eventos de auditoría en bd-02 por el rol auditor
+Descripción: admin02 creó y borró un archivo de prueba en /respaldos; audit02
+encontró ambos eventos (touch y rm) con auid=admin02 y key=respaldos. En ese
+momento el volumen LUKS estaba cerrado (mountpoint indicó que /respaldos no
+estaba montado, tras el reinicio del laboratorio), por lo que la prueba se hizo
+sobre el punto de montaje; la regla vigila la ruta igual. Hallazgo: tras cada
+reinicio un administrador debe abrir el volumen antes de los respaldos (E90).
+Comando: touch/rm /respaldos/prueba_auditd; ausearch -k respaldos -i; aureport -k --summary
