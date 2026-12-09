@@ -722,3 +722,23 @@ administrador lo abre manualmente y el arranque no falla si sigue cerrado
 (nofail). Se probó el ciclo: desmontar y cerrar (queda crypto_LUKS) y volver a
 abrir con cryptdisks_start y montar.
 Comando: cryptsetup luksUUID; tee -a /etc/crypttab /etc/fstab; umount; cryptsetup close; cryptdisks_start respaldos02; mount /respaldos
+
+E84 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: SC-28(1), CP-9
+Título: Contenedor cifrado LUKS2 para respaldos en web-02
+Descripción: web-02 no tiene un disco adicional, por lo que se creó un archivo
+contenedor de 256 MB (/var/lib/cifrado/respaldos02.img, carpeta 700 y archivo
+600 de root) y se formateó con LUKS2 con una frase distinta a la de bd-02. Se
+abrió como /dev/mapper/respaldos02, se creó un sistema ext4 y se montó en
+/respaldos con dueño root, grupo administradores02 y permisos 2770. lsblk
+muestra loop3 (crypto_LUKS) -> respaldos02 (ext4) -> /respaldos.
+Comando: install -d -m 700; fallocate -l 256M; cryptsetup luksFormat --type luks2; cryptsetup open; mkfs.ext4; mount; chmod 2770
+
+E85 | 2026-12-09 | Rol: administración | Tarea: T12 | NIST: SC-28(1), SC-12, CP-10
+Título: Verificación del contenedor y apertura manual tras reinicio en web-02
+Descripción: luksDump confirma LUKS versión 2, cifrado aes-xts-plain64 y
+derivación argon2id. /etc/crypttab (luks,noauto) y /etc/fstab (noauto,nofail)
+definen el contenedor sin guardar la frase en el servidor. Se probó el ciclo:
+desmontar y cerrar (respaldos02 desaparece de /dev/mapper) y volver a abrir con
+cryptdisks_start y montar. Una copia o snapshot del disco de web-02 deja el
+archivo ilegible sin la frase.
+Comando: tee -a /etc/crypttab /etc/fstab; cryptsetup luksDump; umount; cryptsetup close; ls /dev/mapper; cryptdisks_start respaldos02; mount /respaldos
